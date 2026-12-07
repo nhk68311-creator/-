@@ -1,0 +1,3 @@
+.cache/
+episodes/*/build/*.wav
+episodes/*/build/segs.txt

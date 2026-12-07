@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Noto Sans KR Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,7,3,2,70,70,560,1
+Style: Title,Black Han Sans,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,26,0,8,60,60,190,1
+Style: Tag,Noto Sans KR Black,54,&H00B4E6FF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,4,0,8,60,60,465,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.34,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}현관에 이것 두면,\N{\c&H00E1FF&}돈이{\c&HFFFFFF&} {\c&H00E1FF&}새어{\c&HFFFFFF&} 나갑니다.
+Dialogue: 0,0:00:04.31,0:00:09.67,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}풍수에서 현관은, {\c&H00E1FF&}복과{\c&HFFFFFF&}\N{\c&H00E1FF&}재물{\c&HFFFFFF&}이 들어오는\N입구예요.
+Dialogue: 0,0:00:09.64,0:00:13.50,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}첫째, 현관은 무조건\N{\c&H00E1FF&}밝게{\c&HFFFFFF&}.
+Dialogue: 0,0:00:13.47,0:00:18.82,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}어두운 현관에서는 좋은\N기운이 들어오다\N{\c&H00E1FF&}멈춥니다{\c&HFFFFFF&}.
+Dialogue: 0,0:00:18.79,0:00:23.18,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}둘째, {\c&H00E1FF&}신발{\c&HFFFFFF&}은 밖에\N꺼내두지 마세요.
+Dialogue: 0,0:00:23.15,0:00:27.58,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}흩어진 신발은 {\c&H00E1FF&}기운의{\c&HFFFFFF&}\N{\c&H00E1FF&}흐름{\c&HFFFFFF&}을 막는다고 해요.
+Dialogue: 0,0:00:27.55,0:00:33.20,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}셋째, 현관 정면에\N{\c&H00E1FF&}거울{\c&HFFFFFF&}은 피하세요.
+Dialogue: 0,0:00:33.17,0:00:37.91,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}들어오는 복을 그대로\N{\c&H00E1FF&}되돌려{\c&HFFFFFF&} 보낸다고\N하거든요.
+Dialogue: 0,0:00:37.88,0:00:42.25,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}거울은 현관 {\c&H00E1FF&}옆면{\c&HFFFFFF&}에\N두는 게 좋습니다.
+Dialogue: 0,0:00:42.22,0:00:46.55,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}오늘 퇴근길, {\c&H00E1FF&}현관부터{\c&HFFFFFF&}\N{\c&H00E1FF&}정리{\c&HFFFFFF&}해 보세요.
+Dialogue: 0,0:00:46.52,0:00:50.37,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}더 많은 풍수 정보는\N{\c&H00E1FF&}팔로우!{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:51.02,Title,,0,0,0,,돈 들어오는 현관 풍수\N딱 3가지
+Dialogue: 1,0:00:00.00,0:00:51.02,Tag,,0,0,0,,#풍수지리 #현관풍수

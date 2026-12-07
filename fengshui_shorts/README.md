@@ -1,0 +1,28 @@
+# 풍수지리 쇼츠 자동 제작기
+
+`episode.json` 하나만 쓰면 무료 스톡 영상 + AI 나레이션 + 자막 + 배경음악으로 1080x1920 쇼츠를 만듭니다.
+
+```bash
+python3 make_short.py episodes/01_현관풍수/episode.json
+```
+
+## 처리 순서
+1. **영상 소스**: 문장마다 지정한 Mixkit 영상 ID를 내려받음 (무료·상업적 이용 가능, 출처 표기 불필요)
+2. **나레이션**: ElevenLabs TTS + 글자별 타임스탬프 (`voice_id`, `voice_speed`)
+3. **쉼 압축**: 문장 사이 긴 침묵을 `gap`초로 줄임
+4. **편집**: 세로 크롭 + 느린 패닝, 상단 타이틀, 문장별 자막(키워드 노란색), BGM 자동 덕킹, 음량 -14 LUFS
+
+## episode.json 항목
+| 키 | 설명 |
+|---|---|
+| `title` | 상단 고정 제목 (`\\N` = 줄바꿈) |
+| `channel` | 제목 아래 해시태그 |
+| `voice_id` / `model_id` / `voice_speed` | ElevenLabs 음성 설정 |
+| `bgm`, `bgm_volume` | 배경음악 URL과 크기 |
+| `lines[]` | `text`(문장=자막 한 장면), `clip`(Mixkit 영상 ID), `highlight`(노란색 단어), `start`(영상 시작초, 선택) |
+
+## 필요한 것
+- ffmpeg (libass 포함), Python 3
+- 네트워크: `mixkit.co`, `assets.mixkit.co`, `api.elevenlabs.io`
+- 로컬 PC에서 돌릴 땐 환경변수 `ELEVENLABS_API_KEY`
+- 폰트: `fonts/` (Noto Sans KR, Black Han Sans — OFL 무료 폰트)
