@@ -1,90 +1,110 @@
 {
-  "title": "돈 들어오는 현관 풍수\\N딱 3가지",
-  "channel": "#풍수지리 #현관풍수",
-  "voice_id": "8MwPLtBplylvbrksiBOC",
-  "model_id": "eleven_multilingual_v2",
-  "bgm": "https://assets.mixkit.co/music/726/726.mp3",
-  "bgm_volume": 0.14,
-  "gap": 0.22,
-  "output": "현관풍수_shorts.mp4",
+  "hook_title": "현관에 이거 있으면\\N돈 다 샙니다",
+  "voice_id": "iWLjl1zCuqXRkW6494ve",
+  "model_id": "eleven_v3",
+  "bgm": "https://assets.mixkit.co/music/593/593.mp3",
+  "bgm_volume": 0.16,
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "현관풍수_shorts_v2.mp4",
   "lines": [
     {
-      "text": "현관에 이것 두면, 돈이 새어 나갑니다.",
-      "clip": 18305,
+      "text": "현관에 이거 있으면, 돈 다 새어 나갑니다.",
+      "clip": "ai/hook.mp4",
       "highlight": [
-        "돈이 새어"
-      ]
+        "돈",
+        "새어"
+      ],
+      "sfx": [
+        "coin"
+      ],
+      "shake": true
     },
     {
-      "text": "풍수에서 현관은, 복과 재물이 들어오는 입구예요.",
+      "text": "풍수에서 현관은, 돈이 들어오는 입구거든요.",
       "clip": 21813,
       "highlight": [
-        "복과 재물"
+        "입구거든요."
       ]
     },
     {
-      "text": "첫째, 현관은 무조건 밝게.",
+      "text": "첫 번째! 현관이 어두우면?",
+      "clip": "ai/dark_light.mp4",
+      "highlight": [
+        "어두우면?"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0.0
+    },
+    {
+      "text": "들어오던 복이 그냥 멈춰요. 무조건 밝게!",
       "clip": 14595,
       "highlight": [
-        "밝게"
+        "멈춰요.",
+        "밝게!"
       ]
     },
     {
-      "text": "어두운 현관에서는 좋은 기운이 들어오다 멈춥니다.",
-      "clip": 17438,
-      "highlight": [
-        "멈춥니다"
-      ]
-    },
-    {
-      "text": "둘째, 신발은 밖에 꺼내두지 마세요.",
+      "text": "두 번째! 신발 꺼내 두셨죠?",
       "clip": 35811,
       "highlight": [
         "신발"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
       ]
     },
     {
-      "text": "흩어진 신발은 기운의 흐름을 막는다고 해요.",
-      "clip": 35877,
+      "text": "흩어진 신발이 기운을 막아요. 바로 신발장에!",
+      "clip": "ai/dark_light.mp4",
       "highlight": [
-        "기운의 흐름"
-      ]
+        "기운을",
+        "신발장에!"
+      ],
+      "start": 0.0
     },
     {
-      "text": "셋째, 현관 정면에 거울은 피하세요.",
+      "text": "세 번째! 현관 정면에 거울.",
       "clip": 4573,
       "highlight": [
-        "거울"
+        "거울."
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
       ]
     },
     {
-      "text": "들어오는 복을 그대로 되돌려 보낸다고 하거든요.",
-      "clip": 42733,
+      "text": "들어온 복을, 그대로 튕겨 냅니다.",
+      "clip": "ai/mirror.mp4",
       "highlight": [
-        "되돌려"
+        "튕겨"
       ]
     },
     {
-      "text": "거울은 현관 옆면에 두는 게 좋습니다.",
+      "text": "거울은 꼭 옆면에 두세요!",
       "clip": 3110,
       "highlight": [
-        "옆면"
+        "옆면에"
       ]
     },
     {
-      "text": "오늘 퇴근길, 현관부터 정리해 보세요.",
+      "text": "오늘 퇴근하면, 현관부터 확인해 보세요!",
       "clip": 43376,
       "highlight": [
-        "현관부터 정리"
-      ]
-    },
-    {
-      "text": "더 많은 풍수 정보는 팔로우!",
-      "clip": 23500,
-      "highlight": [
-        "팔로우!"
+        "현관부터"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
       ]
     }
-  ],
-  "voice_speed": 1.15
+  ]
 }

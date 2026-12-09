@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""풍수지리 쇼츠 자동 제작기.
+"""풍수지리 쇼츠 자동 제작기 (v2: 다이나믹 편집).
 
 episode.json 하나로 다음을 자동 처리한다.
-  1) 무료 스톡 영상(Mixkit) / 배경음악 다운로드 (캐시)
-  2) ElevenLabs 나레이션 + 글자 단위 타임스탬프 생성 (캐시)
-  3) 문장 사이 긴 쉼 압축
-  4) 1080x1920 세로 영상 편집 (문장마다 장면 전환, 자막, 상단 타이틀, BGM 덕킹)
+  1) 영상 소스: Mixkit 무료 스톡 영상 또는 AI 생성 영상 파일
+  2) ElevenLabs 나레이션 + 글자 단위 타임스탬프 (캐시)
+  3) 문장 사이 쉼 압축
+  4) 1080x1920 편집: 컷마다 줌 펀치 + 플래시 전환, 단어 단위 팝업 자막,
+     번호 배지(01/02/03), 효과음, 진행 바, BGM 자동 덕킹
 
 사용법:  python3 make_short.py episodes/01_현관풍수/episode.json
 """
@@ -13,12 +14,15 @@ import base64, json, os, re, subprocess, sys, urllib.request
 
 W, H, FPS = 1080, 1920, 30
 UA = {"User-Agent": "Mozilla/5.0"}
+SFX = {  # Mixkit 무료 효과음 ID
+    "whoosh": 1491, "pop": 2357, "bell": 600, "coin": 1936,
+}
 
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
-        sys.exit(f"명령 실패: {' '.join(cmd)}\n{r.stderr[-2000:]}")
+        sys.exit(f"명령 실패: {' '.join(cmd)[:600]}\n{r.stderr[-2000:]}")
     return r
 
 
@@ -29,31 +33,47 @@ def duration(path):
 
 def fetch(url, path):
     if os.path.exists(path):
-        return
+        return path
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
         data = r.read()
     open(path, "wb").write(data)
+    return path
 
 
-def mixkit_clip(cid, cache):
-    path = f"{cache}/mixkit_{cid}.mp4"
+def source(clip, cache, ep_dir):
+    """clip: 숫자 = Mixkit 영상 ID, 문자열 = 에피소드 폴더 기준 파일 경로(AI 영상 등)."""
+    if isinstance(clip, str) and not clip.isdigit():
+        return os.path.join(ep_dir, clip)
+    cid = int(clip)
     for res in (1080, 720):
         try:
-            fetch(f"https://assets.mixkit.co/videos/{cid}/{cid}-{res}.mp4", path)
-            return path
+            return fetch(f"https://assets.mixkit.co/videos/{cid}/{cid}-{res}.mp4",
+                         f"{cache}/mixkit_{cid}.mp4")
         except Exception:
             pass
     sys.exit(f"Mixkit 영상 {cid} 다운로드 실패")
 
 
+def sfx(name, cache):
+    i = SFX[name]
+    return fetch(f"https://assets.mixkit.co/active_storage/sfx/{i}/{i}-preview.mp3",
+                 f"{cache}/sfx/{i}.mp3")
+
+
+# ───────────────────────── 나레이션 ─────────────────────────
+
 def tts(ep, out_dir):
     mp3, aj = f"{out_dir}/voice_raw.mp3", f"{out_dir}/align.json"
-    if os.path.exists(mp3) and os.path.exists(aj):
+    key = json.dumps([ep["voice_id"], ep.get("model_id"), ep.get("voice_settings"),
+                      [l["text"] for l in ep["lines"]]], ensure_ascii=False)
+    kf = f"{out_dir}/voice_key.txt"
+    if os.path.exists(mp3) and os.path.exists(kf) and open(kf).read() == key:
         return mp3, json.load(open(aj))
-    text = " ".join(l["text"] for l in ep["lines"])
-    body = {"text": text, "model_id": ep.get("model_id", "eleven_multilingual_v2"),
-            "language_code": "ko"}
+    body = {"text": " ".join(l["text"] for l in ep["lines"]),
+            "model_id": ep.get("model_id", "eleven_v3"), "language_code": "ko"}
+    if ep.get("voice_settings"):
+        body["voice_settings"] = ep["voice_settings"]
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{ep['voice_id']}/with-timestamps"
         "?output_format=mp3_44100_128",
@@ -64,80 +84,96 @@ def tts(ep, out_dir):
     r = json.load(urllib.request.urlopen(req, timeout=180))
     open(mp3, "wb").write(base64.b64decode(r["audio_base64"]))
     json.dump(r["alignment"], open(aj, "w"), ensure_ascii=False)
+    open(kf, "w").write(key)
     return mp3, r["alignment"]
 
 
-def sentence_spans(ep, align):
-    """각 문장의 (시작, 끝) 시간을 원본 음성 기준으로 구한다."""
-    chars, st, en = (align["characters"], align["character_start_times_seconds"],
-                     align["character_end_times_seconds"])
-    spans, pos = [], 0
+def words_with_times(ep, align):
+    """문장별 [(어절, 시작, 끝)] 목록 (원본 음성 기준)."""
+    st, en = align["character_start_times_seconds"], align["character_end_times_seconds"]
+    out, pos = [], 0
     for line in ep["lines"]:
-        n = len(line["text"])
-        idx = [i for i in range(pos, pos + n) if chars[i].strip()]
-        spans.append((st[idx[0]], en[idx[-1]]))
-        pos += n + 1  # 문장 사이 공백
-    return spans
+        ws = []
+        for m in re.finditer(r"\S+", line["text"]):
+            a, b = pos + m.start(), pos + m.end() - 1
+            ws.append([m.group(), st[a], en[b]])
+        out.append(ws)
+        pos += len(line["text"]) + 1
+    return out
 
 
-def tighten(raw, spans, out_dir, gap, speed=1.0):
-    """문장별로 잘라 쉼을 gap 초로 맞춰 다시 잇는다. 새 타이밍을 돌려준다."""
-    parts, timing, t = [], [], 0.0
+def tighten(raw, words, out_dir, gap, speed):
+    """문장별로 잘라 쉼을 gap 초로 맞춰 다시 잇고, 단어 시간도 새 타임라인으로 옮긴다."""
+    parts, timing, new_words, t = [], [], [], 0.0
     total = duration(raw)
-    for i, (s, e) in enumerate(spans):
-        s0, e0 = max(0, s - 0.05), min(total, e + 0.12)
+    for i, ws in enumerate(words):
+        s0, e0 = max(0, ws[0][1] - 0.04), min(total, ws[-1][2] + 0.10)
         p = f"{out_dir}/seg_{i:02d}.wav"
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{s0:.3f}", "-to", f"{e0:.3f}", "-i", raw,
              "-af", f"afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse,atempo={speed}",
              "-ar", "44100", "-ac", "1", p])
         d = duration(p)
+        new_words.append([(w, t + (a - s0) / speed, t + (b - s0) / speed) for w, a, b in ws])
         timing.append((t, t + d))
         parts.append(p)
         t += d + gap
-    lst = f"{out_dir}/segs.txt"
     sil = f"{out_dir}/gap.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
-         f"anullsrc=r=44100:cl=mono", "-t", f"{gap}", sil])
+    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+         "-t", f"{gap}", sil])
+    lst = f"{out_dir}/segs.txt"
     with open(lst, "w") as f:
         for p in parts:
             f.write(f"file '{os.path.abspath(p)}'\nfile '{os.path.abspath(sil)}'\n")
     voice = f"{out_dir}/voice.wav"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, voice])
-    return voice, timing
+    return voice, timing, new_words
 
+
+# ───────────────────────── 자막 ─────────────────────────
 
 def ass_time(t):
-    h, m = int(t // 3600), int(t % 3600 // 60)
-    return f"{h}:{m:02d}:{t % 60:05.2f}"
+    t = max(0, t)
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
-def wrap(text, width=12):
-    """한 줄 최대 width 글자 정도로 어절 단위 줄바꿈."""
-    words, lines, cur = text.split(), [], ""
-    for w in words:
-        if cur and len(cur) + 1 + len(w) > width:
-            lines.append(cur); cur = w
-        else:
-            cur = f"{cur} {w}".strip()
-    lines.append(cur)
-    return r"\N".join(lines)
+def chunks(ws, max_chars=8):
+    """어절을 1~2개씩 묶어 화면에 짧게 띄울 덩어리로 만든다."""
+    out, cur = [], []
+    for w in ws:
+        if cur and (len("".join(x[0] for x in cur)) + len(w[0]) > max_chars or len(cur) >= 2):
+            out.append(cur); cur = []
+        cur.append(w)
+        if re.search(r"[.!?,]$", w[0]):
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    return out
 
 
-def make_ass(ep, timing, end, path):
-    hl = "{\\c&H00E1FF&}"  # 노란색 (BGR)
-    events = []
-    for line, (s, e) in zip(ep["lines"], timing):
-        txt = wrap(line["text"])
-        for k in line.get("highlight", []):
-            for w in k.split():  # 줄바꿈돼도 색이 유지되도록 어절 단위로
-                txt = txt.replace(w, hl + w + "{\\c&HFFFFFF&}", 1)
-        pop = "{\\fscx80\\fscy80\\t(0,120,\\fscx100\\fscy100)}"
-        events.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e + 0.25)},Sub,,0,0,0,,{pop}{txt}")
-    title = ep["title"].replace("\n", r"\N")
-    events.append(f"Dialogue: 1,{ass_time(0)},{ass_time(end)},Title,,0,0,0,,{title}")
-    if ep.get("channel"):
-        events.append(f"Dialogue: 1,{ass_time(0)},{ass_time(end)},Tag,,0,0,0,,{ep['channel']}")
-    open(path, "w", encoding="utf-8").write(f"""[Script Info]
+def make_ass(ep, timing, words, end, path):
+    YEL, WHT = r"{\c&H00E5FF&}", r"{\c&HFFFFFF&}"
+    ev = []
+    for li, (line, ws) in enumerate(zip(ep["lines"], words)):
+        keys = {k for h in line.get("highlight", []) for k in h.split()}
+        cs = chunks(ws)
+        for ci, c in enumerate(cs):
+            s = c[0][1] - 0.05
+            e = cs[ci + 1][0][1] - 0.05 if ci + 1 < len(cs) else timing[li][1] + 0.15
+            txt = " ".join((YEL + w + WHT) if (w in keys or w.rstrip(".,!?") in keys) else w
+                           for w, _, _ in c)
+            pop = r"{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}"
+            ev.append(f"Dialogue: 2,{ass_time(s)},{ass_time(e)},Word,,0,0,0,,{pop}{txt}")
+        if line.get("badge"):
+            s, e = timing[li][0], timing[li][1] + 0.1
+            b = line["badge"]
+            ev.append(f"Dialogue: 3,{ass_time(s)},{ass_time(e)},Badge,,0,0,0,,"
+                      r"{\fad(60,150)\fscx40\fscy40\frz-25\t(0,180,\fscx110\fscy110\frz6)"
+                      r"\t(180,260,\fscx100\fscy100\frz0)}" + b)
+    hook = ep.get("hook_title")
+    if hook:
+        ev.append(f"Dialogue: 1,{ass_time(0)},{ass_time(end)},Title,,0,0,0,,"
+                  + hook.replace("\n", r"\N"))
+    head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
 PlayResY: {H}
@@ -145,61 +181,83 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Noto Sans KR Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,7,3,2,70,70,560,1
-Style: Title,Black Han Sans,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,26,0,8,60,60,190,1
-Style: Tag,Noto Sans KR Black,54,&H00B4E6FF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,4,0,8,60,60,465,1
+Style: Word,Black Han Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,10,5,5,60,60,0,1
+Style: Badge,Black Han Sans,150,&H00000000,&H00FFFFFF,&H0000E5FF,&H00000000,0,0,0,0,100,100,0,0,3,34,0,8,60,60,560,1
+Style: Title,Black Han Sans,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,22,0,8,60,60,200,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-""" + "\n".join(events) + "\n")
+"""
+    # Word 스타일: 화면 정중앙보다 약간 아래
+    body = "\n".join(ev).replace(",Word,,0,0,0,,", ",Word,,0,0,0,,{\\pos(540,1180)}")
+    open(path, "w", encoding="utf-8").write(head + body + "\n")
+
+
+# ───────────────────────── 영상 ─────────────────────────
+
+def shot_filter(i, d, line):
+    """세로 크롭 → 컷 시작 줌 펀치(1.2→1.0) 후 아주 천천히 줌인 → 흰 플래시."""
+    zoom = ("if(lt(on,7),1.22-0.22*on/7,1+0.0016*(on-7))" if line.get("punch", True)
+            else "1+0.0012*on")
+    f = (f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+         f"fps={FPS},setsar=1,"
+         f"zoompan=z='{zoom}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},"
+         f"eq=contrast=1.06:saturation=1.15")
+    if line.get("shake"):
+        f += (f",pad={W+40}:{H+40}:20:20,"
+              f"crop={W}:{H}:x='20+12*sin(t*53)':y='20+12*cos(t*47)'")
+    if i > 0:
+        f += ",fade=t=in:st=0:d=0.10:color=white"
+    return f + f",trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}]"
 
 
 def render(ep, ep_dir, cache, fonts):
     out_dir = f"{ep_dir}/build"
     os.makedirs(out_dir, exist_ok=True)
     raw, align = tts(ep, out_dir)
-    voice, timing = tighten(raw, sentence_spans(ep, align), out_dir,
-                            ep.get("gap", 0.22), ep.get("voice_speed", 1.0))
-    end = timing[-1][1] + 0.9
-    # 장면 길이: 다음 문장 시작까지
+    voice, timing, words = tighten(raw, words_with_times(ep, align), out_dir,
+                                   ep.get("gap", 0.12), ep.get("voice_speed", 1.0))
+    end = timing[-1][1] + 0.8
     starts = [s for s, _ in timing] + [end]
     starts[0] = 0.0
+    n = len(ep["lines"])
     inputs, filters = [], []
     for i, line in enumerate(ep["lines"]):
         d = starts[i + 1] - starts[i]
-        clip = mixkit_clip(line["clip"], cache)
-        ss = line.get("start", 0.5)
-        inputs += ["-stream_loop", "-1", "-ss", str(ss), "-t", f"{d:.3f}", "-i", clip]
-        # 세로로 꽉 차게 크롭 + 천천히 확대(켄번스)
-        filters.append(
-            f"[{i}:v]scale={W*1.12:.0f}:{H*1.12:.0f}:force_original_aspect_ratio=increase,"
-            f"crop={W*1.12:.0f}:{H*1.12:.0f},fps={FPS},"
-            # 천천히 흐르는 패닝(장면마다 방향 교대)
-            f"crop={W}:{H}:x='(iw-ow)*{'t' if i % 2 else '(1-t'}/{d:.3f}{'' if i % 2 else ')'}':y='(ih-oh)/2',"
-            f"setsar=1,eq=brightness=-0.04:saturation=1.08,"
-            f"trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}]")
-    n = len(ep["lines"])
+        src = source(line["clip"], cache, ep_dir)
+        inputs += ["-stream_loop", "-1", "-ss", str(line.get("start", 0.3)),
+                   "-t", f"{d + 0.1:.3f}", "-i", src]
+        filters.append(shot_filter(i, d, line))
     ass = f"{out_dir}/subs.ass"
-    make_ass(ep, timing, end, ass)
-    # 상단 그라데이션 띠 + 자막
+    make_ass(ep, timing, words, end, ass)
     filters.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[cat]")
-    filters.append(f"[cat]drawbox=x=0:y=0:w={W}:h=540:color=black@0.35:t=fill,"
+    # 하단 진행 바
+    inputs += ["-f", "lavfi", "-i", f"color=c=0xFFE500:s={W}x14:r={FPS}:d={end:.3f}"]
+    filters.append(f"[cat][{n}:v]overlay=x='-w+w*t/{end:.3f}':y={H-14}:shortest=1,"
                    f"subtitles={ass}:fontsdir={fonts}[vout]")
-    vi = n
-    bgm = f"{cache}/bgm_{os.path.basename(ep['bgm'])}"
-    fetch(ep["bgm"], bgm)
+    # 오디오: 나레이션 + BGM(덕킹) + 효과음
+    ai = n + 1
+    bgm = fetch(ep["bgm"], f"{cache}/bgm_{os.path.basename(ep['bgm'])}")
     inputs += ["-i", voice, "-stream_loop", "-1", "-i", bgm]
-    filters.append(f"[{vi+1}:a]volume={ep.get('bgm_volume', 0.12)},atrim=0:{end:.3f},"
-                   f"afade=t=out:st={end-1.2:.3f}:d=1.2[bg]")
-    filters.append(f"[{vi}:a]apad=whole_dur={end:.3f},volume=1.6,asplit[vo][vk]")
-    filters.append("[bg][vk]sidechaincompress=threshold=0.05:ratio=6:release=400[bgd]")
-    filters.append("[bgd][vo]amix=inputs=2:duration=longest:normalize=0,"
+    filters.append(f"[{ai+1}:a]volume={ep.get('bgm_volume', 0.18)},atrim=0:{end:.3f},"
+                   f"afade=t=out:st={end-1.0:.3f}:d=1.0[bg]")
+    filters.append(f"[{ai}:a]apad=whole_dur={end:.3f},volume=1.6,asplit[vo][vk]")
+    filters.append("[bg][vk]sidechaincompress=threshold=0.05:ratio=5:release=300[bgd]")
+    mix, k = ["[bgd]", "[vo]"], ai + 2
+    for i, line in enumerate(ep["lines"]):
+        for name in line.get("sfx", ["whoosh"] if i > 0 else []):
+            inputs += ["-i", sfx(name, cache)]
+            delay = max(0, int((starts[i] - (0.25 if name == "whoosh" else 0)) * 1000))
+            vol = {"whoosh": 0.5, "pop": 0.7, "bell": 0.45, "coin": 0.6}[name]
+            filters.append(f"[{k}:a]volume={vol},adelay={delay}|{delay}[s{k}]")
+            mix.append(f"[s{k}]"); k += 1
+    filters.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0,"
                    "loudnorm=I=-14:TP=-1.5[aout]")
     out = f"{ep_dir}/{ep['output']}"
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(filters),
          "-map", "[vout]", "-map", "[aout]", "-t", f"{end:.3f}",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out])
+         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", out])
     print(f"완성: {out}  ({end:.1f}초)")
     return out
 

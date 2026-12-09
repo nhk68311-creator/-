@@ -1,0 +1,90 @@
+{
+  "title": "돈 들어오는 현관 풍수\\N딱 3가지",
+  "channel": "#풍수지리 #현관풍수",
+  "voice_id": "8MwPLtBplylvbrksiBOC",
+  "model_id": "eleven_multilingual_v2",
+  "bgm": "https://assets.mixkit.co/music/726/726.mp3",
+  "bgm_volume": 0.14,
+  "gap": 0.22,
+  "output": "현관풍수_shorts.mp4",
+  "lines": [
+    {
+      "text": "현관에 이것 두면, 돈이 새어 나갑니다.",
+      "clip": 18305,
+      "highlight": [
+        "돈이 새어"
+      ]
+    },
+    {
+      "text": "풍수에서 현관은, 복과 재물이 들어오는 입구예요.",
+      "clip": 21813,
+      "highlight": [
+        "복과 재물"
+      ]
+    },
+    {
+      "text": "첫째, 현관은 무조건 밝게.",
+      "clip": 14595,
+      "highlight": [
+        "밝게"
+      ]
+    },
+    {
+      "text": "어두운 현관에서는 좋은 기운이 들어오다 멈춥니다.",
+      "clip": 17438,
+      "highlight": [
+        "멈춥니다"
+      ]
+    },
+    {
+      "text": "둘째, 신발은 밖에 꺼내두지 마세요.",
+      "clip": 35811,
+      "highlight": [
+        "신발"
+      ]
+    },
+    {
+      "text": "흩어진 신발은 기운의 흐름을 막는다고 해요.",
+      "clip": 35877,
+      "highlight": [
+        "기운의 흐름"
+      ]
+    },
+    {
+      "text": "셋째, 현관 정면에 거울은 피하세요.",
+      "clip": 4573,
+      "highlight": [
+        "거울"
+      ]
+    },
+    {
+      "text": "들어오는 복을 그대로 되돌려 보낸다고 하거든요.",
+      "clip": 42733,
+      "highlight": [
+        "되돌려"
+      ]
+    },
+    {
+      "text": "거울은 현관 옆면에 두는 게 좋습니다.",
+      "clip": 3110,
+      "highlight": [
+        "옆면"
+      ]
+    },
+    {
+      "text": "오늘 퇴근길, 현관부터 정리해 보세요.",
+      "clip": 43376,
+      "highlight": [
+        "현관부터 정리"
+      ]
+    },
+    {
+      "text": "더 많은 풍수 정보는 팔로우!",
+      "clip": 23500,
+      "highlight": [
+        "팔로우!"
+      ]
+    }
+  ],
+  "voice_speed": 1.15
+}

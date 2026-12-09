@@ -6,22 +6,42 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Noto Sans KR Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,7,3,2,70,70,560,1
-Style: Title,Black Han Sans,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,26,0,8,60,60,190,1
-Style: Tag,Noto Sans KR Black,54,&H00B4E6FF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,4,0,8,60,60,465,1
+Style: Word,Black Han Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,10,5,5,60,60,0,1
+Style: Badge,Black Han Sans,150,&H00000000,&H00FFFFFF,&H0000E5FF,&H00000000,0,0,0,0,100,100,0,0,3,34,0,8,60,60,560,1
+Style: Title,Black Han Sans,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,22,0,8,60,60,200,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:04.34,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}현관에 이것 두면,\N{\c&H00E1FF&}돈이{\c&HFFFFFF&} {\c&H00E1FF&}새어{\c&HFFFFFF&} 나갑니다.
-Dialogue: 0,0:00:04.31,0:00:09.67,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}풍수에서 현관은, {\c&H00E1FF&}복과{\c&HFFFFFF&}\N{\c&H00E1FF&}재물{\c&HFFFFFF&}이 들어오는\N입구예요.
-Dialogue: 0,0:00:09.64,0:00:13.50,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}첫째, 현관은 무조건\N{\c&H00E1FF&}밝게{\c&HFFFFFF&}.
-Dialogue: 0,0:00:13.47,0:00:18.82,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}어두운 현관에서는 좋은\N기운이 들어오다\N{\c&H00E1FF&}멈춥니다{\c&HFFFFFF&}.
-Dialogue: 0,0:00:18.79,0:00:23.18,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}둘째, {\c&H00E1FF&}신발{\c&HFFFFFF&}은 밖에\N꺼내두지 마세요.
-Dialogue: 0,0:00:23.15,0:00:27.58,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}흩어진 신발은 {\c&H00E1FF&}기운의{\c&HFFFFFF&}\N{\c&H00E1FF&}흐름{\c&HFFFFFF&}을 막는다고 해요.
-Dialogue: 0,0:00:27.55,0:00:33.20,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}셋째, 현관 정면에\N{\c&H00E1FF&}거울{\c&HFFFFFF&}은 피하세요.
-Dialogue: 0,0:00:33.17,0:00:37.91,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}들어오는 복을 그대로\N{\c&H00E1FF&}되돌려{\c&HFFFFFF&} 보낸다고\N하거든요.
-Dialogue: 0,0:00:37.88,0:00:42.25,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}거울은 현관 {\c&H00E1FF&}옆면{\c&HFFFFFF&}에\N두는 게 좋습니다.
-Dialogue: 0,0:00:42.22,0:00:46.55,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}오늘 퇴근길, {\c&H00E1FF&}현관부터{\c&HFFFFFF&}\N{\c&H00E1FF&}정리{\c&HFFFFFF&}해 보세요.
-Dialogue: 0,0:00:46.52,0:00:50.37,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}더 많은 풍수 정보는\N{\c&H00E1FF&}팔로우!{\c&HFFFFFF&}
-Dialogue: 1,0:00:00.00,0:00:51.02,Title,,0,0,0,,돈 들어오는 현관 풍수\N딱 3가지
-Dialogue: 1,0:00:00.00,0:00:51.02,Tag,,0,0,0,,#풍수지리 #현관풍수
+Dialogue: 2,0:00:00.00,0:00:00.76,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}현관에 이거
+Dialogue: 2,0:00:00.76,0:00:01.58,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}있으면,
+Dialogue: 2,0:00:01.58,0:00:02.17,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}돈{\c&HFFFFFF&} 다
+Dialogue: 2,0:00:02.17,0:00:03.22,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}새어{\c&HFFFFFF&} 나갑니다.
+Dialogue: 2,0:00:03.16,0:00:04.41,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}풍수에서 현관은,
+Dialogue: 2,0:00:04.41,0:00:05.30,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}돈이 들어오는
+Dialogue: 2,0:00:05.30,0:00:06.46,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}입구거든요.{\c&HFFFFFF&}
+Dialogue: 2,0:00:06.40,0:00:07.06,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}첫 번째!
+Dialogue: 2,0:00:07.06,0:00:08.59,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}현관이 {\c&H00E5FF&}어두우면?{\c&HFFFFFF&}
+Dialogue: 3,0:00:06.41,0:00:08.54,Badge,,0,0,0,,{\fad(60,150)\fscx40\fscy40\frz-25\t(0,180,\fscx110\fscy110\frz6)\t(180,260,\fscx100\fscy100\frz0)}01
+Dialogue: 2,0:00:08.53,0:00:09.44,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}들어오던 복이
+Dialogue: 2,0:00:09.44,0:00:10.43,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}그냥 {\c&H00E5FF&}멈춰요.{\c&HFFFFFF&}
+Dialogue: 2,0:00:10.43,0:00:11.91,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}무조건 {\c&H00E5FF&}밝게!{\c&HFFFFFF&}
+Dialogue: 2,0:00:11.84,0:00:12.59,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번째!
+Dialogue: 2,0:00:12.59,0:00:13.25,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}신발{\c&HFFFFFF&} 꺼내
+Dialogue: 2,0:00:13.25,0:00:14.22,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두셨죠?
+Dialogue: 3,0:00:11.86,0:00:14.17,Badge,,0,0,0,,{\fad(60,150)\fscx40\fscy40\frz-25\t(0,180,\fscx110\fscy110\frz6)\t(180,260,\fscx100\fscy100\frz0)}02
+Dialogue: 2,0:00:14.16,0:00:14.86,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}흩어진 신발이
+Dialogue: 2,0:00:14.86,0:00:15.91,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}기운을{\c&HFFFFFF&} 막아요.
+Dialogue: 2,0:00:15.91,0:00:17.29,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}바로 {\c&H00E5FF&}신발장에!{\c&HFFFFFF&}
+Dialogue: 2,0:00:17.22,0:00:17.96,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}세 번째!
+Dialogue: 2,0:00:17.96,0:00:18.89,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}현관 정면에
+Dialogue: 2,0:00:18.89,0:00:19.52,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}거울.{\c&HFFFFFF&}
+Dialogue: 3,0:00:17.24,0:00:19.47,Badge,,0,0,0,,{\fad(60,150)\fscx40\fscy40\frz-25\t(0,180,\fscx110\fscy110\frz6)\t(180,260,\fscx100\fscy100\frz0)}03
+Dialogue: 2,0:00:19.46,0:00:20.17,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}들어온 복을,
+Dialogue: 2,0:00:20.17,0:00:21.09,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}그대로 {\c&H00E5FF&}튕겨{\c&HFFFFFF&}
+Dialogue: 2,0:00:21.09,0:00:21.76,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}냅니다.
+Dialogue: 2,0:00:21.70,0:00:22.59,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}거울은 꼭
+Dialogue: 2,0:00:22.59,0:00:23.81,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}옆면에{\c&HFFFFFF&} 두세요!
+Dialogue: 2,0:00:23.75,0:00:24.85,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}오늘 퇴근하면,
+Dialogue: 2,0:00:24.85,0:00:25.96,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}현관부터{\c&HFFFFFF&} 확인해
+Dialogue: 2,0:00:25.96,0:00:26.80,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}보세요!
+Dialogue: 1,0:00:00.00,0:00:27.45,Title,,0,0,0,,현관에 이거 있으면\N돈 다 샙니다
