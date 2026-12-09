@@ -2,12 +2,12 @@
   "hook_title": "현관에 이거 있으면\\N돈 다 샙니다",
   "gap": 0.1,
   "voice_speed": 1.08,
-  "output": "현관풍수_shorts_v4.mp4",
+  "output": "현관풍수_shorts_v5.mp4",
   "lines": [
     {
       "text": "현관에 이거 있으면, 돈 다 새어 나갑니다.",
       "clip": [
-        "px34616",
+        "px5132",
         "px51592",
         "px36529"
       ],

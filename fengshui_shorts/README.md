@@ -40,4 +40,4 @@ python3 make_short.py episodes/01_현관풍수/episode.json
 - ffmpeg (libass 포함), Python 3
 - 네트워크: `pixabay.com`, `cdn.pixabay.com`, `mixkit.co`, `assets.mixkit.co`, `api.elevenlabs.io`
 - 로컬 PC에서 돌릴 땐 환경변수 `ELEVENLABS_API_KEY`
-- 폰트: `fonts/` (Noto Sans KR, Black Han Sans — OFL 무료 폰트)
+- 폰트: `fonts/` — 제목 여기어때 잘난체(상업용 무료), 자막 Black Han Sans·Noto Sans KR(OFL)

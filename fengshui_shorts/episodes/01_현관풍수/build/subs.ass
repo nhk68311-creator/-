@@ -8,7 +8,8 @@ WrapStyle: 2
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Word,Black Han Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,10,5,5,60,60,0,1
 Style: Badge,Black Han Sans,150,&H00000000,&H00FFFFFF,&H0000E5FF,&H00000000,0,0,0,0,100,100,0,0,3,34,0,8,60,60,560,1
-Style: Title,Black Han Sans,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,22,0,8,60,60,200,1
+Style: TitleTop,Jalnan Gothic,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,8,6,8,40,40,0,1
+Style: TitleMain,Jalnan Gothic,124,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,11,8,8,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -44,4 +45,5 @@ Dialogue: 2,0:00:22.59,0:00:23.81,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t
 Dialogue: 2,0:00:23.75,0:00:24.85,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}오늘 퇴근하면,
 Dialogue: 2,0:00:24.85,0:00:25.96,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}현관부터{\c&HFFFFFF&} 확인해
 Dialogue: 2,0:00:25.96,0:00:26.80,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}보세요!
-Dialogue: 1,0:00:00.00,0:00:27.45,Title,,0,0,0,,현관에 이거 있으면\N돈 다 샙니다
+Dialogue: 1,0:00:00.00,0:00:27.45,TitleTop,,0,0,0,,{\an8\move(540,120,540,190,0,260)\fad(200,0)}현관에 이거 있으면
+Dialogue: 1,0:00:00.12,0:00:27.45,TitleMain,,0,0,0,,{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)\t(2000,2150,\fscx109\fscy109)\t(2150,2320,\fscx100\fscy100)\t(4000,4150,\fscx109\fscy109)\t(4150,4320,\fscx100\fscy100)\t(6000,6150,\fscx109\fscy109)\t(6150,6320,\fscx100\fscy100)\t(8000,8150,\fscx109\fscy109)\t(8150,8320,\fscx100\fscy100)\t(10000,10150,\fscx109\fscy109)\t(10150,10320,\fscx100\fscy100)\t(12000,12150,\fscx109\fscy109)\t(12150,12320,\fscx100\fscy100)\t(14000,14150,\fscx109\fscy109)\t(14150,14320,\fscx100\fscy100)\t(16000,16150,\fscx109\fscy109)\t(16150,16320,\fscx100\fscy100)\t(18000,18150,\fscx109\fscy109)\t(18150,18320,\fscx100\fscy100)\t(20000,20150,\fscx109\fscy109)\t(20150,20320,\fscx100\fscy100)\t(22000,22150,\fscx109\fscy109)\t(22150,22320,\fscx100\fscy100)\t(24000,24150,\fscx109\fscy109)\t(24150,24320,\fscx100\fscy100)\t(26000,26150,\fscx109\fscy109)\t(26150,26320,\fscx100\fscy100)}돈 다 샙니다

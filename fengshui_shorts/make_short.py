@@ -262,6 +262,27 @@ def chunks(ws, max_chars=8):
     return out
 
 
+def title_events(hook, end):
+    """상단 제목: 1줄째 흰색이 위에서 미끄러져 내려오고, 2줄째 노란 큰 글씨가
+    튕기듯 등장한 뒤 2초마다 살짝 두근거린다."""
+    parts = hook.replace("\n", r"\N").split(r"\N")
+    ev, T = [], ass_time(end)
+    if len(parts) > 1:
+        top, main = parts[0], " ".join(parts[1:])
+        ev.append(f"Dialogue: 1,{ass_time(0)},{T},TitleTop,,0,0,0,,"
+                  r"{\an8\move(540,120,540,190,0,260)\fad(200,0)}" + top)
+    else:
+        main = parts[0]
+    pulse = "".join(rf"\t({t},{t+150},\fscx109\fscy109)\t({t+150},{t+320},\fscx100\fscy100)"
+                    for t in range(2000, int(end * 1000) - 400, 2000))
+    ev.append(f"Dialogue: 1,{ass_time(0.12)},{T},TitleMain,,0,0,0,,"
+              r"{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&"
+              r"\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)"
+              r"\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)"
+              + pulse + "}" + main)
+    return ev
+
+
 def make_ass(ep, timing, words, end, path):
     YEL, WHT = r"{\c&H00E5FF&}", r"{\c&HFFFFFF&}"
     ev = []
@@ -283,8 +304,7 @@ def make_ass(ep, timing, words, end, path):
                       r"\t(180,260,\fscx100\fscy100\frz0)}" + b)
     hook = ep.get("hook_title")
     if hook:
-        ev.append(f"Dialogue: 1,{ass_time(0)},{ass_time(end)},Title,,0,0,0,,"
-                  + hook.replace("\n", r"\N"))
+        ev += title_events(hook, end)
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -295,7 +315,8 @@ WrapStyle: 2
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Word,Black Han Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,10,5,5,60,60,0,1
 Style: Badge,Black Han Sans,150,&H00000000,&H00FFFFFF,&H0000E5FF,&H00000000,0,0,0,0,100,100,0,0,3,34,0,8,60,60,560,1
-Style: Title,Black Han Sans,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,22,0,8,60,60,200,1
+Style: TitleTop,Jalnan Gothic,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,8,6,8,40,40,0,1
+Style: TitleMain,Jalnan Gothic,124,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,11,8,8,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -358,10 +379,12 @@ def render(ep, ep_dir, cache, fonts):
     bgm_url = ep.get("bgm", DEFAULT_BGM)
     bgm = fetch(bgm_url, f"{cache}/bgm_{os.path.basename(bgm_url)}")
     inputs += ["-i", voice, "-stream_loop", "-1", "-i", bgm]
-    filters.append(f"[{ai+1}:a]volume={ep.get('bgm_volume', 0.14)},atrim=0:{end:.3f},"
+    # 곡마다 음량이 달라서 먼저 일정하게 맞춘 뒤(-20 LUFS) 크기를 정한다
+    filters.append(f"[{ai+1}:a]loudnorm=I=-20:TP=-2,aresample=44100,"
+                   f"volume={ep.get('bgm_volume', 1.0)},atrim=0:{end:.3f},"
                    f"afade=t=out:st={end-1.0:.3f}:d=1.0[bg]")
     filters.append(f"[{ai}:a]apad=whole_dur={end:.3f},volume=1.6,asplit[vo][vk]")
-    filters.append("[bg][vk]sidechaincompress=threshold=0.05:ratio=5:release=300[bgd]")
+    filters.append("[bg][vk]sidechaincompress=threshold=0.1:ratio=2.5:release=300[bgd]")
     mix, k = ["[bgd]", "[vo]"], ai + 2
     t = 0.0
     for i, (c, d, line, first) in enumerate(shots):   # 몽타주 컷마다 짧은 휙 소리
