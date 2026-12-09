@@ -170,7 +170,9 @@ def spend(n, log_path):
 def tts(ep, out_dir, log_path):
     mp3, aj = f"{out_dir}/voice_raw.mp3", f"{out_dir}/align.json"
     text = " ".join(l["text"] for l in ep["lines"])
-    key = json.dumps([VOICE_ID, VOICE_MODEL, ep.get("voice_settings"),
+    voice_id = ep.get("voice_id", VOICE_ID)        # 시험용 덮어쓰기(기본은 채널 고정 목소리)
+    model = ep.get("voice_model", VOICE_MODEL)
+    key = json.dumps([voice_id, model, ep.get("voice_settings"),
                       [l["text"] for l in ep["lines"]]], ensure_ascii=False)
     kf = f"{out_dir}/voice_key.txt"
     if os.path.exists(mp3) and os.path.exists(kf) and open(kf).read() == key:
@@ -178,11 +180,11 @@ def tts(ep, out_dir, log_path):
     if len(text) > MAX_CHARS_PER_VIDEO:
         sys.exit(f"대본이 {len(text)}자입니다. 1편당 {MAX_CHARS_PER_VIDEO}자 이하로 줄여 주세요.")
     log, month = spend(len(text), log_path)
-    body = {"text": text, "model_id": VOICE_MODEL, "language_code": "ko"}
+    body = {"text": text, "model_id": model, "language_code": "ko"}
     if ep.get("voice_settings"):
         body["voice_settings"] = ep["voice_settings"]
     req = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps"
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps"
         "?output_format=mp3_44100_128",
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json",
