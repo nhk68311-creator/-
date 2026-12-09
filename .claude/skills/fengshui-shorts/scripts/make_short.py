@@ -20,7 +20,7 @@ UA = {"User-Agent": "Mozilla/5.0"}
 # 채널 고정 설정 ─ 에피소드마다 바꾸지 않는다.
 VOICE_ID = "iWLjl1zCuqXRkW6494ve"   # ElevenLabs 'Jisoo' (한국어, SNS용 또렷한 톤)
 VOICE_MODEL = "eleven_v3"
-DEFAULT_BGM = "https://assets.mixkit.co/music/33/33.mp3"  # Mixkit 'Motivating Mornings' (채널 고정)
+DEFAULT_BGM = "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3"  # Kevin MacLeod, CC BY 4.0 (설명란 출처 표기 필수)
 # 크레딧 예산: 하루 2편 x 30일 = 60편/월, 1편당 나레이션 최대 300자(약 300 크레딧)
 VIDEOS_PER_MONTH = 60
 MAX_CHARS_PER_VIDEO = 300
