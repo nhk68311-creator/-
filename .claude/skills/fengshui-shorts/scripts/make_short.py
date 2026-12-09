@@ -8,7 +8,9 @@ episode.json 하나로 다음을 자동 처리한다.
   4) 1080x1920 편집: 컷마다 줌 펀치 + 플래시 전환, 단어 단위 팝업 자막,
      번호 배지(01/02/03), 효과음, 진행 바, BGM 자동 덕킹
 
-사용법:  python3 make_short.py episodes/01_현관풍수/episode.json
+사용법:  python3 make_short.py <작업폴더>/episodes/01_현관풍수/episode.json
+  작업폴더(episodes 의 상위 폴더)에 .cache/ 와 credits_log.json 이 생긴다.
+  다른 위치를 쓰려면 환경변수 SHORTS_WORK 로 지정.
 """
 import base64, json, os, re, subprocess, sys, urllib.parse, urllib.request
 
@@ -18,7 +20,7 @@ UA = {"User-Agent": "Mozilla/5.0"}
 # 채널 고정 설정 ─ 에피소드마다 바꾸지 않는다.
 VOICE_ID = "iWLjl1zCuqXRkW6494ve"   # ElevenLabs 'Jisoo' (한국어, SNS용 또렷한 톤)
 VOICE_MODEL = "eleven_v3"
-DEFAULT_BGM = "https://assets.mixkit.co/music/480/480.mp3"  # Mixkit 'Curiosity' (정보형)
+DEFAULT_BGM = "https://assets.mixkit.co/music/33/33.mp3"  # Mixkit 'Motivating Mornings' (채널 고정)
 # 크레딧 예산: 하루 2편 x 30일 = 60편/월, 1편당 나레이션 최대 300자(약 300 크레딧)
 VIDEOS_PER_MONTH = 60
 MAX_CHARS_PER_VIDEO = 300
@@ -413,7 +415,9 @@ def render(ep, ep_dir, cache, fonts):
 
 
 if __name__ == "__main__":
-    ep_path = sys.argv[1]
+    ep_path = os.path.abspath(sys.argv[1])
     here = os.path.dirname(os.path.abspath(__file__))
+    ep_dir = os.path.dirname(ep_path)
+    work = os.environ.get("SHORTS_WORK") or os.path.dirname(os.path.dirname(ep_dir))
     ep = json.load(open(ep_path, encoding="utf-8"))
-    render(ep, os.path.dirname(os.path.abspath(ep_path)), f"{here}/.cache", f"{here}/fonts")
+    render(ep, ep_dir, f"{work}/.cache", os.path.join(os.path.dirname(here), "fonts"))
