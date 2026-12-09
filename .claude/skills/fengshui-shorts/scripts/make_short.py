@@ -346,6 +346,32 @@ def shot_filter(i, d, line):
     return f + f",trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}]"
 
 
+def lufs(path):
+    """파일 전체의 평균 음량(LUFS)."""
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    return float(m[-1]) if m else -20.0
+
+
+def add_bgm(video, ep, cache, end, out):
+    """마지막 단계: 배경음악을 곡 처음부터 '그대로' 깐다.
+    자르거나 이어 붙이지 않고, 말할 때 줄이지도(덕킹) 않고, 음량도 실시간으로 바꾸지 않는다.
+    곡 전체 음량을 한 번 재서 고정 이득만 준다. 영상이 끝나는 마지막 1.5초만 부드럽게 줄인다."""
+    url = ep.get("bgm", DEFAULT_BGM)
+    bgm = fetch(url, f"{cache}/bgm_{os.path.basename(url)}")
+    gain = ep.get("bgm_lufs", -27) - lufs(bgm)        # 나레이션(-16)보다 약 11dB 아래
+    loop = ["-stream_loop", "-1"] if duration(bgm) < end else []   # 곡이 영상보다 짧을 때만 반복
+    fc = (f"[1:a]aresample=44100,volume={gain:.2f}dB,atrim=0:{end:.3f},"
+          f"afade=t=out:st={max(0, end - 1.5):.3f}:d=1.5[bg];"
+          f"[0:a][bg]amix=inputs=2:duration=first:normalize=0,"
+          f"alimiter=limit=0.89:level=false[a]")
+    run(["ffmpeg", "-y", "-v", "error", "-i", video, *loop, "-i", bgm,
+         "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart",
+         "-t", f"{end:.3f}", out])
+
+
 def render(ep, ep_dir, cache, fonts):
     out_dir = f"{ep_dir}/build"
     os.makedirs(out_dir, exist_ok=True)
@@ -376,18 +402,12 @@ def render(ep, ep_dir, cache, fonts):
     inputs += ["-f", "lavfi", "-i", f"color=c=0xFFE500:s={W}x14:r={FPS}:d={end:.3f}"]
     filters.append(f"[cat][{n}:v]overlay=x='-w+w*t/{end:.3f}':y={H-14}:shortest=1,"
                    f"subtitles={ass}:fontsdir={fonts}[vout]")
-    # 오디오: 나레이션 + BGM(덕킹) + 효과음
+    # 오디오 1단계: 나레이션 + 효과음 (배경음악은 마지막 단계에서 따로 붙인다)
     ai = n + 1
-    bgm_url = ep.get("bgm", DEFAULT_BGM)
-    bgm = fetch(bgm_url, f"{cache}/bgm_{os.path.basename(bgm_url)}")
-    inputs += ["-i", voice, "-stream_loop", "-1", "-i", bgm]
-    # 곡마다 음량이 달라서 먼저 일정하게 맞춘 뒤(-20 LUFS) 크기를 정한다
-    filters.append(f"[{ai+1}:a]loudnorm=I=-20:TP=-2,aresample=44100,"
-                   f"volume={ep.get('bgm_volume', 1.0)},atrim=0:{end:.3f},"
-                   f"afade=t=out:st={end-1.0:.3f}:d=1.0[bg]")
-    filters.append(f"[{ai}:a]apad=whole_dur={end:.3f},volume=1.6,asplit[vo][vk]")
-    filters.append("[bg][vk]sidechaincompress=threshold=0.1:ratio=2.5:release=300[bgd]")
-    mix, k = ["[bgd]", "[vo]"], ai + 2
+    inputs += ["-i", voice]
+    vgain = -16 - lufs(voice)          # 나레이션을 -16 LUFS 로 (고정 이득, 출렁임 없음)
+    mix, k = [f"[vo]"], ai + 1
+    filters.append(f"[{ai}:a]apad=whole_dur={end:.3f},volume={vgain:.2f}dB[vo]")
     t = 0.0
     for i, (c, d, line, first) in enumerate(shots):   # 몽타주 컷마다 짧은 휙 소리
         if i and line is shots[i - 1][2]:
@@ -403,13 +423,14 @@ def render(ep, ep_dir, cache, fonts):
             vol = {"whoosh": 0.5, "pop": 0.7, "bell": 0.45, "coin": 0.6}[name]
             filters.append(f"[{k}:a]volume={vol},adelay={delay}|{delay}[s{k}]")
             mix.append(f"[s{k}]"); k += 1
-    filters.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0,"
-                   "loudnorm=I=-14:TP=-1.5[aout]")
-    out = f"{ep_dir}/{ep['output']}"
+    filters.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[aout]")
+    nobgm = f"{out_dir}/no_bgm.mp4"
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(filters),
          "-map", "[vout]", "-map", "[aout]", "-t", f"{end:.3f}",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", out])
+         "-c:a", "pcm_s16le", "-ar", "44100", "-f", "matroska", nobgm])
+    out = f"{ep_dir}/{ep['output']}"
+    add_bgm(nobgm, ep, cache, end, out)
     print(f"완성: {out}  ({end:.1f}초)")
     return out
 

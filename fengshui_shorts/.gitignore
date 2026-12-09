@@ -2,3 +2,4 @@
 episodes/*/build/*.wav
 episodes/*/build/segs.txt
 episodes/*/candidates/
+episodes/*/build/no_bgm.mp4
