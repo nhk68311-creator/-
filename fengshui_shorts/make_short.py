@@ -10,7 +10,7 @@ episode.json 하나로 다음을 자동 처리한다.
 
 사용법:  python3 make_short.py episodes/01_현관풍수/episode.json
 """
-import base64, json, os, re, subprocess, sys, urllib.request
+import base64, json, os, re, subprocess, sys, urllib.parse, urllib.request
 
 W, H, FPS = 1080, 1920, 30
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -67,14 +67,50 @@ def mixkit_search(q, cache):
     return _search_cache[q]
 
 
+def pixabay_search(q, cache):
+    """Pixabay 영상 검색. 세로 영상을 앞에, 가로 영상을 뒤에 둔 [(id, url)] 목록.
+    키(환경변수 PIXABAY_API_KEY)가 없으면 빈 목록."""
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key:
+        return []
+    ck = f"px:{q}"
+    if ck not in _search_cache:
+        url = ("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
+            {"key": key, "q": q, "per_page": 50, "safesearch": "true"}))
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                hits = json.load(r).get("hits", [])
+        except Exception as e:
+            print(f"Pixabay 검색 실패({q}): {e} → Mixkit 사용")
+            hits = []
+        vert, horiz = [], []
+        for h in hits:
+            v = h["videos"].get("large") or {}
+            if not v.get("url"):
+                v = h["videos"]["medium"]
+            (vert if v["height"] > v["width"] else horiz).append((f"px{h['id']}", v["url"]))
+        _search_cache[ck] = vert + horiz
+    return _search_cache[ck]
+
+
 def source(clip, cache, ep_dir):
-    """clip: 숫자 = Mixkit 영상 ID / "q:검색어" = Mixkit에서 검색해 안 쓴 첫 영상 /
-    그 밖의 문자열 = 에피소드 폴더 기준 파일 경로."""
+    """clip: 숫자 = Mixkit 영상 ID / "q:검색어" = Pixabay(세로 우선) → Mixkit 순으로 검색해
+    안 쓴 첫 영상 / "px123" = Pixabay 영상 ID / 그 밖의 문자열 = 에피소드 폴더 기준 파일 경로."""
     if isinstance(clip, str) and clip.startswith("q:"):
-        ids = [i for i in mixkit_search(clip[2:], cache) if i not in _used]
+        q = clip[2:]
+        for pid, url in pixabay_search(q, cache):
+            if pid not in _used:
+                _used.add(pid)
+                print(f"  {q} → Pixabay {pid}")
+                return fetch(url, f"{cache}/{pid}.mp4")
+        ids = [i for i in mixkit_search(q, cache) if i not in _used]
         if not ids:
-            sys.exit(f"Mixkit 검색 결과 없음: {clip}")
+            sys.exit(f"검색 결과 없음: {clip}")
+        print(f"  {q} → Mixkit {ids[0]}")
         clip = ids[0]
+    if isinstance(clip, str) and clip.startswith("px"):
+        _used.add(clip)
+        return f"{cache}/{clip}.mp4"   # 이전에 검색해서 받아 둔 파일
     if isinstance(clip, str) and not clip.isdigit():
         return os.path.join(ep_dir, clip)
     cid = int(clip)
