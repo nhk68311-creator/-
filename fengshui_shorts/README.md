@@ -34,7 +34,7 @@ python3 make_short.py episodes/01_현관풍수/episode.json
 | `voice_speed` | 나레이션 속도 (기본 1.0) |
 | `bgm`, `bgm_volume` | 배경음악 URL과 크기 |
 | `hook_title` | 상단 고정 후킹 제목 (`\\N` = 줄바꿈) |
-| `lines[]` | `text`(문장), `clip`(Mixkit 영상 ID, `"q:검색어"`, 파일 경로, 또는 이들의 목록 = 빠른 컷), `highlight`(노란색 단어), `start`(영상 시작초), `badge`(`01` 같은 번호 배지), `sfx`(`whoosh`/`pop`/`bell`/`coin`), `shake`(화면 흔들림) |
+| `lines[]` | `text`(문장), `clip`(Mixkit 영상 ID 숫자, Pixabay `"px아이디"`, `"q:검색어"`, 파일 경로, 또는 이들의 목록 = 빠른 컷), `highlight`(노란색 단어), `start`(영상 시작초), `badge`(`01` 같은 번호 배지), `sfx`(`whoosh`/`pop`/`bell`/`coin`), `shake`(화면 흔들림) |
 
 ## 필요한 것
 - ffmpeg (libass 포함), Python 3
