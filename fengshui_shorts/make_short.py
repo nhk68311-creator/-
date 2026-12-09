@@ -67,35 +67,57 @@ def mixkit_search(q, cache):
     return _search_cache[q]
 
 
-def pixabay_search(q, cache):
-    """Pixabay 영상 검색. 세로 영상을 앞에, 가로 영상을 뒤에 둔 [(id, url)] 목록.
-    키(환경변수 PIXABAY_API_KEY)가 없으면 빈 목록."""
+def _pixabay(params):
     key = os.environ.get("PIXABAY_API_KEY")
     if not key:
-        return []
+        return None
+    url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": key, **params})
+    try:   # 브라우저 UA가 없으면 Cloudflare가 막는다
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            return json.load(r).get("hits", [])
+    except Exception as e:
+        print(f"Pixabay 요청 실패({params.get('q') or params.get('id')}): {e}")
+        return None
+
+
+def _best(h):
+    """가장 큰 화질(보통 4K/1080p)의 파일. 가로 영상도 4K면 세로로 잘라도 선명하다."""
+    for k in ("large", "medium", "small"):
+        v = h["videos"].get(k) or {}
+        if v.get("url"):
+            return v
+    return {}
+
+
+def pixabay_search(q, cache):
+    """Pixabay 검색 결과 [(px아이디, url)]. 주제 관련도 순서를 지키되,
+    상위 5개 안의 세로 영상은 앞으로 당긴다. 'ai generated' 태그는 뺀다."""
     ck = f"px:{q}"
     if ck not in _search_cache:
-        url = ("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
-            {"key": key, "q": q, "per_page": 50, "safesearch": "true"}))
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                hits = json.load(r).get("hits", [])
-        except Exception as e:
-            print(f"Pixabay 검색 실패({q}): {e} → Mixkit 사용")
-            hits = []
-        vert, horiz = [], []
-        for h in hits:
-            v = h["videos"].get("large") or {}
-            if not v.get("url"):
-                v = h["videos"]["medium"]
-            (vert if v["height"] > v["width"] else horiz).append((f"px{h['id']}", v["url"]))
-        _search_cache[ck] = vert + horiz
+        hits = _pixabay({"q": q, "per_page": 50, "safesearch": "true"}) or []
+        hits = [h for h in hits if "ai generated" not in h.get("tags", "") and _best(h)]
+        top, rest = hits[:5], hits[5:]
+        top.sort(key=lambda h: _best(h)["height"] <= _best(h)["width"])  # 세로 먼저(안정 정렬)
+        _search_cache[ck] = [(f"px{h['id']}", _best(h)["url"]) for h in top + rest]
     return _search_cache[ck]
 
 
+def pixabay_by_id(pid, cache):
+    path = f"{cache}/{pid}.mp4"
+    if os.path.exists(path):
+        return path
+    hits = _pixabay({"id": pid[2:]})
+    if not hits:
+        sys.exit(f"Pixabay 영상 {pid}를 찾을 수 없음 (PIXABAY_API_KEY 확인)")
+    return fetch(_best(hits[0])["url"], path)
+
+
 def source(clip, cache, ep_dir):
-    """clip: 숫자 = Mixkit 영상 ID / "q:검색어" = Pixabay(세로 우선) → Mixkit 순으로 검색해
-    안 쓴 첫 영상 / "px123" = Pixabay 영상 ID / 그 밖의 문자열 = 에피소드 폴더 기준 파일 경로."""
+    """clip 형식
+      12345        Mixkit 영상 ID
+      "px12345"    Pixabay 영상 ID
+      "q:검색어"    Pixabay(관련도 순, 상위권 세로 우선) → Mixkit 순으로 검색해 안 쓴 첫 영상
+      그 밖의 문자열  에피소드 폴더 기준 파일 경로"""
     if isinstance(clip, str) and clip.startswith("q:"):
         q = clip[2:]
         for pid, url in pixabay_search(q, cache):
@@ -110,7 +132,7 @@ def source(clip, cache, ep_dir):
         clip = ids[0]
     if isinstance(clip, str) and clip.startswith("px"):
         _used.add(clip)
-        return f"{cache}/{clip}.mp4"   # 이전에 검색해서 받아 둔 파일
+        return pixabay_by_id(clip, cache)
     if isinstance(clip, str) and not clip.isdigit():
         return os.path.join(ep_dir, clip)
     cid = int(clip)

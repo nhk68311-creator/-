@@ -11,7 +11,9 @@ python3 make_short.py episodes/01_현관풍수/episode.json
 - 컷마다 줌 펀치 + 흰 플래시 전환, 첫 장면 흔들림
 - 01/02/03 번호 배지 + 효과음(휙, 띵, 동전), 하단 진행 바
 - 첫 문장은 `clip`에 영상을 여러 개 넣어 0.8~1초 컷 몽타주로 만든다(컷마다 휙 소리)
-- 영상은 전부 Mixkit 무료 영상 (AI 영상 생성 안 함 → 영상 비용 0)
+- 영상은 Pixabay + Mixkit 무료 영상 (AI 영상 생성 안 함 → 영상 비용 0)
+  - Pixabay는 4K 원본이 많아 세로로 잘라도 선명함. 환경 변수 `PIXABAY_API_KEY` 필요
+  - `q:검색어`는 Pixabay(관련도 순, 'ai generated' 태그 제외) → Mixkit 순으로 찾음
 
 ## 채널 고정 설정 (`make_short.py` 맨 위)
 - 목소리: ElevenLabs **Jisoo** (`iWLjl1zCuqXRkW6494ve`), 모델 `eleven_v3` — 에피소드에서 바꾸지 않음
@@ -36,6 +38,6 @@ python3 make_short.py episodes/01_현관풍수/episode.json
 
 ## 필요한 것
 - ffmpeg (libass 포함), Python 3
-- 네트워크: `mixkit.co`, `assets.mixkit.co`, `api.elevenlabs.io`
+- 네트워크: `pixabay.com`, `cdn.pixabay.com`, `mixkit.co`, `assets.mixkit.co`, `api.elevenlabs.io`
 - 로컬 PC에서 돌릴 땐 환경변수 `ELEVENLABS_API_KEY`
 - 폰트: `fonts/` (Noto Sans KR, Black Han Sans — OFL 무료 폰트)
