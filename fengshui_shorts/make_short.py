@@ -14,6 +14,15 @@ import base64, json, os, re, subprocess, sys, urllib.request
 
 W, H, FPS = 1080, 1920, 30
 UA = {"User-Agent": "Mozilla/5.0"}
+
+# 채널 고정 설정 ─ 에피소드마다 바꾸지 않는다.
+VOICE_ID = "iWLjl1zCuqXRkW6494ve"   # ElevenLabs 'Jisoo' (한국어, SNS용 또렷한 톤)
+VOICE_MODEL = "eleven_v3"
+DEFAULT_BGM = "https://assets.mixkit.co/music/480/480.mp3"  # Mixkit 'Curiosity' (정보형)
+# 크레딧 예산: 하루 2편 x 30일 = 60편/월, 1편당 나레이션 최대 300자(약 300 크레딧)
+VIDEOS_PER_MONTH = 60
+MAX_CHARS_PER_VIDEO = 300
+MONTHLY_BUDGET = VIDEOS_PER_MONTH * MAX_CHARS_PER_VIDEO   # 18,000 크레딧
 SFX = {  # Mixkit 무료 효과음 ID
     "whoosh": 1491, "pop": 2357, "bell": 600, "coin": 1936,
 }
@@ -41,11 +50,35 @@ def fetch(url, path):
     return path
 
 
+_search_cache, _used = {}, set()
+
+
+def mixkit_search(q, cache):
+    """Mixkit 검색 결과의 영상 ID 목록(순서대로)."""
+    if q not in _search_cache:
+        slug = re.sub(r"\s+", "-", q.strip().lower())
+        path = fetch(f"https://mixkit.co/free-stock-video/{slug}/", f"{cache}/search/{slug}.html")
+        h = open(path, encoding="utf-8", errors="ignore").read()
+        ids = []
+        for m in re.finditer(r"assets\.mixkit\.co/videos/(\d+)/\1-", h):
+            if m.group(1) not in ids:
+                ids.append(m.group(1))
+        _search_cache[q] = ids
+    return _search_cache[q]
+
+
 def source(clip, cache, ep_dir):
-    """clip: 숫자 = Mixkit 영상 ID, 문자열 = 에피소드 폴더 기준 파일 경로(AI 영상 등)."""
+    """clip: 숫자 = Mixkit 영상 ID / "q:검색어" = Mixkit에서 검색해 안 쓴 첫 영상 /
+    그 밖의 문자열 = 에피소드 폴더 기준 파일 경로."""
+    if isinstance(clip, str) and clip.startswith("q:"):
+        ids = [i for i in mixkit_search(clip[2:], cache) if i not in _used]
+        if not ids:
+            sys.exit(f"Mixkit 검색 결과 없음: {clip}")
+        clip = ids[0]
     if isinstance(clip, str) and not clip.isdigit():
         return os.path.join(ep_dir, clip)
     cid = int(clip)
+    _used.add(str(cid))
     for res in (1080, 720):
         try:
             return fetch(f"https://assets.mixkit.co/videos/{cid}/{cid}-{res}.mp4",
@@ -63,28 +96,49 @@ def sfx(name, cache):
 
 # ───────────────────────── 나레이션 ─────────────────────────
 
-def tts(ep, out_dir):
+def spend(n, log_path):
+    """이번 달 사용량을 기록하고 예산을 넘으면 멈춘다."""
+    import datetime
+    month = datetime.date.today().strftime("%Y-%m")
+    log = json.load(open(log_path)) if os.path.exists(log_path) else {}
+    m = log.setdefault(month, {"credits": 0, "videos": 0})
+    if m["credits"] + n > MONTHLY_BUDGET:
+        sys.exit(f"이번 달 나레이션 예산 초과: 사용 {m['credits']} + {n} > {MONTHLY_BUDGET}")
+    return log, month
+
+
+def tts(ep, out_dir, log_path):
     mp3, aj = f"{out_dir}/voice_raw.mp3", f"{out_dir}/align.json"
-    key = json.dumps([ep["voice_id"], ep.get("model_id"), ep.get("voice_settings"),
+    text = " ".join(l["text"] for l in ep["lines"])
+    key = json.dumps([VOICE_ID, VOICE_MODEL, ep.get("voice_settings"),
                       [l["text"] for l in ep["lines"]]], ensure_ascii=False)
     kf = f"{out_dir}/voice_key.txt"
     if os.path.exists(mp3) and os.path.exists(kf) and open(kf).read() == key:
-        return mp3, json.load(open(aj))
-    body = {"text": " ".join(l["text"] for l in ep["lines"]),
-            "model_id": ep.get("model_id", "eleven_v3"), "language_code": "ko"}
+        return mp3, json.load(open(aj))   # 대본이 그대로면 다시 만들지 않는다(크레딧 0)
+    if len(text) > MAX_CHARS_PER_VIDEO:
+        sys.exit(f"대본이 {len(text)}자입니다. 1편당 {MAX_CHARS_PER_VIDEO}자 이하로 줄여 주세요.")
+    log, month = spend(len(text), log_path)
+    body = {"text": text, "model_id": VOICE_MODEL, "language_code": "ko"}
     if ep.get("voice_settings"):
         body["voice_settings"] = ep["voice_settings"]
     req = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{ep['voice_id']}/with-timestamps"
+        f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps"
         "?output_format=mp3_44100_128",
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json",
                  # 클라우드 환경에선 프록시가 실제 키로 바꿔 넣는다. 로컬에선 환경변수 사용.
                  "xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy")})
-    r = json.load(urllib.request.urlopen(req, timeout=180))
+    resp = urllib.request.urlopen(req, timeout=180)
+    cost = int(resp.headers.get("character-cost") or len(text))
+    r = json.load(resp)
     open(mp3, "wb").write(base64.b64decode(r["audio_base64"]))
     json.dump(r["alignment"], open(aj, "w"), ensure_ascii=False)
     open(kf, "w").write(key)
+    log[month]["credits"] += cost
+    log[month]["videos"] += 1
+    json.dump(log, open(log_path, "w"), ensure_ascii=False, indent=2)
+    print(f"나레이션 생성: {cost} 크레딧 (이번 달 {log[month]['credits']}/{MONTHLY_BUDGET}, "
+          f"{log[month]['videos']}편)")
     return mp3, r["alignment"]
 
 
@@ -214,17 +268,23 @@ def shot_filter(i, d, line):
 def render(ep, ep_dir, cache, fonts):
     out_dir = f"{ep_dir}/build"
     os.makedirs(out_dir, exist_ok=True)
-    raw, align = tts(ep, out_dir)
+    raw, align = tts(ep, out_dir, os.path.join(os.path.dirname(cache), "credits_log.json"))
     voice, timing, words = tighten(raw, words_with_times(ep, align), out_dir,
                                    ep.get("gap", 0.12), ep.get("voice_speed", 1.0))
     end = timing[-1][1] + 0.8
     starts = [s for s, _ in timing] + [end]
     starts[0] = 0.0
-    n = len(ep["lines"])
+    # 한 문장에 영상을 여러 개 주면 빠르게 잘라 붙인다(초반 몰입용 몽타주)
+    shots = []
+    for li, line in enumerate(ep["lines"]):
+        clips = line["clip"] if isinstance(line["clip"], list) else [line["clip"]]
+        seg = (starts[li + 1] - starts[li]) / len(clips)
+        for ci, c in enumerate(clips):
+            shots.append((c, seg, line, li == 0 and ci == 0))
+    n = len(shots)
     inputs, filters = [], []
-    for i, line in enumerate(ep["lines"]):
-        d = starts[i + 1] - starts[i]
-        src = source(line["clip"], cache, ep_dir)
+    for i, (c, d, line, first) in enumerate(shots):
+        src = source(c, cache, ep_dir)
         inputs += ["-stream_loop", "-1", "-ss", str(line.get("start", 0.3)),
                    "-t", f"{d + 0.1:.3f}", "-i", src]
         filters.append(shot_filter(i, d, line))
@@ -237,13 +297,22 @@ def render(ep, ep_dir, cache, fonts):
                    f"subtitles={ass}:fontsdir={fonts}[vout]")
     # 오디오: 나레이션 + BGM(덕킹) + 효과음
     ai = n + 1
-    bgm = fetch(ep["bgm"], f"{cache}/bgm_{os.path.basename(ep['bgm'])}")
+    bgm_url = ep.get("bgm", DEFAULT_BGM)
+    bgm = fetch(bgm_url, f"{cache}/bgm_{os.path.basename(bgm_url)}")
     inputs += ["-i", voice, "-stream_loop", "-1", "-i", bgm]
-    filters.append(f"[{ai+1}:a]volume={ep.get('bgm_volume', 0.18)},atrim=0:{end:.3f},"
+    filters.append(f"[{ai+1}:a]volume={ep.get('bgm_volume', 0.14)},atrim=0:{end:.3f},"
                    f"afade=t=out:st={end-1.0:.3f}:d=1.0[bg]")
     filters.append(f"[{ai}:a]apad=whole_dur={end:.3f},volume=1.6,asplit[vo][vk]")
     filters.append("[bg][vk]sidechaincompress=threshold=0.05:ratio=5:release=300[bgd]")
     mix, k = ["[bgd]", "[vo]"], ai + 2
+    t = 0.0
+    for i, (c, d, line, first) in enumerate(shots):   # 몽타주 컷마다 짧은 휙 소리
+        if i and line is shots[i - 1][2]:
+            inputs += ["-i", sfx("whoosh", cache)]
+            dl = max(0, int((t - 0.2) * 1000))
+            filters.append(f"[{k}:a]volume=0.35,adelay={dl}|{dl}[s{k}]")
+            mix.append(f"[s{k}]"); k += 1
+        t += d
     for i, line in enumerate(ep["lines"]):
         for name in line.get("sfx", ["whoosh"] if i > 0 else []):
             inputs += ["-i", sfx(name, cache)]

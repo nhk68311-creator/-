@@ -1,16 +1,16 @@
 {
   "hook_title": "현관에 이거 있으면\\N돈 다 샙니다",
-  "voice_id": "iWLjl1zCuqXRkW6494ve",
-  "model_id": "eleven_v3",
-  "bgm": "https://assets.mixkit.co/music/593/593.mp3",
-  "bgm_volume": 0.16,
   "gap": 0.1,
   "voice_speed": 1.08,
-  "output": "현관풍수_shorts_v2.mp4",
+  "output": "현관풍수_shorts_v3.mp4",
   "lines": [
     {
       "text": "현관에 이거 있으면, 돈 다 새어 나갑니다.",
-      "clip": "ai/hook.mp4",
+      "clip": [
+        18304,
+        18299,
+        18263
+      ],
       "highlight": [
         "돈",
         "새어"
@@ -18,7 +18,8 @@
       "sfx": [
         "coin"
       ],
-      "shake": true
+      "shake": true,
+      "start": 0.5
     },
     {
       "text": "풍수에서 현관은, 돈이 들어오는 입구거든요.",
@@ -29,7 +30,7 @@
     },
     {
       "text": "첫 번째! 현관이 어두우면?",
-      "clip": "ai/dark_light.mp4",
+      "clip": 17438,
       "highlight": [
         "어두우면?"
       ],
@@ -37,12 +38,11 @@
       "sfx": [
         "whoosh",
         "bell"
-      ],
-      "start": 0.0
+      ]
     },
     {
       "text": "들어오던 복이 그냥 멈춰요. 무조건 밝게!",
-      "clip": 14595,
+      "clip": 46393,
       "highlight": [
         "멈춰요.",
         "밝게!"
@@ -62,12 +62,11 @@
     },
     {
       "text": "흩어진 신발이 기운을 막아요. 바로 신발장에!",
-      "clip": "ai/dark_light.mp4",
+      "clip": 14766,
       "highlight": [
         "기운을",
         "신발장에!"
-      ],
-      "start": 0.0
+      ]
     },
     {
       "text": "세 번째! 현관 정면에 거울.",
@@ -83,7 +82,7 @@
     },
     {
       "text": "들어온 복을, 그대로 튕겨 냅니다.",
-      "clip": "ai/mirror.mp4",
+      "clip": 42733,
       "highlight": [
         "튕겨"
       ]
