@@ -303,9 +303,17 @@ def make_ass(ep, timing, words, end, path):
         if line.get("badge"):
             s, e = timing[li][0], timing[li][1] + 0.1
             b = line["badge"]
+            # 번호: 배경 없이 잘난체 노란 큰 숫자. 위에서 떨어지며 흰색→노란색으로 번쩍,
+            # 살짝 튕긴 뒤 좌우로 한 번 흔들린다. 위에 작은 'POINT' 라벨이 뒤따라 나온다.
             ev.append(f"Dialogue: 3,{ass_time(s)},{ass_time(e)},Badge,,0,0,0,,"
-                      r"{\fad(60,150)\fscx40\fscy40\frz-25\t(0,180,\fscx110\fscy110\frz6)"
-                      r"\t(180,260,\fscx100\fscy100\frz0)}" + b)
+                      r"{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&"
+                      r"\fscx150\fscy150\frz-20"
+                      r"\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)"
+                      r"\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)"
+                      r"\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}" + b)
+            ev.append(f"Dialogue: 3,{ass_time(s + 0.18)},{ass_time(e)},BadgeLabel,,0,0,0,,"
+                      r"{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60"
+                      r"\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT")
     hook = ep.get("hook_title")
     if hook:
         ev += title_events(hook, end)
@@ -318,7 +326,8 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Word,Black Han Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,10,5,5,60,60,0,1
-Style: Badge,Black Han Sans,150,&H00000000,&H00FFFFFF,&H0000E5FF,&H00000000,0,0,0,0,100,100,0,0,3,34,0,8,60,60,560,1
+Style: Badge,Jalnan Gothic,240,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,14,10,5,40,40,0,1
+Style: BadgeLabel,Jalnan Gothic,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,4,0,1,8,6,5,40,40,0,1
 Style: TitleTop,Jalnan Gothic,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,8,6,8,40,40,0,1
 Style: TitleMain,Jalnan Gothic,124,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,11,8,8,40,40,0,1
 
@@ -362,7 +371,7 @@ def add_bgm(video, ep, cache, end, out):
     곡 전체 음량을 한 번 재서 고정 이득만 준다. 영상이 끝나는 마지막 1.5초만 부드럽게 줄인다."""
     url = ep.get("bgm", DEFAULT_BGM)
     bgm = fetch(url, f"{cache}/bgm_{os.path.basename(url)}")
-    gain = ep.get("bgm_lufs", -27) - lufs(bgm)        # 나레이션(-16)보다 약 11dB 아래
+    gain = ep.get("bgm_lufs", -24) - lufs(bgm)        # 나레이션(-16)보다 약 8dB 아래
     loop = ["-stream_loop", "-1"] if duration(bgm) < end else []   # 곡이 영상보다 짧을 때만 반복
     fc = (f"[1:a]aresample=44100,volume={gain:.2f}dB,atrim=0:{end:.3f},"
           f"afade=t=out:st={max(0, end - 1.5):.3f}:d=1.5[bg];"
