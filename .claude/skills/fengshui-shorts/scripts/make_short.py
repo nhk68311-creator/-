@@ -283,6 +283,7 @@ def title_events(hook, end):
               r"{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&"
               r"\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)"
               r"\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)"
+              + (rf"\fs{int(124 * 7.5 / len(main))}" if len(main) > 8 else "")
               + pulse + "}" + main)
     return ev
 
