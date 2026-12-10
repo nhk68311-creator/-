@@ -148,14 +148,16 @@ def source(clip, cache, ep_dir):
     sys.exit(f"Mixkit 영상 {cid} 다운로드 실패")
 
 
-def synth_doong(path):
-    """'두둥!' — 낮은 북 두 번(작게 → 크게). 휴대폰 스피커에서도 들리도록 배음을 섞는다."""
+def synth_doong(path, single=False):
+    """'두둥!' — 낮은 북 두 번(작게 → 크게). single=True 면 '둥' 한 번.
+    휴대폰 스피커에서도 들리도록 배음을 섞는다."""
     import wave
     import numpy as np
     sr = 44100
     out = np.zeros(int(sr * 1.5))
     rng = np.random.default_rng(7)
-    for t0, f0, f1, amp, tau in [(0.0, 130, 62, 0.75, 0.13), (0.34, 105, 44, 1.0, 0.26)]:
+    hits = [(0.0, 105, 44, 1.0, 0.2)] if single else [(0.0, 130, 62, 0.75, 0.13), (0.34, 105, 44, 1.0, 0.26)]
+    for t0, f0, f1, amp, tau in hits:
         n = int(sr * 1.1)
         t = np.arange(n) / sr
         ph = 2 * np.pi * (f1 * t + (f0 - f1) * 0.06 * (1 - np.exp(-t / 0.06)))
@@ -173,10 +175,10 @@ def synth_doong(path):
 
 
 def sfx(name, cache):
-    if name == "doong":
-        path = f"{cache}/sfx/doong.wav"
+    if name in ("doong", "dung"):
+        path = f"{cache}/sfx/{name}.wav"
         if not os.path.exists(path):
-            synth_doong(path)
+            synth_doong(path, single=(name == "dung"))
         return path
     i = SFX[name]
     return fetch(f"https://assets.mixkit.co/active_storage/sfx/{i}/{i}-preview.mp3",
@@ -499,7 +501,7 @@ def render(ep, ep_dir, cache, fonts):
         for name in line.get("sfx", ["whoosh"] if i > 0 else []):
             inputs += ["-i", sfx(name, cache)]
             delay = max(0, int((starts[i] - (0.25 if name == "whoosh" else 0)) * 1000))
-            vol = {"whoosh": 0.5, "pop": 0.7, "bell": 0.45, "coin": 0.6, "doong": 0.95}[name]
+            vol = {"whoosh": 0.5, "pop": 0.7, "bell": 0.45, "coin": 0.6, "doong": 0.95, "dung": 0.85}[name]
             filters.append(f"[{k}:a]volume={vol},adelay={delay}|{delay}[s{k}]")
             mix.append(f"[s{k}]"); k += 1
     filters.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[aout]")

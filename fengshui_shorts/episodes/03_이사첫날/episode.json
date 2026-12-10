@@ -17,7 +17,6 @@
       "sfx": [
         "doong"
       ],
-      "shake": true,
       "start": 1.0
     },
     {
@@ -36,7 +35,7 @@
       "badge": "01",
       "sfx": [
         "whoosh",
-        "bell"
+        "dung"
       ]
     },
     {
@@ -56,7 +55,7 @@
       "badge": "02",
       "sfx": [
         "whoosh",
-        "bell"
+        "dung"
       ]
     },
     {
@@ -76,7 +75,7 @@
       "badge": "03",
       "sfx": [
         "whoosh",
-        "bell"
+        "dung"
       ]
     },
     {
