@@ -148,7 +148,36 @@ def source(clip, cache, ep_dir):
     sys.exit(f"Mixkit 영상 {cid} 다운로드 실패")
 
 
+def synth_doong(path):
+    """'두둥!' — 낮은 북 두 번(작게 → 크게). 휴대폰 스피커에서도 들리도록 배음을 섞는다."""
+    import wave
+    import numpy as np
+    sr = 44100
+    out = np.zeros(int(sr * 1.5))
+    rng = np.random.default_rng(7)
+    for t0, f0, f1, amp, tau in [(0.0, 130, 62, 0.75, 0.13), (0.34, 105, 44, 1.0, 0.26)]:
+        n = int(sr * 1.1)
+        t = np.arange(n) / sr
+        ph = 2 * np.pi * (f1 * t + (f0 - f1) * 0.06 * (1 - np.exp(-t / 0.06)))
+        body = np.sin(ph) + 0.45 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph)
+        click = rng.standard_normal(n) * np.exp(-t / 0.012) * 0.5
+        hit = amp * (body * np.exp(-t / tau) + click)
+        i = int(t0 * sr)
+        out[i:i + n] += hit[:len(out) - i]
+    out = np.tanh(out * 1.3)
+    out *= 0.92 / np.abs(out).max()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((out * 32767).astype("<i2").tobytes())
+
+
 def sfx(name, cache):
+    if name == "doong":
+        path = f"{cache}/sfx/doong.wav"
+        if not os.path.exists(path):
+            synth_doong(path)
+        return path
     i = SFX[name]
     return fetch(f"https://assets.mixkit.co/active_storage/sfx/{i}/{i}-preview.mp3",
                  f"{cache}/sfx/{i}.mp3")
@@ -288,6 +317,32 @@ def title_events(hook, end):
     return ev
 
 
+def checklist_events(ep, timing, end):
+    """화면 아래쪽에 핵심 3가지를 계속 보여 준다(배경 없음).
+    번호가 나올 때마다 한 줄씩 튀어나오고, 지금 설명 중인 줄은 노란색·나머지는 흰색.
+    마지막 문장에서는 세 줄이 모두 노란색으로 켜진다."""
+    items = ep.get("checklist")
+    if not items:
+        return []
+    bl = [li for li, l in enumerate(ep["lines"]) if l.get("badge")]
+    starts = [timing[li][0] for li in bl[:len(items)]]
+    last = timing[-1][0]
+    ev, Y0, DY = [], 1310, 112
+    for i, (txt, s0) in enumerate(zip(items, starts)):
+        y = Y0 + DY * i
+        label = f"{i + 1:02d}  {txt}"
+        nxt = starts[i + 1] if i + 1 < len(starts) else last
+        pop = (rf"{{\an5\move(540,{y + 40},540,{y},0,160)\fscx70\fscy70\fad(60,0)"
+               r"\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&}")
+        ev.append(f"Dialogue: 4,{ass_time(s0)},{ass_time(nxt)},Check,,0,0,0,,{pop}{label}")
+        if nxt < last:
+            ev.append(f"Dialogue: 4,{ass_time(nxt)},{ass_time(last)},Check,,0,0,0,,"
+                      rf"{{\an5\pos(540,{y})\c&HFFFFFF&}}{label}")
+        ev.append(f"Dialogue: 4,{ass_time(last)},{ass_time(end)},Check,,0,0,0,,"
+                  rf"{{\an5\pos(540,{y})\c&H00E5FF&\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}}{label}")
+    return ev
+
+
 def make_ass(ep, timing, words, end, path):
     YEL, WHT = r"{\c&H00E5FF&}", r"{\c&HFFFFFF&}"
     ev = []
@@ -315,6 +370,7 @@ def make_ass(ep, timing, words, end, path):
             ev.append(f"Dialogue: 3,{ass_time(s + 0.18)},{ass_time(e)},BadgeLabel,,0,0,0,,"
                       r"{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60"
                       r"\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT")
+    ev += checklist_events(ep, timing, end)
     hook = ep.get("hook_title")
     if hook:
         ev += title_events(hook, end)
@@ -329,6 +385,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Word,Black Han Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,10,5,5,60,60,0,1
 Style: Badge,Jalnan Gothic,240,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,14,10,5,40,40,0,1
 Style: BadgeLabel,Jalnan Gothic,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,4,0,1,8,6,5,40,40,0,1
+Style: Check,Jalnan Gothic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,9,6,5,40,40,0,1
 Style: TitleTop,Jalnan Gothic,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,8,6,8,40,40,0,1
 Style: TitleMain,Jalnan Gothic,124,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,11,8,8,40,40,0,1
 
@@ -374,7 +431,12 @@ def add_bgm(video, ep, cache, end, out):
     bgm = fetch(url, f"{cache}/bgm_{os.path.basename(url)}")
     gain = ep.get("bgm_lufs", -24) - lufs(bgm)        # 나레이션(-16)보다 약 8dB 아래
     loop = ["-stream_loop", "-1"] if duration(bgm) < end else []   # 곡이 영상보다 짧을 때만 반복
-    fc = (f"[1:a]aresample=44100,volume={gain:.2f}dB,atrim=0:{end:.3f},"
+    fade_in = ep.get("bgm_fadein", 0)       # 초: 작게 시작해 이 시간 동안 점점 커진다
+    ramp = ""
+    if fade_in:
+        st = ep.get("bgm_start", 0.12)       # 시작 음량(1.0 = 최종 음량)
+        ramp = f"volume='{st}+(1-{st})*min(t/{fade_in},1)':eval=frame,"
+    fc = (f"[1:a]aresample=44100,volume={gain:.2f}dB,{ramp}atrim=0:{end:.3f},"
           f"afade=t=out:st={max(0, end - 1.5):.3f}:d=1.5[bg];"
           f"[0:a][bg]amix=inputs=2:duration=first:normalize=0,"
           f"alimiter=limit=0.89:level=false[a]")
@@ -390,6 +452,10 @@ def render(ep, ep_dir, cache, fonts):
     raw, align = tts(ep, out_dir, os.path.join(os.path.dirname(cache), "credits_log.json"))
     voice, timing, words = tighten(raw, words_with_times(ep, align), out_dir,
                                    ep.get("gap", 0.12), ep.get("voice_speed", 1.0))
+    pad = ep.get("intro_pad", 0)
+    if pad:
+        timing = [(a + pad, b + pad) for a, b in timing]
+        words = [[(w, a + pad, *rest) for (w, a, *rest) in ln] for ln in words]
     end = timing[-1][1] + 0.8
     starts = [s for s, _ in timing] + [end]
     starts[0] = 0.0
@@ -419,7 +485,8 @@ def render(ep, ep_dir, cache, fonts):
     inputs += ["-i", voice]
     vgain = -16 - lufs(voice)          # 나레이션을 -16 LUFS 로 (고정 이득, 출렁임 없음)
     mix, k = [f"[vo]"], ai + 1
-    filters.append(f"[{ai}:a]apad=whole_dur={end:.3f},volume={vgain:.2f}dB[vo]")
+    dly = f"adelay={int(pad * 1000)}|{int(pad * 1000)}," if pad else ""
+    filters.append(f"[{ai}:a]{dly}apad=whole_dur={end:.3f},volume={vgain:.2f}dB[vo]")
     t = 0.0
     for i, (c, d, line, first) in enumerate(shots):   # 몽타주 컷마다 짧은 휙 소리
         if i and line is shots[i - 1][2]:
@@ -432,7 +499,7 @@ def render(ep, ep_dir, cache, fonts):
         for name in line.get("sfx", ["whoosh"] if i > 0 else []):
             inputs += ["-i", sfx(name, cache)]
             delay = max(0, int((starts[i] - (0.25 if name == "whoosh" else 0)) * 1000))
-            vol = {"whoosh": 0.5, "pop": 0.7, "bell": 0.45, "coin": 0.6}[name]
+            vol = {"whoosh": 0.5, "pop": 0.7, "bell": 0.45, "coin": 0.6, "doong": 0.95}[name]
             filters.append(f"[{k}:a]volume={vol},adelay={delay}|{delay}[s{k}]")
             mix.append(f"[s{k}]"); k += 1
     filters.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[aout]")
