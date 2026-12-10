@@ -108,5 +108,7 @@
         "pop"
       ]
     }
-  ]
+  ],
+  "bgm": "https://assets.mixkit.co/music/1068/1068.mp3",
+  "bgm_name": "K.O. (Michael Ramir C., Mixkit)"
 }
