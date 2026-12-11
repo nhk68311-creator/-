@@ -18,8 +18,8 @@
       "sfx": [
         "file:느낌표.mp3"
       ],
-      "shake": true,
-      "start": 1.0
+      "start": 1.0,
+      "zoomin": true
     },
     {
       "text": "풍수에서 물이 나가는 곳은, 재물도 빠지는 자리거든요.",
@@ -111,5 +111,11 @@
     }
   ],
   "bgm": "https://assets.mixkit.co/music/33/33.mp3",
-  "bgm_name": "Motivating Mornings (Ahjay Stelino, Mixkit)"
+  "bgm_name": "Motivating Mornings (Ahjay Stelino, Mixkit)",
+  "intro_pad": 0.7,
+  "checklist": [
+    "변기 뚜껑 닫기",
+    "화장실 문 닫기",
+    "환기와 배수구 청소"
+  ]
 }

@@ -15,42 +15,50 @@ Style: TitleMain,Jalnan Gothic,124,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 2,0:00:00.00,0:00:00.69,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}지갑을 이렇게
-Dialogue: 2,0:00:00.69,0:00:01.28,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두면,
-Dialogue: 2,0:00:01.28,0:00:02.39,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}돈이{\c&HFFFFFF&} 슬슬
-Dialogue: 2,0:00:02.39,0:00:03.59,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}새어{\c&HFFFFFF&} 나갑니다.
-Dialogue: 2,0:00:03.52,0:00:04.71,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}풍수에서 지갑은,
-Dialogue: 2,0:00:04.71,0:00:05.49,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}재물이{\c&HFFFFFF&} 사는
-Dialogue: 2,0:00:05.49,0:00:06.53,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}집이거든요.
-Dialogue: 2,0:00:06.47,0:00:07.21,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}첫 번째!
-Dialogue: 2,0:00:07.21,0:00:08.39,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}영수증은{\c&HFFFFFF&} 매일
-Dialogue: 2,0:00:08.39,0:00:09.37,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}비우세요.
-Dialogue: 3,0:00:06.48,0:00:09.32,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}01
-Dialogue: 3,0:00:06.66,0:00:09.32,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
-Dialogue: 2,0:00:09.31,0:00:09.68,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}지갑이
-Dialogue: 2,0:00:09.68,0:00:10.60,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}어수선하면,
-Dialogue: 2,0:00:10.60,0:00:11.46,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}돈도{\c&HFFFFFF&} 머물지
-Dialogue: 2,0:00:11.46,0:00:12.50,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}못한다고 해요.
-Dialogue: 2,0:00:12.44,0:00:13.18,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번째!
-Dialogue: 2,0:00:13.18,0:00:14.07,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}지갑을 {\c&H00E5FF&}바닥에{\c&HFFFFFF&}
-Dialogue: 2,0:00:14.07,0:00:15.03,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두셨나요?
-Dialogue: 3,0:00:12.45,0:00:14.98,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}02
-Dialogue: 3,0:00:12.63,0:00:14.98,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
-Dialogue: 2,0:00:14.97,0:00:15.97,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}돈은 {\c&H00E5FF&}높고{\c&HFFFFFF&}
-Dialogue: 2,0:00:15.97,0:00:16.85,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}깨끗한{\c&HFFFFFF&} 곳을
-Dialogue: 2,0:00:16.85,0:00:17.49,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}좋아해요.
-Dialogue: 2,0:00:17.49,0:00:18.98,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}가방이나 서랍에!
-Dialogue: 2,0:00:18.92,0:00:19.63,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}세 번째!
-Dialogue: 2,0:00:19.63,0:00:20.66,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}밤에는 지갑을
-Dialogue: 2,0:00:20.66,0:00:21.75,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}쉬게{\c&HFFFFFF&} 하세요.
-Dialogue: 3,0:00:18.93,0:00:21.70,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}03
-Dialogue: 3,0:00:19.11,0:00:21.70,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
-Dialogue: 2,0:00:21.69,0:00:22.43,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}정해진{\c&HFFFFFF&} {\c&H00E5FF&}자리에{\c&HFFFFFF&}
-Dialogue: 2,0:00:22.43,0:00:22.91,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두면,
-Dialogue: 2,0:00:22.91,0:00:23.76,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}재물 기운이
-Dialogue: 2,0:00:23.76,0:00:25.04,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}편안해진대요.
-Dialogue: 2,0:00:24.97,0:00:25.52,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}오늘,
-Dialogue: 2,0:00:25.52,0:00:26.65,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}지갑부터{\c&HFFFFFF&} 싹
-Dialogue: 2,0:00:26.65,0:00:27.58,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}정리해 보세요!
-Dialogue: 1,0:00:00.00,0:00:28.23,TitleTop,,0,0,0,,{\an8\move(540,120,540,190,0,260)\fad(200,0)}지갑 이렇게 두면
-Dialogue: 1,0:00:00.12,0:00:28.23,TitleMain,,0,0,0,,{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)\t(2000,2150,\fscx109\fscy109)\t(2150,2320,\fscx100\fscy100)\t(4000,4150,\fscx109\fscy109)\t(4150,4320,\fscx100\fscy100)\t(6000,6150,\fscx109\fscy109)\t(6150,6320,\fscx100\fscy100)\t(8000,8150,\fscx109\fscy109)\t(8150,8320,\fscx100\fscy100)\t(10000,10150,\fscx109\fscy109)\t(10150,10320,\fscx100\fscy100)\t(12000,12150,\fscx109\fscy109)\t(12150,12320,\fscx100\fscy100)\t(14000,14150,\fscx109\fscy109)\t(14150,14320,\fscx100\fscy100)\t(16000,16150,\fscx109\fscy109)\t(16150,16320,\fscx100\fscy100)\t(18000,18150,\fscx109\fscy109)\t(18150,18320,\fscx100\fscy100)\t(20000,20150,\fscx109\fscy109)\t(20150,20320,\fscx100\fscy100)\t(22000,22150,\fscx109\fscy109)\t(22150,22320,\fscx100\fscy100)\t(24000,24150,\fscx109\fscy109)\t(24150,24320,\fscx100\fscy100)\t(26000,26150,\fscx109\fscy109)\t(26150,26320,\fscx100\fscy100)}돈이 새나가요
+Dialogue: 2,0:00:00.65,0:00:01.39,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}지갑을 이렇게
+Dialogue: 2,0:00:01.39,0:00:01.98,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두면,
+Dialogue: 2,0:00:01.98,0:00:03.09,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}돈이{\c&HFFFFFF&} 슬슬
+Dialogue: 2,0:00:03.09,0:00:04.29,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}새어{\c&HFFFFFF&} 나갑니다.
+Dialogue: 2,0:00:04.22,0:00:05.41,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}풍수에서 지갑은,
+Dialogue: 2,0:00:05.41,0:00:06.19,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}재물이{\c&HFFFFFF&} 사는
+Dialogue: 2,0:00:06.19,0:00:07.23,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}집이거든요.
+Dialogue: 2,0:00:07.17,0:00:07.91,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}첫 번째!
+Dialogue: 2,0:00:07.91,0:00:09.09,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}영수증은{\c&HFFFFFF&} 매일
+Dialogue: 2,0:00:09.09,0:00:10.07,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}비우세요.
+Dialogue: 3,0:00:07.18,0:00:10.02,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}01
+Dialogue: 3,0:00:07.36,0:00:10.02,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:10.01,0:00:10.38,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}지갑이
+Dialogue: 2,0:00:10.38,0:00:11.30,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}어수선하면,
+Dialogue: 2,0:00:11.30,0:00:12.16,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}돈도{\c&HFFFFFF&} 머물지
+Dialogue: 2,0:00:12.16,0:00:13.20,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}못한다고 해요.
+Dialogue: 2,0:00:13.14,0:00:13.88,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번째!
+Dialogue: 2,0:00:13.88,0:00:14.77,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}지갑을 {\c&H00E5FF&}바닥에{\c&HFFFFFF&}
+Dialogue: 2,0:00:14.77,0:00:15.73,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두셨나요?
+Dialogue: 3,0:00:13.15,0:00:15.68,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}02
+Dialogue: 3,0:00:13.33,0:00:15.68,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:15.67,0:00:16.67,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}돈은 {\c&H00E5FF&}높고{\c&HFFFFFF&}
+Dialogue: 2,0:00:16.67,0:00:17.55,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}깨끗한{\c&HFFFFFF&} 곳을
+Dialogue: 2,0:00:17.55,0:00:18.19,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}좋아해요.
+Dialogue: 2,0:00:18.19,0:00:19.68,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}가방이나 서랍에!
+Dialogue: 2,0:00:19.62,0:00:20.33,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}세 번째!
+Dialogue: 2,0:00:20.33,0:00:21.36,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}밤에는 지갑을
+Dialogue: 2,0:00:21.36,0:00:22.45,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}쉬게{\c&HFFFFFF&} 하세요.
+Dialogue: 3,0:00:19.63,0:00:22.40,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}03
+Dialogue: 3,0:00:19.81,0:00:22.40,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:22.39,0:00:23.13,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}정해진{\c&HFFFFFF&} {\c&H00E5FF&}자리에{\c&HFFFFFF&}
+Dialogue: 2,0:00:23.13,0:00:23.61,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두면,
+Dialogue: 2,0:00:23.61,0:00:24.46,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}재물 기운이
+Dialogue: 2,0:00:24.46,0:00:25.74,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}편안해진대요.
+Dialogue: 2,0:00:25.67,0:00:26.22,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}오늘,
+Dialogue: 2,0:00:26.22,0:00:27.35,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}지갑부터{\c&HFFFFFF&} 싹
+Dialogue: 2,0:00:27.35,0:00:28.28,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}정리해 보세요!
+Dialogue: 4,0:00:07.18,0:00:13.15,Check,,0,0,0,,{\an5\move(540,1350,540,1310,0,160)\fscx70\fscy70\fad(60,0)\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&}01  영수증 매일 비우기
+Dialogue: 4,0:00:13.15,0:00:25.69,Check,,0,0,0,,{\an5\pos(540,1310)\c&HFFFFFF&}01  영수증 매일 비우기
+Dialogue: 4,0:00:25.69,0:00:28.93,Check,,0,0,0,,{\an5\pos(540,1310)\c&H00E5FF&\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}01  영수증 매일 비우기
+Dialogue: 4,0:00:13.15,0:00:19.63,Check,,0,0,0,,{\an5\move(540,1462,540,1422,0,160)\fscx70\fscy70\fad(60,0)\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&}02  바닥에 두지 않기
+Dialogue: 4,0:00:19.63,0:00:25.69,Check,,0,0,0,,{\an5\pos(540,1422)\c&HFFFFFF&}02  바닥에 두지 않기
+Dialogue: 4,0:00:25.69,0:00:28.93,Check,,0,0,0,,{\an5\pos(540,1422)\c&H00E5FF&\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}02  바닥에 두지 않기
+Dialogue: 4,0:00:19.63,0:00:25.69,Check,,0,0,0,,{\an5\move(540,1574,540,1534,0,160)\fscx70\fscy70\fad(60,0)\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&}03  밤엔 정해진 자리에
+Dialogue: 4,0:00:25.69,0:00:28.93,Check,,0,0,0,,{\an5\pos(540,1534)\c&H00E5FF&\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}03  밤엔 정해진 자리에
+Dialogue: 1,0:00:00.00,0:00:28.93,TitleTop,,0,0,0,,{\an8\move(540,120,540,190,0,260)\fad(200,0)}지갑 이렇게 두면
+Dialogue: 1,0:00:00.12,0:00:28.93,TitleMain,,0,0,0,,{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)\t(2000,2150,\fscx109\fscy109)\t(2150,2320,\fscx100\fscy100)\t(4000,4150,\fscx109\fscy109)\t(4150,4320,\fscx100\fscy100)\t(6000,6150,\fscx109\fscy109)\t(6150,6320,\fscx100\fscy100)\t(8000,8150,\fscx109\fscy109)\t(8150,8320,\fscx100\fscy100)\t(10000,10150,\fscx109\fscy109)\t(10150,10320,\fscx100\fscy100)\t(12000,12150,\fscx109\fscy109)\t(12150,12320,\fscx100\fscy100)\t(14000,14150,\fscx109\fscy109)\t(14150,14320,\fscx100\fscy100)\t(16000,16150,\fscx109\fscy109)\t(16150,16320,\fscx100\fscy100)\t(18000,18150,\fscx109\fscy109)\t(18150,18320,\fscx100\fscy100)\t(20000,20150,\fscx109\fscy109)\t(20150,20320,\fscx100\fscy100)\t(22000,22150,\fscx109\fscy109)\t(22150,22320,\fscx100\fscy100)\t(24000,24150,\fscx109\fscy109)\t(24150,24320,\fscx100\fscy100)\t(26000,26150,\fscx109\fscy109)\t(26150,26320,\fscx100\fscy100)\t(28000,28150,\fscx109\fscy109)\t(28150,28320,\fscx100\fscy100)}돈이 새나가요

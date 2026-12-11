@@ -15,43 +15,51 @@ Style: TitleMain,Jalnan Gothic,124,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 2,0:00:00.00,0:00:00.73,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}책상이 이
-Dialogue: 2,0:00:00.73,0:00:01.55,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}방향이면,
-Dialogue: 2,0:00:01.55,0:00:02.73,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}공부해도 {\c&H00E5FF&}집중이{\c&HFFFFFF&}
-Dialogue: 2,0:00:02.73,0:00:03.66,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}깨집니다.{\c&HFFFFFF&}
-Dialogue: 2,0:00:03.60,0:00:05.02,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}풍수에서 책상은,
-Dialogue: 2,0:00:05.02,0:00:05.75,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}좋은 {\c&H00E5FF&}기운을{\c&HFFFFFF&}
-Dialogue: 2,0:00:05.75,0:00:07.05,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}받는 자리거든요.
-Dialogue: 2,0:00:06.99,0:00:07.77,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}첫 번째!
-Dialogue: 2,0:00:07.77,0:00:08.66,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}책상 뒤는
-Dialogue: 2,0:00:08.66,0:00:09.88,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}벽으로{\c&HFFFFFF&} 막으세요.
-Dialogue: 3,0:00:07.00,0:00:09.83,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}01
-Dialogue: 3,0:00:07.18,0:00:09.83,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
-Dialogue: 2,0:00:09.81,0:00:10.48,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}뒤가 뻥
-Dialogue: 2,0:00:10.48,0:00:11.05,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}뚫리면,
-Dialogue: 2,0:00:11.05,0:00:11.59,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}마음이
-Dialogue: 2,0:00:11.59,0:00:12.30,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}불안해진다고{\c&HFFFFFF&}
-Dialogue: 2,0:00:12.30,0:00:12.93,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}해요.
-Dialogue: 2,0:00:12.87,0:00:13.57,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번째!
-Dialogue: 2,0:00:13.57,0:00:14.46,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}문을{\c&HFFFFFF&} {\c&H00E5FF&}등지고{\c&HFFFFFF&}
-Dialogue: 2,0:00:14.46,0:00:15.55,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}앉으셨나요?
-Dialogue: 3,0:00:12.88,0:00:15.50,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}02
-Dialogue: 3,0:00:13.06,0:00:15.50,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
-Dialogue: 2,0:00:15.49,0:00:16.23,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}문이{\c&HFFFFFF&} 보이는
-Dialogue: 2,0:00:16.23,0:00:17.12,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}쪽이 좋아요.
-Dialogue: 2,0:00:17.12,0:00:18.12,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}자리를 살짝
-Dialogue: 2,0:00:18.12,0:00:19.09,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}틀어 보세요!
-Dialogue: 2,0:00:19.03,0:00:19.77,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}세 번째!
-Dialogue: 2,0:00:19.77,0:00:20.51,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}책상 위는
-Dialogue: 2,0:00:20.51,0:00:21.41,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}비우세요.{\c&HFFFFFF&}
-Dialogue: 3,0:00:19.04,0:00:21.36,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}03
-Dialogue: 3,0:00:19.22,0:00:21.36,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
-Dialogue: 2,0:00:21.35,0:00:22.40,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}물건이 쌓이면,
-Dialogue: 2,0:00:22.40,0:00:23.48,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}생각도 쌓여요.
-Dialogue: 2,0:00:23.48,0:00:24.27,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}오늘은 {\c&H00E5FF&}딱{\c&HFFFFFF&}
-Dialogue: 2,0:00:24.27,0:00:25.46,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}하나만{\c&HFFFFFF&} 치우기!
-Dialogue: 2,0:00:25.40,0:00:26.00,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}오늘 밤,
-Dialogue: 2,0:00:26.00,0:00:27.18,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}책상{\c&HFFFFFF&} 방향부터
-Dialogue: 2,0:00:27.18,0:00:28.40,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}확인해 보세요!
-Dialogue: 1,0:00:00.00,0:00:29.05,TitleTop,,0,0,0,,{\an8\move(540,120,540,190,0,260)\fad(200,0)}책상이 이 방향이면
-Dialogue: 1,0:00:00.12,0:00:29.05,TitleMain,,0,0,0,,{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)\t(2000,2150,\fscx109\fscy109)\t(2150,2320,\fscx100\fscy100)\t(4000,4150,\fscx109\fscy109)\t(4150,4320,\fscx100\fscy100)\t(6000,6150,\fscx109\fscy109)\t(6150,6320,\fscx100\fscy100)\t(8000,8150,\fscx109\fscy109)\t(8150,8320,\fscx100\fscy100)\t(10000,10150,\fscx109\fscy109)\t(10150,10320,\fscx100\fscy100)\t(12000,12150,\fscx109\fscy109)\t(12150,12320,\fscx100\fscy100)\t(14000,14150,\fscx109\fscy109)\t(14150,14320,\fscx100\fscy100)\t(16000,16150,\fscx109\fscy109)\t(16150,16320,\fscx100\fscy100)\t(18000,18150,\fscx109\fscy109)\t(18150,18320,\fscx100\fscy100)\t(20000,20150,\fscx109\fscy109)\t(20150,20320,\fscx100\fscy100)\t(22000,22150,\fscx109\fscy109)\t(22150,22320,\fscx100\fscy100)\t(24000,24150,\fscx109\fscy109)\t(24150,24320,\fscx100\fscy100)\t(26000,26150,\fscx109\fscy109)\t(26150,26320,\fscx100\fscy100)\t(28000,28150,\fscx109\fscy109)\t(28150,28320,\fscx100\fscy100)}집중이 깨집니다
+Dialogue: 2,0:00:00.65,0:00:01.43,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}책상이 이
+Dialogue: 2,0:00:01.43,0:00:02.25,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}방향이면,
+Dialogue: 2,0:00:02.25,0:00:03.43,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}공부해도 {\c&H00E5FF&}집중이{\c&HFFFFFF&}
+Dialogue: 2,0:00:03.43,0:00:04.36,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}깨집니다.{\c&HFFFFFF&}
+Dialogue: 2,0:00:04.30,0:00:05.72,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}풍수에서 책상은,
+Dialogue: 2,0:00:05.72,0:00:06.45,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}좋은 {\c&H00E5FF&}기운을{\c&HFFFFFF&}
+Dialogue: 2,0:00:06.45,0:00:07.75,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}받는 자리거든요.
+Dialogue: 2,0:00:07.69,0:00:08.47,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}첫 번째!
+Dialogue: 2,0:00:08.47,0:00:09.36,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}책상 뒤는
+Dialogue: 2,0:00:09.36,0:00:10.58,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}벽으로{\c&HFFFFFF&} 막으세요.
+Dialogue: 3,0:00:07.70,0:00:10.53,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}01
+Dialogue: 3,0:00:07.88,0:00:10.53,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:10.51,0:00:11.18,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}뒤가 뻥
+Dialogue: 2,0:00:11.18,0:00:11.75,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}뚫리면,
+Dialogue: 2,0:00:11.75,0:00:12.29,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}마음이
+Dialogue: 2,0:00:12.29,0:00:13.00,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}불안해진다고{\c&HFFFFFF&}
+Dialogue: 2,0:00:13.00,0:00:13.63,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}해요.
+Dialogue: 2,0:00:13.57,0:00:14.27,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번째!
+Dialogue: 2,0:00:14.27,0:00:15.16,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}문을{\c&HFFFFFF&} {\c&H00E5FF&}등지고{\c&HFFFFFF&}
+Dialogue: 2,0:00:15.16,0:00:16.25,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}앉으셨나요?
+Dialogue: 3,0:00:13.58,0:00:16.20,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}02
+Dialogue: 3,0:00:13.76,0:00:16.20,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:16.19,0:00:16.93,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}문이{\c&HFFFFFF&} 보이는
+Dialogue: 2,0:00:16.93,0:00:17.82,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}쪽이 좋아요.
+Dialogue: 2,0:00:17.82,0:00:18.82,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}자리를 살짝
+Dialogue: 2,0:00:18.82,0:00:19.79,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}틀어 보세요!
+Dialogue: 2,0:00:19.73,0:00:20.47,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}세 번째!
+Dialogue: 2,0:00:20.47,0:00:21.21,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}책상 위는
+Dialogue: 2,0:00:21.21,0:00:22.11,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}비우세요.{\c&HFFFFFF&}
+Dialogue: 3,0:00:19.74,0:00:22.06,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}03
+Dialogue: 3,0:00:19.92,0:00:22.06,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:22.05,0:00:23.10,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}물건이 쌓이면,
+Dialogue: 2,0:00:23.10,0:00:24.18,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}생각도 쌓여요.
+Dialogue: 2,0:00:24.18,0:00:24.97,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}오늘은 {\c&H00E5FF&}딱{\c&HFFFFFF&}
+Dialogue: 2,0:00:24.97,0:00:26.16,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}하나만{\c&HFFFFFF&} 치우기!
+Dialogue: 2,0:00:26.10,0:00:26.70,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}오늘 밤,
+Dialogue: 2,0:00:26.70,0:00:27.88,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}책상{\c&HFFFFFF&} 방향부터
+Dialogue: 2,0:00:27.88,0:00:29.10,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}확인해 보세요!
+Dialogue: 4,0:00:07.70,0:00:13.58,Check,,0,0,0,,{\an5\move(540,1350,540,1310,0,160)\fscx70\fscy70\fad(60,0)\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&}01  책상 뒤는 벽으로
+Dialogue: 4,0:00:13.58,0:00:26.11,Check,,0,0,0,,{\an5\pos(540,1310)\c&HFFFFFF&}01  책상 뒤는 벽으로
+Dialogue: 4,0:00:26.11,0:00:29.75,Check,,0,0,0,,{\an5\pos(540,1310)\c&H00E5FF&\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}01  책상 뒤는 벽으로
+Dialogue: 4,0:00:13.58,0:00:19.74,Check,,0,0,0,,{\an5\move(540,1462,540,1422,0,160)\fscx70\fscy70\fad(60,0)\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&}02  문을 등지지 않기
+Dialogue: 4,0:00:19.74,0:00:26.11,Check,,0,0,0,,{\an5\pos(540,1422)\c&HFFFFFF&}02  문을 등지지 않기
+Dialogue: 4,0:00:26.11,0:00:29.75,Check,,0,0,0,,{\an5\pos(540,1422)\c&H00E5FF&\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}02  문을 등지지 않기
+Dialogue: 4,0:00:19.74,0:00:26.11,Check,,0,0,0,,{\an5\move(540,1574,540,1534,0,160)\fscx70\fscy70\fad(60,0)\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&}03  책상 위는 비우기
+Dialogue: 4,0:00:26.11,0:00:29.75,Check,,0,0,0,,{\an5\pos(540,1534)\c&H00E5FF&\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}03  책상 위는 비우기
+Dialogue: 1,0:00:00.00,0:00:29.75,TitleTop,,0,0,0,,{\an8\move(540,120,540,190,0,260)\fad(200,0)}책상이 이 방향이면
+Dialogue: 1,0:00:00.12,0:00:29.75,TitleMain,,0,0,0,,{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)\t(2000,2150,\fscx109\fscy109)\t(2150,2320,\fscx100\fscy100)\t(4000,4150,\fscx109\fscy109)\t(4150,4320,\fscx100\fscy100)\t(6000,6150,\fscx109\fscy109)\t(6150,6320,\fscx100\fscy100)\t(8000,8150,\fscx109\fscy109)\t(8150,8320,\fscx100\fscy100)\t(10000,10150,\fscx109\fscy109)\t(10150,10320,\fscx100\fscy100)\t(12000,12150,\fscx109\fscy109)\t(12150,12320,\fscx100\fscy100)\t(14000,14150,\fscx109\fscy109)\t(14150,14320,\fscx100\fscy100)\t(16000,16150,\fscx109\fscy109)\t(16150,16320,\fscx100\fscy100)\t(18000,18150,\fscx109\fscy109)\t(18150,18320,\fscx100\fscy100)\t(20000,20150,\fscx109\fscy109)\t(20150,20320,\fscx100\fscy100)\t(22000,22150,\fscx109\fscy109)\t(22150,22320,\fscx100\fscy100)\t(24000,24150,\fscx109\fscy109)\t(24150,24320,\fscx100\fscy100)\t(26000,26150,\fscx109\fscy109)\t(26150,26320,\fscx100\fscy100)\t(28000,28150,\fscx109\fscy109)\t(28150,28320,\fscx100\fscy100)}집중이 깨집니다
