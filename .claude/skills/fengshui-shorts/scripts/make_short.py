@@ -419,7 +419,10 @@ def shot_filter(i, d, line):
     """세로 크롭 → 컷 시작 줌 펀치(1.2→1.0) 후 아주 천천히 줌인 → 흰 플래시."""
     zoom = ("if(lt(on,7),1.22-0.22*on/7,1+0.0016*(on-7))" if line.get("punch", True)
             else "1+0.0012*on")
-    if i == 0 and line.get("zoompulse"):   # 첫 효과음에 맞춰 확 줌인했다가 줌아웃(0.6초)
+    if i == 0 and line.get("zoomin"):      # 첫 효과음에 맞춰 확 줌인(0.3초)하고 그 크기에서 천천히 더 들어감
+        n = int(FPS * 0.3)
+        zoom = f"1+0.0012*on+0.24*sin(PI/2*min(on/{n},1))"
+    elif i == 0 and line.get("zoompulse"):   # 첫 효과음에 맞춰 확 줌인했다가 줌아웃(0.6초)
         n = int(FPS * 0.6)
         zoom = f"1+0.0012*on+0.22*sin(PI*min(on/{n},1))"
     f = (f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
