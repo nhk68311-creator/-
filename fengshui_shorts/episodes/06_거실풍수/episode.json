@@ -22,7 +22,8 @@
         "file:느낌표.mp3"
       ],
       "start": 0.6,
-      "zoomin": true
+      "zoomin": true,
+      "shake": 3
     },
     {
       "text": "풍수에서 거실은, 가족의 복이 모이는 자리거든요.",

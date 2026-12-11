@@ -415,7 +415,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 # ───────────────────────── 영상 ─────────────────────────
 
-def shot_filter(i, d, line):
+def shot_filter(i, d, line, t0=0.0):
     """세로 크롭 → 컷 시작 줌 펀치(1.2→1.0) 후 아주 천천히 줌인 → 흰 플래시."""
     zoom = ("if(lt(on,7),1.22-0.22*on/7,1+0.0016*(on-7))" if line.get("punch", True)
             else "1+0.0012*on")
@@ -429,9 +429,12 @@ def shot_filter(i, d, line):
          f"fps={FPS},setsar=1,"
          f"zoompan=z='{zoom}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},"
          f"eq=contrast=1.06:saturation=1.15")
-    if line.get("shake"):
-        f += (f",pad={W+40}:{H+40}:20:20,"
-              f"crop={W}:{H}:x='20+12*sin(t*53)':y='20+12*cos(t*47)'")
+    if line.get("shake"):      # shake: true = 이 줄 내내, 숫자 = 영상 처음 N초 동안만
+        sec = line["shake"] if isinstance(line["shake"], (int, float)) and not isinstance(line["shake"], bool) else 1e9
+        if t0 < sec:
+            on = f"lt(t+{t0:.3f},{sec})"
+            f += (f",pad={W+40}:{H+40}:20:20,"
+                  f"crop={W}:{H}:x='20+12*if({on},sin(t*53),0)':y='20+12*if({on},cos(t*47),0)'")
     if i > 0:
         f += ",fade=t=in:st=0:d=0.10:color=white"
     elif line.get("flash"):      # 첫 컷: 효과음과 함께 흰색에서 번쩍 밝아지며 시작(흔들림 대신)
@@ -492,11 +495,13 @@ def render(ep, ep_dir, cache, fonts):
             shots.append((c, seg, line, li == 0 and ci == 0))
     n = len(shots)
     inputs, filters = [], []
+    t_acc = 0.0
     for i, (c, d, line, first) in enumerate(shots):
         src = source(c, cache, ep_dir)
         inputs += ["-stream_loop", "-1", "-ss", str(line.get("start", 0.3)),
                    "-t", f"{d + 0.1:.3f}", "-i", src]
-        filters.append(shot_filter(i, d, line))
+        filters.append(shot_filter(i, d, line, t_acc))
+        t_acc += d
     ass = f"{out_dir}/subs.ass"
     make_ass(ep, timing, words, end, ass)
     filters.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[cat]")
