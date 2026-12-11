@@ -176,7 +176,19 @@ def synth_doong(path, single=False):
 
 def sfx(name, cache):
     if name.startswith("file:"):      # 사용자가 모아 둔 효과음: fengshui_shorts/sfx/<이름>.mp3
-        return os.path.join(os.path.dirname(os.path.abspath(cache)), "sfx", name[5:])
+        src = os.path.join(os.path.dirname(os.path.abspath(cache)), "sfx", name[5:])
+        path = f"{cache}/sfx/user_{os.path.splitext(name[5:])[0]}.wav"
+        if not os.path.exists(path):      # 앞의 무음을 자르고 가장 큰 소리를 -1dBFS 로 맞춘다
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            tmp = path + ".tmp.wav"
+            run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af",
+                 "silenceremove=start_periods=1:start_threshold=-45dB", tmp])
+            r = subprocess.run(["ffmpeg", "-nostats", "-i", tmp, "-af", "volumedetect", "-f", "null", "-"],
+                               capture_output=True, text=True).stderr
+            mx = float(re.search(r"max_volume: (-?[\d.]+) dB", r).group(1))
+            run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-af", f"volume={-1 - mx:.2f}dB", path])
+            os.remove(tmp)
+        return path
     if name in ("doong", "dung"):
         path = f"{cache}/sfx/{name}.wav"
         if not os.path.exists(path):
@@ -503,7 +515,7 @@ def render(ep, ep_dir, cache, fonts):
         for name in line.get("sfx", ["whoosh"] if i > 0 else []):
             inputs += ["-i", sfx(name, cache)]
             delay = max(0, int((starts[i] - (0.25 if name == "whoosh" else 0)) * 1000))
-            vol = {"whoosh": 0.5, "pop": 0.7, "bell": 0.45, "coin": 0.6, "doong": 0.95, "dung": 0.85}.get(name, 0.9)
+            vol = {"whoosh": 0.5, "pop": 0.7, "bell": 0.45, "coin": 0.6, "doong": 0.95, "dung": 0.85}.get(name, 1.0)
             filters.append(f"[{k}:a]volume={vol},adelay={delay}|{delay}[s{k}]")
             mix.append(f"[s{k}]"); k += 1
     filters.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[aout]")
