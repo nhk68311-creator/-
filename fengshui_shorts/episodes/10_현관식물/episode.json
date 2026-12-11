@@ -1,0 +1,123 @@
+{
+  "hook_title": "현관 이 식물이면\\N돈이 막힙니다",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "현관식물_shorts.mp4",
+  "bgm": "https://assets.mixkit.co/music/33/33.mp3",
+  "bgm_name": "Motivating Mornings (Ahjay Stelino, Mixkit)",
+  "intro_pad": 0.7,
+  "checklist": [
+    "가시 식물 피하기",
+    "시든 식물 치우기",
+    "둥근 잎 식물 두기"
+  ],
+  "lines": [
+    {
+      "text": "현관에 이 식물 두면, 돈이 막힙니다.",
+      "clip": [
+        "px131023",
+        51044,
+        "px11285"
+      ],
+      "highlight": [
+        "돈이",
+        "막힙니다."
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "start": 0.6,
+      "zoomin": true
+    },
+    {
+      "text": "풍수에서 현관은, 복이 들어오는 길목이거든요.",
+      "clip": "px15614",
+      "highlight": [
+        "복이"
+      ]
+    },
+    {
+      "text": "첫 번째! 가시 있는 식물은 피하세요.",
+      "clip": 51045,
+      "highlight": [
+        "가시",
+        "피하세요."
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "뾰족한 가시가, 들어오는 복을 찌른다고 해요.",
+      "clip": "px214508",
+      "highlight": [
+        "복을"
+      ]
+    },
+    {
+      "text": "잠깐! 행운동전, 두 번 터치하면 돈복이 생길 거예요!",
+      "clip": 13925,
+      "highlight": [
+        "행운동전,",
+        "돈복이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 시든 식물은 바로 치우세요.",
+      "clip": 1890,
+      "highlight": [
+        "시든",
+        "치우세요."
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "마른 잎에는, 나쁜 기운이 머문다고 해요.",
+      "clip": "px91410",
+      "highlight": [
+        "나쁜",
+        "기운이"
+      ]
+    },
+    {
+      "text": "세 번째! 잎이 둥근 식물을 두세요.",
+      "clip": "px109352",
+      "highlight": [
+        "둥근"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "돈나무처럼 둥근 잎은, 재물을 모은다고 해요.",
+      "clip": "px38500",
+      "highlight": [
+        "재물을"
+      ]
+    },
+    {
+      "text": "풍수 꿀팁 조금이라도 도움이 되셨다면, 좋아요! 구독! 한번씩 부탁드립니다.",
+      "clip": "px168572",
+      "highlight": [
+        "좋아요!",
+        "구독!"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}
