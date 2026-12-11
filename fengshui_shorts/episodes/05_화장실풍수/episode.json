@@ -16,7 +16,7 @@
         "빠져나갑니다."
       ],
       "sfx": [
-        "pop"
+        "file:느낌표.mp3"
       ],
       "shake": true,
       "start": 1.0
