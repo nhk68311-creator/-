@@ -428,6 +428,8 @@ def shot_filter(i, d, line):
               f"crop={W}:{H}:x='20+12*sin(t*53)':y='20+12*cos(t*47)'")
     if i > 0:
         f += ",fade=t=in:st=0:d=0.10:color=white"
+    elif line.get("flash"):      # 첫 컷: 효과음과 함께 흰색에서 번쩍 밝아지며 시작(흔들림 대신)
+        f += ",fade=t=in:st=0:d=0.30:color=white"
     return f + f",trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}]"
 
 
