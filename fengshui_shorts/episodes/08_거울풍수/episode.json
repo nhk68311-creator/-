@@ -1,0 +1,104 @@
+{
+  "hook_title": "거울 이 자리에 걸면\\N복이 튕겨나가요",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "거울풍수_shorts.mp4",
+  "bgm": "https://assets.mixkit.co/music/33/33.mp3",
+  "bgm_name": "Motivating Mornings (Ahjay Stelino, Mixkit)",
+  "lines": [
+    {
+      "text": "거울을 이 자리에 걸면, 복이 튕겨 나갑니다.",
+      "clip": [
+        4577,
+        4709,
+        4029
+      ],
+      "highlight": [
+        "복이",
+        "튕겨"
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "start": 0.6
+    },
+    {
+      "text": "풍수에서 거울은, 기운을 되돌리는 물건이거든요.",
+      "clip": "px22599",
+      "highlight": [
+        "기운을"
+      ]
+    },
+    {
+      "text": "첫 번째! 현관 정면은 피하세요.",
+      "clip": "px11285",
+      "highlight": [
+        "현관",
+        "정면은"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "들어오는 복이, 그대로 반사돼서 나간다고 해요.",
+      "clip": "px6714",
+      "highlight": [
+        "복이,"
+      ]
+    },
+    {
+      "text": "두 번째! 침대를 비추고 있나요?",
+      "clip": "px127112",
+      "highlight": [
+        "침대를"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "자는 모습이 비치면, 잠이 얕아진대요. 가리거나 옮기세요!",
+      "clip": 52248,
+      "highlight": [
+        "잠이"
+      ]
+    },
+    {
+      "text": "세 번째! 창문 맞은편에 거세요.",
+      "clip": "px122355",
+      "highlight": [
+        "창문",
+        "맞은편에"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "바깥 빛과 좋은 기운을, 집 안으로 끌어와요.",
+      "clip": 41526,
+      "highlight": [
+        "좋은",
+        "기운을"
+      ]
+    },
+    {
+      "text": "오늘, 거울 위치부터 확인해 보세요!",
+      "clip": 52066,
+      "highlight": [
+        "거울"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}

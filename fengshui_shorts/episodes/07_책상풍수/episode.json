@@ -1,0 +1,103 @@
+{
+  "hook_title": "책상이 이 방향이면\\N집중이 깨집니다",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "책상풍수_shorts.mp4",
+  "bgm": "https://assets.mixkit.co/music/33/33.mp3",
+  "bgm_name": "Motivating Mornings (Ahjay Stelino, Mixkit)",
+  "lines": [
+    {
+      "text": "책상이 이 방향이면, 공부해도 집중이 깨집니다.",
+      "clip": [
+        "px145428",
+        50133,
+        "px15629"
+      ],
+      "highlight": [
+        "집중이",
+        "깨집니다."
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "start": 0.6
+    },
+    {
+      "text": "풍수에서 책상은, 좋은 기운을 받는 자리거든요.",
+      "clip": "px43459",
+      "highlight": [
+        "기운을"
+      ]
+    },
+    {
+      "text": "첫 번째! 책상 뒤는 벽으로 막으세요.",
+      "clip": "px140807",
+      "highlight": [
+        "벽으로"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "뒤가 뻥 뚫리면, 마음이 불안해진다고 해요.",
+      "clip": 50128,
+      "highlight": [
+        "불안해진다고"
+      ]
+    },
+    {
+      "text": "두 번째! 문을 등지고 앉으셨나요?",
+      "clip": "px42305",
+      "highlight": [
+        "문을",
+        "등지고"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "문이 보이는 쪽이 좋아요. 자리를 살짝 틀어 보세요!",
+      "clip": "px6714",
+      "highlight": [
+        "문이"
+      ]
+    },
+    {
+      "text": "세 번째! 책상 위는 비우세요.",
+      "clip": 14807,
+      "highlight": [
+        "비우세요."
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "물건이 쌓이면, 생각도 쌓여요. 오늘은 딱 하나만 치우기!",
+      "clip": 50111,
+      "highlight": [
+        "딱",
+        "하나만"
+      ]
+    },
+    {
+      "text": "오늘 밤, 책상 방향부터 확인해 보세요!",
+      "clip": "px131990",
+      "highlight": [
+        "책상"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}

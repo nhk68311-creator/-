@@ -1,0 +1,103 @@
+{
+  "hook_title": "지갑 이렇게 두면\\N돈이 새나가요",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "지갑풍수_shorts.mp4",
+  "bgm": "https://assets.mixkit.co/music/33/33.mp3",
+  "bgm_name": "Motivating Mornings (Ahjay Stelino, Mixkit)",
+  "lines": [
+    {
+      "text": "지갑을 이렇게 두면, 돈이 슬슬 새어 나갑니다.",
+      "clip": [
+        "px36705",
+        "px13679",
+        14949
+      ],
+      "highlight": [
+        "돈이",
+        "새어"
+      ],
+      "sfx": [
+        "coin"
+      ],
+      "start": 0.6
+    },
+    {
+      "text": "풍수에서 지갑은, 재물이 사는 집이거든요.",
+      "clip": "px133361",
+      "highlight": [
+        "재물이"
+      ]
+    },
+    {
+      "text": "첫 번째! 영수증은 매일 비우세요.",
+      "clip": 20847,
+      "highlight": [
+        "영수증은"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "지갑이 어수선하면, 돈도 머물지 못한다고 해요.",
+      "clip": 47627,
+      "highlight": [
+        "돈도"
+      ]
+    },
+    {
+      "text": "두 번째! 지갑을 바닥에 두셨나요?",
+      "clip": 34180,
+      "highlight": [
+        "바닥에"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "돈은 높고 깨끗한 곳을 좋아해요. 가방이나 서랍에!",
+      "clip": "px271715",
+      "highlight": [
+        "높고",
+        "깨끗한"
+      ]
+    },
+    {
+      "text": "세 번째! 밤에는 지갑을 쉬게 하세요.",
+      "clip": "px136334",
+      "highlight": [
+        "쉬게"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "정해진 자리에 두면, 재물 기운이 편안해진대요.",
+      "clip": "px22634",
+      "highlight": [
+        "정해진",
+        "자리에"
+      ]
+    },
+    {
+      "text": "오늘, 지갑부터 싹 정리해 보세요!",
+      "clip": 14950,
+      "highlight": [
+        "지갑부터"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}

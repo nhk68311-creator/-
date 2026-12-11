@@ -1,0 +1,102 @@
+{
+  "hook_title": "소파 이 방향이면\\N돈이 안 모여요",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "거실풍수_shorts.mp4",
+  "bgm": "https://assets.mixkit.co/music/33/33.mp3",
+  "bgm_name": "Motivating Mornings (Ahjay Stelino, Mixkit)",
+  "lines": [
+    {
+      "text": "소파를 이렇게 두면, 거실에 돈이 안 모입니다.",
+      "clip": [
+        "px201985",
+        4549,
+        "px172145"
+      ],
+      "highlight": [
+        "돈이",
+        "안",
+        "모입니다."
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "start": 0.6
+    },
+    {
+      "text": "풍수에서 거실은, 가족의 복이 모이는 자리거든요.",
+      "clip": 4762,
+      "highlight": [
+        "복이"
+      ]
+    },
+    {
+      "text": "첫 번째! 소파 뒤는 벽에 붙이세요.",
+      "clip": 3110,
+      "highlight": [
+        "벽에"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "등 뒤가 든든해야, 재물도 안정된다고 해요.",
+      "clip": 49914,
+      "highlight": [
+        "재물도"
+      ]
+    },
+    {
+      "text": "두 번째! 소파가 현관 쪽을 보고 있나요?",
+      "clip": "px11285",
+      "highlight": [
+        "현관"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "들어오는 복이 그냥 지나가요. 살짝 비스듬히!",
+      "clip": "px6714",
+      "highlight": [
+        "비스듬히!"
+      ]
+    },
+    {
+      "text": "세 번째! 거실 조명은 환하게.",
+      "clip": "px124252",
+      "highlight": [
+        "환하게."
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "어두운 거실은 기운도 가라앉아요. 전구부터 확인!",
+      "clip": "px337559",
+      "highlight": [
+        "전구부터"
+      ]
+    },
+    {
+      "text": "오늘 저녁, 소파 자리부터 확인해 보세요!",
+      "clip": 49912,
+      "highlight": [
+        "소파"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}
