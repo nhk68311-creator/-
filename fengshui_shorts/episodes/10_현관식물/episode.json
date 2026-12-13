@@ -3,8 +3,8 @@
   "gap": 0.1,
   "voice_speed": 1.08,
   "output": "현관식물_shorts.mp4",
-  "bgm": "https://assets.mixkit.co/music/33/33.mp3",
-  "bgm_name": "Motivating Mornings (Ahjay Stelino, Mixkit)",
+  "bgm": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+  "bgm_name": "Monkeys Spinning Monkeys (Kevin MacLeod)",
   "intro_pad": 0.7,
   "checklist": [
     "가시 식물 피하기",
