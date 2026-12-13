@@ -550,8 +550,8 @@ if __name__ == "__main__":
     work = os.environ.get("SHORTS_WORK") or os.path.dirname(os.path.dirname(ep_dir))
     ep = json.load(open(ep_path, encoding="utf-8"))
     rot_path = f"{work}/bgm_rotation.json"
-    if "bgm" not in ep and os.path.exists(rot_path):
-        # 배경음악 돌려쓰기: 에피소드에 곡이 정해져 있지 않으면 다음 곡을 골라 episode.json 에 기록한다
+    if ep.get("bgm") == "rotate" and os.path.exists(rot_path):
+        # 배경음악 돌려쓰기: "bgm": "rotate" 로 적었을 때만 다음 곡을 골라 episode.json 에 기록한다(기본은 Monkeys)
         rot = json.load(open(rot_path, encoding="utf-8"))
         tr = rot["tracks"][rot["next"] % len(rot["tracks"])]
         ep["bgm"], ep["bgm_name"] = tr["url"], tr["name"]

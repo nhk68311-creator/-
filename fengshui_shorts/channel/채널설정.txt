@@ -30,7 +30,8 @@
 
 [4] 영상 업로드 때마다 확인 (유튜브 스튜디오 → 업로드)
   ☐ 제목·설명·태그는 영상 폴더의 업로드.txt 에서 복사
-  ☐ 설명 끝에 배경음악 출처 3줄 (Kevin MacLeod, CC BY 4.0) — 빠지면 라이선스 위반
+  ☐ Monkeys Spinning Monkeys(Kevin MacLeod, CC BY 4.0)를 쓴 편만: 설명 끝에 출처 3줄을 직접 붙이기 — 업로드.txt 에는 넣지 않아요(빠지면 라이선스 위반)
+     Music: "Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com) / Licensed under Creative Commons: By Attribution 4.0 License / http://creativecommons.org/licenses/by/4.0/
   ☐ "아동용입니다" → "아니요, 아동용이 아닙니다" 선택 (잘못 고르면 댓글·알림 기능이 막혀요)
   ☐ "수정된 콘텐츠/합성 콘텐츠" 질문: 나레이션이 AI 음성이라 "예"로 표시하는 편이 안전해요
      (유튜브가 현실적인 AI 음성은 표시하도록 안내하고 있어요. 스튜디오의 현재 안내를 한 번 확인하세요)
