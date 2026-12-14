@@ -212,13 +212,27 @@ def spend(n, log_path):
     return log, month
 
 
+TAG_RE = re.compile(r"\[[^\]]*\]\s?")
+
+
+def spoken(line):
+    """TTS 에 보낼 문장. 줄에 "voice_text" 가 있으면 그것을 쓴다(eleven_v3 오디오 태그 포함 가능:
+    예 "[shouts] 잠깐! [urgent] 방 색깔…"). 태그를 뺀 글자는 반드시 text 와 같아야 한다(자막 시간 계산용)."""
+    vt = line.get("voice_text")
+    if not vt:
+        return line["text"]
+    if TAG_RE.sub("", vt).strip() != line["text"]:
+        sys.exit(f"voice_text 에서 [태그]를 빼면 text 와 같아야 합니다: {line['text']}")
+    return vt
+
+
 def tts(ep, out_dir, log_path):
     mp3, aj = f"{out_dir}/voice_raw.mp3", f"{out_dir}/align.json"
-    text = " ".join(l["text"] for l in ep["lines"])
+    text = " ".join(spoken(l) for l in ep["lines"])
     voice_id = ep.get("voice_id", VOICE_ID)        # 시험용 덮어쓰기(기본은 채널 고정 목소리)
     model = ep.get("voice_model", VOICE_MODEL)
     key = json.dumps([voice_id, model, ep.get("voice_settings"),
-                      [l["text"] for l in ep["lines"]]], ensure_ascii=False)
+                      [spoken(l) for l in ep["lines"]]], ensure_ascii=False)
     kf = f"{out_dir}/voice_key.txt"
     if os.path.exists(mp3) and os.path.exists(kf) and open(kf).read() == key:
         return mp3, json.load(open(aj))   # 대본이 그대로면 다시 만들지 않는다(크레딧 0)
@@ -250,16 +264,24 @@ def tts(ep, out_dir, log_path):
 
 
 def words_with_times(ep, align):
-    """문장별 [(어절, 시작, 끝)] 목록 (원본 음성 기준)."""
+    """문장별 [(어절, 시작, 끝)] 목록 (원본 음성 기준). 오디오 태그 글자는 건너뛴다."""
     st, en = align["character_start_times_seconds"], align["character_end_times_seconds"]
     out, pos = [], 0
     for line in ep["lines"]:
+        sp = spoken(line)
+        # 태그를 뺀 글자가 sp 의 몇 번째 글자인지 대응표를 만든다
+        keep, i = [], 0
+        for m in TAG_RE.finditer(sp):
+            keep += list(range(i, m.start())); i = m.end()
+        keep += list(range(i, len(sp)))
+        clean = "".join(sp[k] for k in keep)
+        off = clean.find(line["text"]) if clean != line["text"] else 0
         ws = []
         for m in re.finditer(r"\S+", line["text"]):
-            a, b = pos + m.start(), pos + m.end() - 1
+            a, b = pos + keep[off + m.start()], pos + keep[off + m.end() - 1]
             ws.append([m.group(), st[a], en[b]])
         out.append(ws)
-        pos += len(line["text"]) + 1
+        pos += len(sp) + 1
     return out
 
 
