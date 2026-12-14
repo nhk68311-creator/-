@@ -463,6 +463,11 @@ def add_bgm(video, ep, cache, end, out):
     if fade_in:
         st = ep.get("bgm_start", 0.12)       # 시작 음량(1.0 = 최종 음량)
         ramp = f"volume='{st}+(1-{st})*min(t/{fade_in},1)':eval=frame,"
+    intro_db = 0 if fade_in else ep.get("bgm_intro_db", 6)   # 시작 구간은 더 크게 들리게(기본 +6dB)
+    if intro_db:
+        sec, B = ep.get("bgm_intro_sec", 4), 10 ** (intro_db / 20)
+        # 처음 sec초는 +intro_db, 그 뒤 1초에 걸쳐 부드럽게 원래 음량으로(잘라 붙이지 않고 곡은 그대로)
+        ramp = (f"volume='if(lt(t,{sec}),{B:.4f},if(lt(t,{sec + 1}),{B:.4f}+(1-{B:.4f})*(t-{sec}),1))':eval=frame,")
     fc = (f"[1:a]aresample=44100,volume={gain:.2f}dB,{ramp}atrim=0:{end:.3f},"
           f"afade=t=out:st={max(0, end - 1.5):.3f}:d=1.5[bg];"
           f"[0:a][bg]amix=inputs=2:duration=first:normalize=0,"
