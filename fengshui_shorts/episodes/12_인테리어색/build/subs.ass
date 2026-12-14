@@ -7,6 +7,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Word,Black Han Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,10,5,5,60,60,0,1
+Style: Alert,Jalnan Gothic,250,&H00303BFF,&H00FFFFFF,&H00FFFFFF,&HC8000000,0,0,0,0,100,100,0,0,1,22,12,5,40,40,0,1
 Style: Badge,Jalnan Gothic,240,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,14,10,5,40,40,0,1
 Style: BadgeLabel,Jalnan Gothic,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,4,0,1,8,6,5,40,40,0,1
 Style: Check,Jalnan Gothic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,9,6,5,40,40,0,1
@@ -15,7 +16,8 @@ Style: TitleMain,Jalnan Gothic,124,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 2,0:00:00.09,0:00:00.68,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}잠깐!
+Dialogue: 5,0:00:00.09,0:00:00.68,Alert,,0,0,0,,{\bord44\3c&H0000FF&\blur22\1c&H0000FF&\an5\pos(540,860)\fscx300\fscy300\frz-8\alpha&HFF&\t(0,50,\alpha&H00&)\t(0,110,\fscx100\fscy100\frz5)\t(110,170,\fscx118\fscy118\frz-3)\t(170,260,\fscx100\fscy100\frz0)\t(300,420,\fscx106\fscy106)}잠깐!
+Dialogue: 6,0:00:00.09,0:00:00.68,Alert,,0,0,0,,{\an5\pos(540,860)\fscx300\fscy300\frz-8\alpha&HFF&\t(0,50,\alpha&H00&)\t(0,110,\fscx100\fscy100\frz5)\t(110,170,\fscx118\fscy118\frz-3)\t(170,260,\fscx100\fscy100\frz0)\t(300,420,\fscx106\fscy106)}잠깐!
 Dialogue: 2,0:00:00.68,0:00:01.25,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}방 색깔
 Dialogue: 2,0:00:01.25,0:00:02.16,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}잘못 고르면,
 Dialogue: 2,0:00:02.16,0:00:03.45,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}운이{\c&HFFFFFF&} {\c&H00E5FF&}막힙니다.{\c&HFFFFFF&}

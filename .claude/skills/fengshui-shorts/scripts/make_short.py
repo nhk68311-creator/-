@@ -386,7 +386,23 @@ def make_ass(ep, timing, words, end, path):
     ev = []
     for li, (line, ws) in enumerate(zip(ep["lines"], words)):
         keys = {k for h in line.get("highlight", []) for k in h.split()}
+        alert = None
+        if li == 0 and ep.get("alert_word", True) and len(ws) > 1 and ws[0][0].startswith("잠깐"):
+            alert, ws = ws[0], ws[1:]          # "잠깐!"은 따로 크고 눈에 띄게(후킹)
         cs = chunks(ws)
+        if alert:
+            a0 = max(0.0, alert[1] - 0.05)
+            a1 = max(a0 + 0.6, (cs[0][0][1] - 0.05) if cs else alert[2] + 0.5)
+            if cs:
+                a1 = min(a1, cs[0][0][1] - 0.05)
+            hit = (r"{\an5\pos(540,860)\fscx300\fscy300\frz-8\alpha&HFF&"
+                   r"\t(0,50,\alpha&H00&)\t(0,110,\fscx100\fscy100\frz5)"
+                   r"\t(110,170,\fscx118\fscy118\frz-3)\t(170,260,\fscx100\fscy100\frz0)"
+                   r"\t(a1,a2,\fscx106\fscy106)}")
+            # 뒤 글로우(빨간 빛 번짐) + 앞 글자(빨강 + 두꺼운 흰 테두리 + 그림자)
+            glow = hit.replace("a1,a2", "300,420").replace("{", r"{\bord44\3c&H0000FF&\blur22\1c&H0000FF&", 1)
+            ev.append(f"Dialogue: 5,{ass_time(a0)},{ass_time(a1)},Alert,,0,0,0,,{glow}{alert[0]}")
+            ev.append(f"Dialogue: 6,{ass_time(a0)},{ass_time(a1)},Alert,,0,0,0,,{hit.replace('a1,a2', '300,420')}{alert[0]}")
         for ci, c in enumerate(cs):
             s = c[0][1] - 0.05
             e = cs[ci + 1][0][1] - 0.05 if ci + 1 < len(cs) else timing[li][1] + 0.15
@@ -421,6 +437,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Word,Black Han Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,10,5,5,60,60,0,1
+Style: Alert,Jalnan Gothic,250,&H00303BFF,&H00FFFFFF,&H00FFFFFF,&HC8000000,0,0,0,0,100,100,0,0,1,22,12,5,40,40,0,1
 Style: Badge,Jalnan Gothic,240,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,14,10,5,40,40,0,1
 Style: BadgeLabel,Jalnan Gothic,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,4,0,1,8,6,5,40,40,0,1
 Style: Check,Jalnan Gothic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,9,6,5,40,40,0,1
