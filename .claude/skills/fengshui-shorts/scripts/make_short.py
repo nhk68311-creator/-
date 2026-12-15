@@ -504,18 +504,22 @@ def checklist_events(ep, timing, end):
     starts = [timing[li][0] for li in bl[:len(items)]]
     last = timing[-1][0]
     ev, Y0, DY = [], 1310, 112
+    fs = ""
+    if len(items) > 3:                      # 5가지처럼 줄이 많으면 줄 간격·글자를 줄여 하단 버튼 위에 맞춘다
+        Y0, DY = 1285, 72
+        fs = r"\fs60"
     for i, (txt, s0) in enumerate(zip(items, starts)):
         y = Y0 + DY * i
         label = f"{i + 1:02d}  {txt}"
         nxt = starts[i + 1] if i + 1 < len(starts) else last
         pop = (rf"{{\an5\move(540,{y + 40},540,{y},0,160)\fscx70\fscy70\fad(60,0)"
-               r"\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&}")
+               r"\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&" + fs + "}")
         ev.append(f"Dialogue: 4,{ass_time(s0)},{ass_time(nxt)},Check,,0,0,0,,{pop}{label}")
         if nxt < last:
             ev.append(f"Dialogue: 4,{ass_time(nxt)},{ass_time(last)},Check,,0,0,0,,"
-                      rf"{{\an5\pos(540,{y})\c&HFFFFFF&}}{label}")
+                      rf"{{\an5\pos(540,{y})\c&HFFFFFF&{fs}}}{label}")
         ev.append(f"Dialogue: 4,{ass_time(last)},{ass_time(end)},Check,,0,0,0,,"
-                  rf"{{\an5\pos(540,{y})\c&H00E5FF&\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}}{label}")
+                  rf"{{\an5\pos(540,{y})\c&H00E5FF&{fs}\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}}{label}")
     return ev
 
 
