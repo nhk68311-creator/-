@@ -12,7 +12,7 @@ episode.json 하나로 다음을 자동 처리한다.
   작업폴더(episodes 의 상위 폴더)에 .cache/ 와 credits_log.json 이 생긴다.
   다른 위치를 쓰려면 환경변수 SHORTS_WORK 로 지정.
 """
-import base64, json, os, re, subprocess, sys, urllib.parse, urllib.request
+import base64, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 
 W, H, FPS = 1080, 1920, 30
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -285,6 +285,67 @@ def words_with_times(ep, align):
     return out
 
 
+def stt_words(mp3, out_dir):
+    """생성된 나레이션을 음성 인식(scribe)에 한 번 더 돌려 '실제로 말한' 단어 시간을 얻는다.
+    TTS 가 주는 글자별 타이밍은 오디오 태그를 쓰면 문장 중간에서 1초가량 밀리는 일이 있어(옷장 편)
+    자막이 소리와 어긋난다. 음성 인식 시간은 실제 소리 기준이라 정확하다. 결과는 build/stt.json 에 캐시."""
+    cache = f"{out_dir}/stt.json"
+    key = f"{out_dir}/voice_key.txt"
+    if os.path.exists(cache) and os.path.exists(key) and \
+            json.load(open(cache)).get("key") == open(key).read():
+        return json.load(open(cache))["words"]
+    boundary = "----fs" + str(int(time.time()))
+    parts = []
+    for k, v in [("model_id", "scribe_v1"), ("language_code", "kor"), ("timestamps_granularity", "word")]:
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append((f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="v.mp3"\r\n'
+                  f'Content-Type: audio/mpeg\r\n\r\n').encode() + open(mp3, "rb").read() + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    req = urllib.request.Request(
+        "https://api.elevenlabs.io/v1/speech-to-text", data=b"".join(parts),
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}",
+                 "xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy")})
+    r = json.load(urllib.request.urlopen(req, timeout=180))
+    ws = [(w["text"], w["start"], w["end"]) for w in r.get("words", []) if w.get("type") == "word"]
+    json.dump({"key": open(key).read(), "words": ws}, open(cache, "w"), ensure_ascii=False)
+    return ws
+
+
+def refine_with_stt(words, stt):
+    """TTS 타이밍(words)을 음성 인식 단어 시간으로 바로잡는다. 단어 순서로 맞추고(difflib),
+    못 맞춘 단어는 가장 가까운 맞춘 단어와 같은 만큼 옮겨 상대 간격을 유지한다."""
+    import difflib
+    norm = lambda t: re.sub(r"[^0-9A-Za-z가-힣]", "", t)
+    flat = [(li, wi) for li, ln in enumerate(words) for wi in range(len(ln))]
+    ours = [norm(words[li][wi][0]) for li, wi in flat]
+    theirs = [norm(w[0]) for w in stt]
+    shift = [None] * len(flat)
+    for i, j, n in difflib.SequenceMatcher(None, ours, theirs, autojunk=False).get_matching_blocks():
+        for k in range(n):
+            li, wi = flat[i + k]
+            shift[i + k] = stt[j + k][1] - words[li][wi][1]
+    if all(x is None for x in shift):
+        return words
+    last = next(x for x in shift if x is not None)
+    for k in range(len(shift)):
+        if shift[k] is None:
+            shift[k] = last
+        else:
+            last = shift[k]
+    out = [list(map(list, ln)) for ln in words]
+    for k, (li, wi) in enumerate(flat):
+        w = out[li][wi]
+        w[1], w[2] = w[1] + shift[k], w[2] + shift[k]
+    # 같은 줄 안에서 시간이 거꾸로 가지 않게
+    for ln in out:
+        for a, b in zip(ln, ln[1:]):
+            if b[1] < a[1]:
+                b[1] = a[1]
+            if b[2] < b[1]:
+                b[2] = b[1]
+    return [[tuple(w) for w in ln] for ln in out]
+
+
 def tighten(raw, words, out_dir, gap, speed):
     """문장별로 잘라 쉼을 gap 초로 맞춰 다시 잇고, 단어 시간도 새 타임라인으로 옮긴다."""
     parts, timing, new_words, t = [], [], [], 0.0
@@ -521,7 +582,12 @@ def render(ep, ep_dir, cache, fonts):
     out_dir = f"{ep_dir}/build"
     os.makedirs(out_dir, exist_ok=True)
     raw, align = tts(ep, out_dir, os.path.join(os.path.dirname(cache), "credits_log.json"))
-    voice, timing, words = tighten(raw, words_with_times(ep, align), out_dir,
+    base_words = words_with_times(ep, align)
+    try:
+        base_words = refine_with_stt(base_words, stt_words(raw, out_dir))
+    except Exception as e:      # 음성 인식이 안 되면 TTS 타이밍을 그대로 쓴다
+        print("경고: 음성 인식 보정 실패, TTS 타이밍 사용:", e)
+    voice, timing, words = tighten(raw, base_words, out_dir,
                                    ep.get("gap", 0.12), ep.get("voice_speed", 1.0))
     pad = ep.get("intro_pad", 0)
     if pad:
