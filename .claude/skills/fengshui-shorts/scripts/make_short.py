@@ -509,8 +509,8 @@ def checklist_events(ep, timing, end):
     ev, Y0, DY = [], 1310, 112
     fs = ""
     if len(items) > 3:                      # 5가지처럼 줄이 많으면 줄 간격·글자를 줄여 하단 버튼 위에 맞춘다
-        Y0, DY = 1285, 72
-        fs = r"\fs60"
+        Y0, DY = 1350, 78
+        fs = r"\fs62"
     for i, (txt, s0) in enumerate(zip(items, starts)):
         y = Y0 + DY * i
         label = f"{i + 1:02d}  {txt}"
