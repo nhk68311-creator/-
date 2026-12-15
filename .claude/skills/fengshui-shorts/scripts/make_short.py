@@ -510,23 +510,35 @@ def checklist_events(ep, timing, end):
     bl = [li for li, l in enumerate(ep["lines"]) if l.get("badge")]
     starts = [timing[li][0] for li in bl[:len(items)]]
     last = timing[-1][0]
-    ev, Y0, DY = [], 1310, 112
-    fs = ""
+    ev, Y0, DY, FS = [], 1310, 120, 96     # 3가지: 크고 왼쪽 정렬
     if len(items) > 3:                      # 5가지처럼 줄이 많으면 줄 간격·글자를 줄여 하단 버튼 위에 맞춘다
-        Y0, DY = 1350, 78
-        fs = r"\fs62"
+        Y0, DY, FS = 1355, 88, 72
+    fs = rf"\fs{FS}"
+    # 덩어리 전체는 화면 가운데, 글자는 왼쪽 정렬: 가장 긴 줄 너비를 재서 왼쪽 시작점을 정한다
+    labels = [f"{i + 1:02d}  {t}" for i, t in enumerate(items)]
+    try:
+        from PIL import ImageFont
+        fdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
+        fpath = os.path.join(fdir, "JalnanGothic.otf")
+        asc, desc = ImageFont.truetype(fpath, FS).getmetrics()
+        # ASS 의 \fs 는 글꼴 줄 높이(ascent+descent)가 FS 가 되게 맞추므로, 같은 크기로 재려면 PIL 크기를 환산한다
+        font = ImageFont.truetype(fpath, max(1, round(FS * FS / (asc + desc))))
+        maxw = max(font.getlength(l) for l in labels)
+    except Exception:
+        maxw = max(len(l) for l in labels) * FS * 0.95
+    x = int(540 - maxw / 2)
     for i, (txt, s0) in enumerate(zip(items, starts)):
         y = Y0 + DY * i
-        label = f"{i + 1:02d}  {txt}"
+        label = labels[i]
         nxt = starts[i + 1] if i + 1 < len(starts) else last
-        pop = (rf"{{\an5\move(540,{y + 40},540,{y},0,160)\fscx70\fscy70\fad(60,0)"
+        pop = (rf"{{\an4\move({x},{y + 40},{x},{y},0,160)\fscx70\fscy70\fad(60,0)"
                r"\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&" + fs + "}")
         ev.append(f"Dialogue: 4,{ass_time(s0)},{ass_time(nxt)},Check,,0,0,0,,{pop}{label}")
         if nxt < last:
             ev.append(f"Dialogue: 4,{ass_time(nxt)},{ass_time(last)},Check,,0,0,0,,"
-                      rf"{{\an5\pos(540,{y})\c&HFFFFFF&{fs}}}{label}")
+                      rf"{{\an4\pos({x},{y})\c&HFFFFFF&{fs}}}{label}")
         ev.append(f"Dialogue: 4,{ass_time(last)},{ass_time(end)},Check,,0,0,0,,"
-                  rf"{{\an5\pos(540,{y})\c&H00E5FF&{fs}\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}}{label}")
+                  rf"{{\an4\pos({x},{y})\c&H00E5FF&{fs}\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}}{label}")
     return ev
 
 
