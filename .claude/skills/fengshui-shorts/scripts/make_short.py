@@ -691,8 +691,9 @@ def render(ep, ep_dir, cache, fonts):
     inputs, filters = [], []
     t_acc = 0.0
     for i, (c, d, line, first) in enumerate(shots):
-        src = source(c, cache, ep_dir)
-        inputs += ["-stream_loop", "-1", "-ss", str(line.get("start", 0.3)),
+        cid, cstart = (c.split("@", 1) if isinstance(c, str) and "@" in c else (c, None))
+        src = source(cid, cache, ep_dir)           # "px390367@0.3" 처럼 적으면 그 영상만 해당 초부터 쓴다
+        inputs += ["-stream_loop", "-1", "-ss", str(float(cstart) if cstart is not None else line.get("start", 0.3)),
                    "-t", f"{d + 0.1:.3f}", "-i", src]
         filters.append(shot_filter(i, d, line, t_acc))
         t_acc += d
