@@ -21,10 +21,12 @@ UA = {"User-Agent": "Mozilla/5.0"}
 VOICE_ID = "iWLjl1zCuqXRkW6494ve"   # ElevenLabs 'Jisoo' (한국어, SNS용 또렷한 톤)
 VOICE_MODEL = "eleven_v3"
 DEFAULT_BGM = "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3"  # Kevin MacLeod, CC BY 4.0 (설명란 출처 표기 필수)
-# 크레딧 예산: 하루 2편 x 30일 = 60편/월, 1편당 나레이션 최대 300자(약 300 크레딧)
+# 길이 기준: 글자 수 제한은 두지 않고 **영상이 60초 미만**이면 된다(채널 주인 지시). 나레이션은 약 7.7자/초라
+# 450자를 넘으면 60초를 넘기기 쉬워 그때만 멈춘다. 크레딧 예산은 하루 2편 x 30일 = 60편/월 x 평균 450자 기준.
 VIDEOS_PER_MONTH = 60
-MAX_CHARS_PER_VIDEO = 300
-MONTHLY_BUDGET = VIDEOS_PER_MONTH * MAX_CHARS_PER_VIDEO   # 18,000 크레딧
+MAX_CHARS_PER_VIDEO = 450
+MAX_SECONDS = 60
+MONTHLY_BUDGET = VIDEOS_PER_MONTH * MAX_CHARS_PER_VIDEO   # 27,000 크레딧(ElevenLabs 플랜 한도 안)
 SFX = {  # Mixkit 무료 효과음 ID
     "whoosh": 1491, "pop": 2357, "bell": 600, "coin": 1936,
 }
@@ -236,7 +238,7 @@ def tts(ep, out_dir, log_path):
     kf = f"{out_dir}/voice_key.txt"
     if os.path.exists(mp3) and os.path.exists(kf) and open(kf).read() == key:
         return mp3, json.load(open(aj))   # 대본이 그대로면 다시 만들지 않는다(크레딧 0)
-    limit = ep.get("max_chars", MAX_CHARS_PER_VIDEO)   # 5가지 편처럼 길게 만들 땐 episode.json 에 "max_chars" 로 올린다(쇼츠는 60초 미만)
+    limit = ep.get("max_chars", MAX_CHARS_PER_VIDEO)   # 60초 미만을 지키는 안전선(약 450자)
     if len(text) > limit:
         sys.exit(f"대본이 {len(text)}자입니다. 1편당 {limit}자 이하로 줄여 주세요.")
     log, month = spend(len(text), log_path)
@@ -732,6 +734,8 @@ def render(ep, ep_dir, cache, fonts):
     out = f"{ep_dir}/{ep['output']}"
     add_bgm(nobgm, ep, cache, end, out)
     print(f"완성: {out}  ({end:.1f}초)")
+    if end >= MAX_SECONDS:
+        print(f"⚠ 길이가 {end:.1f}초로 60초 이상입니다. 쇼츠는 60초 미만이어야 하니 대본을 줄이세요.")
     return out
 
 
