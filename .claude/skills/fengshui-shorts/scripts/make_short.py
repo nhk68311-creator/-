@@ -346,15 +346,92 @@ def refine_with_stt(words, stt):
     return [[tuple(w) for w in ln] for ln in out]
 
 
+def silences(raw):
+    """원본 나레이션에서 조용한 구간 [(시작, 끝)] 목록."""
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", raw, "-af", "silencedetect=noise=-42dB:d=0.04",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    iv, st = [], None
+    for ln in r.stderr.splitlines():
+        m = re.search(r"silence_start: ([\d.]+)", ln)
+        if m:
+            st = float(m.group(1))
+        m = re.search(r"silence_end: ([\d.]+)", ln)
+        if m and st is not None:
+            iv.append((st, float(m.group(1)))); st = None
+    return iv
+
+
+def energy_env(raw, step=0.005):
+    """원본 나레이션의 5ms 단위 소리 크기(RMS). 문장 사이 가장 조용한 지점을 찾는 데 쓴다."""
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", raw, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                       capture_output=True)
+    a = np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+    n = int(16000 * step)
+    m = len(a) // n
+    return np.sqrt((a[:m * n].reshape(m, n) ** 2).mean(axis=1)), step
+
+
+def cut_points(sentences, iv, env, total):
+    """문장별 자를 자리 [(s0, e0)].
+    음성 인식이 알려 준 단어 시작/끝 시간은 실제 소리보다 0.1~0.2초 늦거나 빠를 수 있어서, 그대로 자르면
+    화면이 바뀌는 곳에서 나레이션 첫 소리가 잘려 들린다. 그래서 문장 사이는 **실제로 조용한 지점**에서 자른다:
+    ① 문장 사이에 무음 구간이 있으면 그 구간 안쪽에서(끝 0.03초 여유),
+    ② 없으면 인식 시간 앞뒤에서 소리가 가장 작은 지점에서 자르고 앞뒤 문장이 같은 지점을 공유한다."""
+    import numpy as np
+    e, st = env
+    def quiet_point(lo, hi):
+        a, b = max(0, int(lo / st)), min(len(e), int(hi / st) + 1)
+        return (a + int(np.argmin(e[a:b]))) * st if b > a else lo
+    out = []
+    for k, (ws, we) in enumerate(sentences):
+        # 시작 쪽
+        if k == 0:
+            s0 = ws - 0.15
+            for a, b in iv:
+                if ws - 0.6 <= b <= ws + 0.10:
+                    s0 = b - 0.03
+        else:
+            pe = sentences[k - 1][1]
+            gap = [(a, b) for a, b in iv if b >= pe - 0.25 and a <= ws + 0.10 and b <= ws + 0.25]
+            if gap:
+                s0 = gap[-1][1] - 0.03
+            else:
+                s0 = quiet_point(min(pe, ws) - 0.10, ws + 0.05)
+        out.append([max(0.0, s0), None])
+    for k, (ws, we) in enumerate(sentences):
+        if k + 1 < len(sentences):
+            ns0 = out[k + 1][0]
+            gap = [(a, b) for a, b in iv if a >= we - 0.25 and b >= ns0 - 0.05 and a <= ns0 + 0.01]
+            e0 = (gap[0][0] + 0.03) if gap else ns0
+            out[k][1] = min(max(e0, we - 0.05), ns0 + 0.0) if not gap else min(e0, ns0)
+        else:
+            e0 = we + 0.12
+            for a, b in iv:
+                if we - 0.10 <= a <= we + 0.45:
+                    e0 = a + 0.04
+                    break
+            out[k][1] = min(total, e0)
+    # 문장은 앞 문장보다 앞에서 시작하지 않고, 최소 길이를 보장
+    for k in range(len(out)):
+        if k and out[k][0] < out[k - 1][1] - 1e-6:
+            out[k][0] = out[k - 1][1]
+        if out[k][1] < out[k][0] + 0.1:
+            out[k][1] = min(total, out[k][0] + 0.1)
+    return [tuple(x) for x in out]
+
+
 def tighten(raw, words, out_dir, gap, speed):
     """문장별로 잘라 쉼을 gap 초로 맞춰 다시 잇고, 단어 시간도 새 타임라인으로 옮긴다."""
     parts, timing, new_words, t = [], [], [], 0.0
     total = duration(raw)
+    sil_iv = silences(raw)
+    cuts = cut_points([(ws[0][1], ws[-1][2]) for ws in words], sil_iv, energy_env(raw), total)
     for i, ws in enumerate(words):
-        s0, e0 = max(0, ws[0][1] - 0.04), min(total, ws[-1][2] + 0.10)
+        s0, e0 = cuts[i]
         p = f"{out_dir}/seg_{i:02d}.wav"
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{s0:.3f}", "-to", f"{e0:.3f}", "-i", raw,
-             "-af", f"afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse,atempo={speed}",
+             "-af", f"afade=t=in:d=0.008,areverse,afade=t=in:d=0.04,areverse,atempo={speed}",
              "-ar", "44100", "-ac", "1", p])
         d = duration(p)
         new_words.append([(w, t + (a - s0) / speed, t + (b - s0) / speed) for w, a, b in ws])
