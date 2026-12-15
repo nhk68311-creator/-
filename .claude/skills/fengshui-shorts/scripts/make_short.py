@@ -233,7 +233,10 @@ def tts(ep, out_dir, log_path):
     text = " ".join(spoken(l) for l in ep["lines"])
     voice_id = ep.get("voice_id", VOICE_ID)        # 시험용 덮어쓰기(기본은 채널 고정 목소리)
     model = ep.get("voice_model", VOICE_MODEL)
-    key = json.dumps([voice_id, model, ep.get("voice_settings"),
+    # eleven_v3 는 대본 맨 끝 글자를 소리가 끝나기 전에 뚝 끊어 내는 일이 있다("꼭이요!" 의 '요' 잘림, 채널 주인 지적).
+    # 끝에 말줄임표를 붙여 보내면 마지막 문장이 끝까지 발음되고 소리가 잦아든다. 자막 계산은 이 꼬리를 무시한다.
+    tail = ep.get("tts_tail", " ...")
+    key = json.dumps([voice_id, model, ep.get("voice_settings"), tail,
                       [spoken(l) for l in ep["lines"]]], ensure_ascii=False)
     kf = f"{out_dir}/voice_key.txt"
     if os.path.exists(mp3) and os.path.exists(kf) and open(kf).read() == key:
@@ -241,6 +244,7 @@ def tts(ep, out_dir, log_path):
     limit = ep.get("max_chars", MAX_CHARS_PER_VIDEO)   # 60초 미만을 지키는 안전선(약 450자)
     if len(text) > limit:
         sys.exit(f"대본이 {len(text)}자입니다. 1편당 {limit}자 이하로 줄여 주세요.")
+    text = text + tail
     log, month = spend(len(text), log_path)
     body = {"text": text, "model_id": model, "language_code": "ko"}
     if ep.get("voice_settings"):
