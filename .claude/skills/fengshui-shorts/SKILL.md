@@ -60,7 +60,7 @@ python3 SKILL/scripts/find_clips.py WORK/episodes/NN_주제/candidates "keyword 
 ```
 줄마다 1~2개 검색어(영어)로 한 번에 돌리고, 만들어진 PNG 를 **직접 열어 보고** 고른다.
 윗줄이 Pixabay(`px아이디`), 아랫줄이 Mixkit(숫자 아이디)이다. 고르는 기준은 writing_guide 2절.
-- **첫 줄 3컷:** 사람 클로즈업(검색어 `surprised woman face close up`, `shocked face`, `looking back over shoulder`). 영상마다 시작 초가 다르면 `"px390367@0.3"` 형식. 영상 안에서 표정·동작이 일어나는 구간을 시간별 프레임으로 확인하고 고른다.
+- **첫 줄 3컷:** **세 번째 컷은 항상 `"4508@0.7"`**(흑인 남성이 놀라서 머리를 감싸 쥐는 Mixkit 영상, 채널 주인이 고정 요청). 첫째·둘째 컷만 편마다 바꾼다. 사람 클로즈업(검색어 `surprised woman face close up`, `shocked face`, `looking back over shoulder`). 영상마다 시작 초가 다르면 `"px390367@0.3"` 형식. 영상 안에서 표정·동작이 일어나는 구간을 시간별 프레임으로 확인하고 고른다.
 - **마지막 멘트 줄:** 명상용 자연풍경 1개(`peaceful lake sunrise`, `calm ocean waves sunset`, `misty mountains`, `calm forest stream`). 편마다 겹치지 않게 번갈아 쓴다.
 - 팁·이유 줄: 같은 영상을 한 편에서 두 번 쓰지 않는다. 후보가 모자라면 이유 줄은 같은 영상의 다른 구간(`start`)을 쓴다.
 
