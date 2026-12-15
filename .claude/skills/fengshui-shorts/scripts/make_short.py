@@ -236,8 +236,9 @@ def tts(ep, out_dir, log_path):
     kf = f"{out_dir}/voice_key.txt"
     if os.path.exists(mp3) and os.path.exists(kf) and open(kf).read() == key:
         return mp3, json.load(open(aj))   # 대본이 그대로면 다시 만들지 않는다(크레딧 0)
-    if len(text) > MAX_CHARS_PER_VIDEO:
-        sys.exit(f"대본이 {len(text)}자입니다. 1편당 {MAX_CHARS_PER_VIDEO}자 이하로 줄여 주세요.")
+    limit = ep.get("max_chars", MAX_CHARS_PER_VIDEO)   # 5가지 편처럼 길게 만들 땐 episode.json 에 "max_chars" 로 올린다(쇼츠는 60초 미만)
+    if len(text) > limit:
+        sys.exit(f"대본이 {len(text)}자입니다. 1편당 {limit}자 이하로 줄여 주세요.")
     log, month = spend(len(text), log_path)
     body = {"text": text, "model_id": model, "language_code": "ko"}
     if ep.get("voice_settings"):
