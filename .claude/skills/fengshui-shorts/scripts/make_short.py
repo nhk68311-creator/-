@@ -409,12 +409,12 @@ def cut_points(sentences, iv, env, total):
             e0 = (gap[0][0] + 0.03) if gap else ns0
             out[k][1] = min(max(e0, we - 0.05), ns0 + 0.0) if not gap else min(e0, ns0)
         else:
-            e0 = we + 0.12
-            for a, b in iv:
-                if we - 0.10 <= a <= we + 0.45:
-                    e0 = a + 0.04
-                    break
-            out[k][1] = min(total, e0)
+            # 마지막 문장: 음성 인식이 알려 준 끝 시간은 말끝(길게 끄는 '요~')보다 일찍 끝나는 일이 많아서
+            # 그 시간대로 자르면 "놓치지 마세요"의 끝이 잘린다. 파일 끝에 이어진 마지막 무음의 시작까지 쓴다.
+            e0 = total
+            if iv and iv[-1][1] >= total - 0.06:
+                e0 = min(total, iv[-1][0] + 0.10)
+            out[k][1] = min(total, max(e0, we + 0.12))
     # 문장은 앞 문장보다 앞에서 시작하지 않고, 최소 길이를 보장
     for k in range(len(out)):
         if k and out[k][0] < out[k - 1][1] - 1e-6:
