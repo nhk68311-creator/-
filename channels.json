@@ -34,15 +34,19 @@
     },
     {
       "id": "funny",
-      "name": "웃긴 사연 (가제)",
-      "status": "준비 중",
+      "name": "웃긴 사연",
+      "status": "준비 중 (첫 편 대본 완료)",
       "skill": ".claude/skills/funny-story-shorts",
       "work_dir": "funny_story",
       "drive_folder": "웃긴사연",
-      "format": "창작 웃긴 사연 (사이다 스토리 틀을 바탕으로)",
-      "voices": {},
-      "bgm": "",
-      "closing": ""
+      "format": "창작 웃긴 사연 (후킹 → 상황 → 실수 → 예상 밖 반응 → 펀치라인)",
+      "voices": {
+        "narr": "Jisoo iWLjl1zCuqXRkW6494ve",
+        "boss": "Jaeyoon WljUh3o3vLXypXEdZo4j",
+        "ceo": "Deok pal wzMVIc8FAFmgMxFpN0uM"
+      },
+      "bgm": "브금대통령 Black Comedy",
+      "closing": "빵 터지셨다면, 구독과 좋아요 부탁드려요! (가안)"
     }
   ]
 }

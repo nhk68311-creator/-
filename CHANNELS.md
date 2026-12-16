@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 풍수야 놀자 | 운영 중 | `.claude/skills/fengshui-shorts` | `fengshui_shorts/` |
 | 사이다 스토리 | 시험 운영 | `.claude/skills/cider-story-shorts` | `cider_story/` |
-| 웃긴 사연 (가제) | 준비 중 | `.claude/skills/funny-story-shorts` | `funny_story/` |
+| 웃긴 사연 | 준비 중 (첫 편 대본 완료) | `.claude/skills/funny-story-shorts` | `funny_story/` |
 
 ## 관리 시트
 [쇼츠 채널 관리](https://docs.google.com/spreadsheets/d/1ylJ7orhHJGM05udAq-KSYEJZj8hzagWm5iMtLBpzYhA/edit) (구글 시트). `회차` 탭은 편마다 한 줄(상태 드롭다운: 대본, 제작, 검토, 완료, 보류, 업로드),
