@@ -8,6 +8,13 @@
 | 사이다 스토리 | 시험 운영 | `.claude/skills/cider-story-shorts` | `cider_story/` |
 | 웃긴 사연 (가제) | 준비 중 | `.claude/skills/funny-story-shorts` | `funny_story/` |
 
+## 관리 시트
+[쇼츠 채널 관리](https://docs.google.com/spreadsheets/d/1ylJ7orhHJGM05udAq-KSYEJZj8hzagWm5iMtLBpzYhA/edit) (구글 시트). `회차` 탭은 편마다 한 줄(상태 드롭다운: 대본, 제작, 검토, 완료, 보류, 업로드),
+`채널 요약` 탭은 상태별 편수와 이번 달 크레딧을 수식으로 보여 준다.
+- 새 편을 만들면 `회차` 탭 맨 아래에 한 줄 추가하고, 상태가 바뀌면 그 줄의 상태를 바꾼다.
+- 표 전체를 다시 뽑을 때: `python3 shorts_core/status_rows.py` (채널, 회차, 제목, 상태, 길이, 업로드 제목, 글자 수, 점수, 폴더).
+- 크레딧(`채널 요약` J열)은 각 채널 `credits_log.json` 의 이번 달 값을 적는다.
+
 ## 구조
 - **공통 엔진** `shorts_core/core.py` — 영상·효과음 내려받기, 크레딧 기록, STT 자막 보정, 문장 경계 자르기, 자막·제목·음량 처리.
   모든 채널이 똑같이 쓰는 부분이라 한 곳에서만 고친다.

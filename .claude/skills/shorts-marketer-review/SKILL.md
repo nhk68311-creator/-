@@ -67,5 +67,6 @@ ffmpeg -nostats -i <영상> -af ebur128 -f null - 2>&1 | tail -12       # 음량
 ## 4. 전달
 - 구글 드라이브 연결 도구가 있으면 `channels.json` 의 `drive_folder` 아래 `NN_제목/` 에 `업로드.txt` 와 `검토.md` 를 올린다(기존 파일은 지우지 말고 `_이전버전` 을 붙여 이름만 바꾼다).
   영상(15~25MB)은 드라이브 도구 한도(약 7MB)를 넘으므로 파일 전달 도구로 보내고 그렇다고 알린다.
+- 관리 시트(`channels.json` 의 `management_sheet`, https://docs.google.com/spreadsheets/d/1ylJ7orhHJGM05udAq-KSYEJZj8hzagWm5iMtLBpzYhA/edit)의 `회차` 탭에서 이 편의 줄을 찾아 상태와 마케터 점수(평균)를 바꾼다. 줄이 없으면 맨 아래에 추가한다. 시트 도구가 없으면 그렇다고 보고에 적는다.
 - 저장소면 에피소드 폴더 변경을 커밋한다.
 - 마지막 보고는 짧게: 상태, 점수 한 줄, 바꾼 것 2~3개, 쓴 크레딧, 채널 주인 판단이 필요한 의견(있으면).

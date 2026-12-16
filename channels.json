@@ -1,5 +1,6 @@
 {
   "_설명": "채널 목록. 새 채널을 열 때 여기에 한 줄 추가하고 CHANNELS.md 의 순서를 따른다. 크레딧 예산(월 27,000)은 모든 채널이 함께 쓴다.",
+  "management_sheet": "https://docs.google.com/spreadsheets/d/1ylJ7orhHJGM05udAq-KSYEJZj8hzagWm5iMtLBpzYhA/edit",
   "channels": [
     {
       "id": "fengshui",
@@ -9,7 +10,9 @@
       "work_dir": "fengshui_shorts",
       "drive_folder": "풍수야놀자",
       "format": "정보형 팁 5가지 (\"잠깐!\" 후킹)",
-      "voices": {"narr": "Jisoo iWLjl1zCuqXRkW6494ve"},
+      "voices": {
+        "narr": "Jisoo iWLjl1zCuqXRkW6494ve"
+      },
       "bgm": "Monkeys Spinning Monkeys (Kevin MacLeod, CC BY 4.0)",
       "closing": "조금이라도 도움이 되셨다면, 구독과! 좋아요! 한번씩 부탁드립니다! 꼭이요!"
     },
@@ -21,7 +24,11 @@
       "work_dir": "cider_story",
       "drive_folder": "사이다스토리",
       "format": "창작 사연 (후킹 → 갈등 → 반전 → 통쾌한 결말)",
-      "voices": {"narr": "Jisoo iWLjl1zCuqXRkW6494ve", "boss": "Jaeyoon WljUh3o3vLXypXEdZo4j", "ceo": "Deok pal wzMVIc8FAFmgMxFpN0uM"},
+      "voices": {
+        "narr": "Jisoo iWLjl1zCuqXRkW6494ve",
+        "boss": "Jaeyoon WljUh3o3vLXypXEdZo4j",
+        "ceo": "Deok pal wzMVIc8FAFmgMxFpN0uM"
+      },
       "bgm": "Echoes (Mixkit, 출처 표기 불필요)",
       "closing": "속이 뻥 뚫리셨다면, 구독과 좋아요 부탁드려요!"
     },
