@@ -41,6 +41,9 @@ description: '사이다 스토리(통쾌한 직장·일상 사연) 유튜브 쇼
 5. **업로드.txt**: `assets/upload_example.txt` 형식(제목, 설명+AI 표시, 해시태그, 고정 댓글).
 6. **보고**: 제목, 길이, 쓴 크레딧, 아쉬운 점, 다음 단계 질문 한 줄.
 
+## 제작 다음: 마케터 검토
+제작이 끝나면 에피소드 폴더에 `review.json` 을 `{"status": "검토"}` 로 만들고, `shorts-marketer-review` 스킬로 검토를 넘긴다(마케터 스레드가 있으면 그 스레드에 에피소드 폴더 경로를 보낸다). 최종 완료 자료 전달(드라이브 업로드)은 검토 단계에서 한다.
+
 ## episode.json 요약
 - 최상단: `hook_title`(`"1줄\\N2줄"`, 1줄 ≤ 11자 / 2줄 ≤ 8자), `gap`, `voice_speed`, `output`, `bgm`, `bgm_name`, `intro_pad`.
 - `scenes[]`: `{mode: chat|mood|bright, clip, chat_title?}` — 장면 하나 = 영상 하나.
