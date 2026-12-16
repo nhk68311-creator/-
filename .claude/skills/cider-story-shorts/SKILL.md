@@ -5,8 +5,8 @@ description: '사이다 스토리(통쾌한 직장·일상 사연) 유튜브 쇼
 
 # 사이다 스토리 쇼츠 자동 제작
 
-채널 콘셉트: **직접 창작한 통쾌한 사연**(속이 뻥 뚫리는 되갚기). 풍수 채널 스킬(`fengshui-shorts`)은 **수정하지 않는다**(여기 스크립트는 거기서 필요한 부분만 복사해 새로 구성했다).
-작업 폴더는 `cider_story/`(풍수 채널은 `fengshui_shorts/`), 크레딧 기록은 `cider_story/credits_log.json` 별도.
+채널 콘셉트: **직접 창작한 통쾌한 사연**(속이 뻥 뚫리는 되갚기). 풍수 채널 스킬(`fengshui-shorts`)과 **공통 엔진**(`scripts/shorts_core.py`, 원본은 저장소 `shorts_core/core.py`)을 함께 쓴다. 공통 엔진은 복사본을 고치지 말고 원본을 고친 뒤 `python3 shorts_core/sync.py` 를 돌린다(저장소 `CHANNELS.md`).
+작업 폴더는 `cider_story/`(풍수 채널은 `fengshui_shorts/`), 크레딧 기록은 `cider_story/credits_log.json` 별도지만 월 예산 27,000 은 모든 채널 합계로 확인한다.
 
 ## 반드시 지킬 것
 1. 사연은 **전부 직접 창작**. 실제 커뮤니티 글을 가져오거나 베끼지 않는다.
