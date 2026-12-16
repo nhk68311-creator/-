@@ -9,14 +9,15 @@ episode.json 하나로 다음을 자동 처리한다.
 사용법:  python3 make_story.py <작업폴더>/episodes/01_제목/episode.json
   작업폴더(episodes 의 상위 폴더)에 .cache/ 와 credits_log.json 이 생긴다. 환경변수 SHORTS_WORK 로 바꿀 수 있다.
 """
-import base64, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import base64, hashlib, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 
 W, H, FPS = 1080, 1920, 30
 UA = {"User-Agent": "Mozilla/5.0"}
 
 # 채널 고정 설정 ─ 에피소드마다 바꾸지 않는다. (풍수 채널의 Jisoo iWLjl1zCuqXRkW6494ve 와는 다른 목소리)
-VOICES = {   # 이름 → ElevenLabs voice_id. 줄의 "voice" 에 이름을 적는다(기본 narr)
-    "narr": "bKbqe2b31tBqUD9G9wrr",   # Suhee — 장난기 있는 스토리 나레이터(고정)
+VOICES = {   # 인물 → ElevenLabs voice_id. 줄의 "voice" 에 인물 키를 적는다(기본 narr). 한 줄에는 한 사람만.
+    "narr": "iWLjl1zCuqXRkW6494ve",   # Jisoo — 나레이션 + 주인공 '나'(사용자가 메인 목소리로 지정)
+    "me": "iWLjl1zCuqXRkW6494ve",     # 주인공 '나'의 대사(나레이션과 같은 Jisoo, 자막 색만 다름)
     "boss": "WljUh3o3vLXypXEdZo4j",   # Jaeyoon — 30대 중반 남성(팀장·상사 역)
     "ceo": "wzMVIc8FAFmgMxFpN0uM",    # Deok pal — 굵고 거친 중년 남성(대표·어른 역)
 }
@@ -26,6 +27,7 @@ CLOSING = "속이 뻥 뚫리셨다면, 구독과 좋아요 부탁드려요!"    
 MAX_CHARS_PER_VIDEO = 450     # 약 60초 안전선
 MAX_SECONDS = 60
 MONTHLY_BUDGET = 27000
+SPEAKER_COLOR = {"narr": r"{\c&HFFFFFF&}", "me": r"{\c&HB4FFB4&}", "boss": r"{\c&H8080FF&}", "ceo": r"{\c&HFFC878&}"}   # 흰색 / 연한 빨강(팀장) / 연한 파랑(대표)
 SFX = {"whoosh": 1491, "pop": 2357, "bell": 600, "coin": 1936}
 
 
@@ -410,8 +412,9 @@ def tts_lines(ep, out_dir, log_path):
     model, tail = ep.get("voice_model", VOICE_MODEL), ep.get("tts_tail", " ...")
     res = []
     for i, line in enumerate(ep["lines"]):
-        mp3, aj, kf = (f"{out_dir}/line_{i:02d}.{x}" for x in ("mp3", "json", "key"))
         key = json.dumps([voice_of(line), model, ep.get("voice_settings"), tail, line["text"]], ensure_ascii=False)
+        h = hashlib.sha1(key.encode()).hexdigest()[:10]
+        mp3, aj, kf = (f"{out_dir}/v_{h}.{x}" for x in ("mp3", "json", "key"))
         if not (os.path.exists(mp3) and os.path.exists(aj) and os.path.exists(kf) and open(kf).read() == key):
             text = line["text"] + tail
             log, month = spend(len(text), log_path)
@@ -442,10 +445,10 @@ def line_words(text, align):
     return [[m.group(), st[m.start()], en[m.end() - 1]] for m in re.finditer(r"\S+", text)]
 
 
-def stt_line(mp3, i, out_dir):
+def stt_line(mp3, out_dir):
     """줄 하나를 음성 인식에 돌려 실제로 말한 단어 시간을 얻는다(캐시)."""
-    cache = f"{out_dir}/line_{i:02d}.stt"
-    key = open(f"{out_dir}/line_{i:02d}.key").read()
+    cache = mp3[:-4] + ".stt"
+    key = open(mp3[:-4] + ".key").read()
     if os.path.exists(cache) and json.load(open(cache)).get("key") == key:
         return json.load(open(cache))["words"]
     boundary = "----cs" + str(int(time.time() * 1000))
@@ -588,6 +591,7 @@ def make_ass(ep, timing, words, end, path):
     YEL, WHT = r"{\c&H00E5FF&}", r"{\c&HFFFFFF&}"
     ev = []
     for li, (line, ws) in enumerate(zip(ep["lines"], words)):
+        WHT = SPEAKER_COLOR.get(line.get("voice", "narr"), r"{\c&HFFFFFF&}")   # 인물마다 자막 기본색이 다르다
         keys = {k for h in line.get("highlight", []) for k in h.split()}
         cs = chunks(ws)
         for ci, c in enumerate(cs):
@@ -640,7 +644,7 @@ def render(ep, ep_dir, cache, fonts):
     for i, (line, (mp3, al)) in enumerate(zip(ep["lines"], raws)):
         ws = [list(w) for w in [line_words(line["text"], al)]][0]
         try:
-            ws = refine_with_stt([[tuple(w) for w in ws]], stt_line(mp3, i, out_dir))[0]
+            ws = refine_with_stt([[tuple(w) for w in ws]], stt_line(mp3, out_dir))[0]
             ws = [list(w) for w in ws]
         except Exception as e:
             print(f"경고: 줄 {i} 음성 인식 보정 실패, TTS 타이밍 사용:", e)

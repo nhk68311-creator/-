@@ -26,10 +26,11 @@
 ## 목소리 (줄마다 `voice`)
 | 이름 | ElevenLabs | 쓰임 |
 |---|---|---|
-| `narr` (기본) | Suhee `bKbqe2b31tBqUD9G9wrr` | 나레이션·주인공(고정) |
-| `boss` | Jaeyoon `WljUh3o3vLXypXEdZo4j` | 팀장·상사·악역 |
-| `ceo` | Deok pal `wzMVIc8FAFmgMxFpN0uM` | 대표·어른·판단하는 사람 |
-- 풍수 채널 Jisoo(`iWLjl1zCuqXRkW6494ve`)는 쓰지 않는다. 한 편에 목소리는 3개까지(줄마다 따로 생성되어 호출 수가 늘지만, 글자 수만큼만 과금).
+| `narr` (기본) | Jisoo `iWLjl1zCuqXRkW6494ve` | 나레이션(메인, 사용자 지정) · 자막 흰색 |
+| `me` | Jisoo (같은 목소리) | 주인공 '나'의 직접 대사 · 자막 연두 |
+| `boss` | Jaeyoon `WljUh3o3vLXypXEdZo4j` | 팀장·상사·악역 · 자막 연한 빨강 |
+| `ceo` | Deok pal `wzMVIc8FAFmgMxFpN0uM` | 대표·어른·판단하는 사람 · 자막 연한 파랑 |
+- **한 줄에는 한 사람만.** "저는 대답했어요. 네, 알겠습니다." 처럼 나레이션과 대사가 섞이면 줄을 나눈다. 한 편에 목소리는 3개까지(줄마다 따로 생성, 글자 수만큼 과금). 캐시는 내용 해시라 안 바뀐 줄은 순서가 바뀌어도 재사용된다.
 - 인물 대사는 **그 말풍선에 그대로** 나온다(`chat` 의 text). 말풍선은 짧게 줄여 써도 되지만 뜻은 같게.
 
 ## 화면 설계
