@@ -123,6 +123,7 @@ DEFAULT_INFO = {
     "하이라이트길이": "",   # 하이라이트 쇼츠 노래 길이(초). 비우면 55
     "효과음": "켜기",       # 끄기 로 쓰면 효과음 없음
     "첫마디속도": "",       # 예: 1.2 → 나레이션 첫 줄("도전 N일차.")만 1.2배 빠르게 (원본 파일은 그대로)
+    "인물위치": "",         # 예: 0.78,0.52,0.2 → 얼굴 인식이 안 되는 영상(옆모습·화면 끝)에서 인물 중심 위치를 직접 지정 (x,y,얼굴높이 비율 0~1)
 }
 
 
@@ -580,6 +581,7 @@ def find_face(img):
 
 
 _tracks = {}
+FORCED_PERSON = None   # 정보.txt 인물위치 → (x, y, 얼굴높이)
 
 
 def person_track(path, dur, step=3.0):
@@ -829,7 +831,7 @@ def best_scene(folder, info, files, highlights):
         img = grab_frame(path, t, 1280)
         if img is None:
             continue
-        face = near_person(find_faces(img), person_at(files["track"])) if files.get("track") else find_face(img)
+        face = FORCED_PERSON or (near_person(find_faces(img), person_at(files["track"])) if files.get("track") else find_face(img))
         score = math.log1p(sharpness(img)) * bonus * (1 + 6 * face[2] if face else 0.3)
         if best is None or score > best[0]:
             best = (score, path, t, face is not None, label)
@@ -837,7 +839,7 @@ def best_scene(folder, info, files, highlights):
         die("썸네일 장면을 뽑지 못했어요.")
     _, path, t, _, label = best
     img = grab_frame(path, t)
-    face = near_person(find_faces(img), person_at(files["track"])) if files.get("track") else find_face(img)
+    face = FORCED_PERSON or (near_person(find_faces(img), person_at(files["track"])) if files.get("track") else find_face(img))
     return img, face, f"{label} 영상 {t:.1f}초 장면 (자동 선택)"
 
 
@@ -1906,7 +1908,13 @@ def main():
     files["src_size"] = sample.size if sample else (1920, 1080)
     track = None
     if info["인물줌"].strip() == "켜기":
-        track = person_track(practice, p_dur)
+        global FORCED_PERSON
+        _ov = info.get("인물위치", "").strip()
+        if _ov:
+            FORCED_PERSON = tuple(float(v) for v in _ov.split(","))
+            track = [(float(t), *FORCED_PERSON) for t in range(0, int(p_dur) + 1, 3)]
+        else:
+            track = person_track(practice, p_dur)
         pf = person_at(track)
         if pf:
             files["track"] = track
