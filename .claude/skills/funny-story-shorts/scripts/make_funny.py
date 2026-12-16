@@ -263,6 +263,8 @@ def make_ass(ep, timing, words, end, path):
     for li, (line, ws) in enumerate(zip(ep["lines"], words)):
         WHT = SPEAKER_COLOR.get(line.get("voice", "narr"), r"{\c&HFFFFFF&}")   # 인물마다 자막 기본색이 다르다
         keys = {k for h in line.get("highlight", []) for k in h.split()}
+        rep = line.get("sub_replace", {})   # 자막에만 보이는 글자 바꾸기(예: {"일이,": "1이,"}). 음성은 그대로라 크레딧 0
+        ws = [(rep.get(w, w), a, b) for w, a, b in ws]
         cs = chunks(ws)
         for ci, c in enumerate(cs):
             s = c[0][1] - 0.05

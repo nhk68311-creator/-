@@ -39,3 +39,4 @@ description: '웃긴 사연(직장·일상에서 벌어진 민망하고 웃긴 �
 
 ## episode.json
 사이다 스토리와 같은 형식이다(`cider-story-shorts` SKILL.md 의 "episode.json 요약"). 첫 줄은 "○○한 사연!!" 소개 + `file:느낌표.mp3` + `zoomin` + `shake` + 사람 클로즈업 3컷, 반전 줄에는 `"sfx": ["pop","dung"]` 과 앞에 `pause` 0.3. **마지막 줄이 펀치라인**이고 그 뒤에 마무리 멘트를 붙이지 않는다.
+자막만 다르게 보이게 하려면 줄에 `"sub_replace": {"일이,": "1이,"}` 처럼 적는다(대본 단어 → 화면 글자, 음성은 그대로라 크레딧 0).
