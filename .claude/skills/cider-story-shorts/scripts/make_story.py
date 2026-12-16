@@ -373,7 +373,14 @@ def add_bgm(video, ep, cache, end, out):
     자르거나 이어 붙이지 않고, 말할 때 줄이지도(덕킹) 않고, 음량도 실시간으로 바꾸지 않는다.
     곡 전체 음량을 한 번 재서 고정 이득만 준다. 영상이 끝나는 마지막 1.5초만 부드럽게 줄인다."""
     url = ep.get("bgm", DEFAULT_BGM)
-    bgm = fetch(url, f"{cache}/bgm_{os.path.basename(url)}")
+    if url.startswith("file:"):      # 작업 폴더의 music/ 에 둔 파일(예: file:브금대통령_BlackComedy.mp3)
+        bgm = os.path.join(os.path.dirname(os.path.abspath(cache)), "music", url[5:])
+        if not os.path.exists(bgm):
+            print(f"⚠ BGM 파일이 없어 기본곡으로 대신합니다: {bgm}")
+            url = DEFAULT_BGM
+            bgm = fetch(url, f"{cache}/bgm_{os.path.basename(url)}")
+    else:
+        bgm = fetch(url, f"{cache}/bgm_{os.path.basename(url)}")
     gain = ep.get("bgm_lufs", -24) - lufs(bgm)        # 나레이션(-16)보다 약 8dB 아래
     loop = ["-stream_loop", "-1"] if duration(bgm) < end else []   # 곡이 영상보다 짧을 때만 반복
     fade_in = ep.get("bgm_fadein", 0)       # 초: 작게 시작해 이 시간 동안 점점 커진다
@@ -622,15 +629,26 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 # ───────────────────────── 영상 ─────────────────────────
 
-def scene_filter(i, d, mode, first):
-    """분위기 영상: 세로 크롭 + 아주 천천히 줌인 + 어둡게(글자·말풍선이 잘 보이도록). chat 장면은 살짝 흐리게도."""
-    dim = {"chat": "brightness=-0.30:contrast=1.05:saturation=0.9", "mood": "brightness=-0.14:contrast=1.08:saturation=1.1",
-           "bright": "brightness=-0.04:contrast=1.05:saturation=1.1"}.get(mode, "brightness=-0.14")
+def shot_filter(i, d, mode, line, first, t0=0.0):
+    """세로 크롭 → 컷 시작 줌 펀치(1.22→1.0) 후 아주 천천히 줌인 → 어둡게 → 흰 플래시(풍수 채널과 같은 컷 호흡).
+    첫 컷은 line 의 zoomin(첫 효과음에 맞춰 0.3초 만에 확 줌인)·shake(흔들림)를 쓴다."""
+    dim = {"chat": "brightness=-0.30:contrast=1.05:saturation=0.9", "mood": "brightness=-0.12:contrast=1.08:saturation=1.1",
+           "bright": "brightness=-0.03:contrast=1.05:saturation=1.1"}.get(mode, "brightness=-0.12")
+    zoom = "if(lt(on,7),1.22-0.22*on/7,1+0.0016*(on-7))" if line.get("punch", True) else "1+0.0012*on"
+    if first and line.get("zoomin"):
+        n = int(FPS * 0.3)
+        zoom = f"1+0.0012*on+0.24*sin(PI/2*min(on/{n},1))"
     f = (f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,"
-         f"zoompan=z='1+0.0010*on':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},"
+         f"zoompan=z='{zoom}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},"
          + ("gblur=sigma=7," if mode == "chat" else "") + f"eq={dim}")
+    if line.get("shake"):      # shake: true = 이 줄 내내, 숫자 = 영상 처음 N초 동안만
+        sec = line["shake"] if isinstance(line["shake"], (int, float)) and not isinstance(line["shake"], bool) else 1e9
+        if t0 < sec:
+            on = f"lt(t+{t0:.3f},{sec})"
+            f += (f",pad={W+40}:{H+40}:20:20,"
+                  f"crop={W}:{H}:x='20+12*if({on},sin(t*53),0)':y='20+12*if({on},cos(t*47),0)'")
     if not first:
-        f += ",fade=t=in:st=0:d=0.14:color=black"
+        f += ",fade=t=in:st=0:d=0.10:color=white"
     return f + f",trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}]"
 
 
@@ -659,52 +677,48 @@ def render(ep, ep_dir, cache, fonts):
     starts = [s for s, _ in timing] + [end]
     starts[0] = 0.0
 
-    # 장면(scene)마다 영상 한 개. 줄의 "scene" 번호가 바뀌는 곳에서 컷이 바뀐다.
-    scenes = ep["scenes"]
-    sc_start = {}
+    # 줄마다 영상 컷 하나(clip 이 목록이면 그 줄을 같은 길이로 나눠 빠르게 교체). 컷 사이마다 흰 플래시 + 줌 펀치.
+    shots = []   # (clip, 길이, 모드, 첫 컷?, 줄 번호)
     for li, line in enumerate(ep["lines"]):
-        sc_start.setdefault(line["scene"], starts[li])
-    sc_ids = sorted(sc_start)
-    sc_end = {s: (sc_start[sc_ids[k + 1]] if k + 1 < len(sc_ids) else end) for k, s in enumerate(sc_ids)}
-    inputs, filters = [], []
-    for k, s in enumerate(sc_ids):
-        sc = scenes[s]
-        d = sc_end[s] - sc_start[s]
-        cid, cstart = (sc["clip"].split("@", 1) if isinstance(sc["clip"], str) and "@" in sc["clip"] else (sc["clip"], None))
+        clips = line["clip"] if isinstance(line["clip"], list) else [line["clip"]]
+        mode = "chat" if line.get("chat_group") is not None else line.get("mode", "mood")
+        seg = (starts[li + 1] - starts[li]) / len(clips)
+        for ci, c in enumerate(clips):
+            shots.append((c, seg, mode, li == 0 and ci == 0, li))
+    n = len(shots)
+    inputs, filters, t_acc = [], [], 0.0
+    for i, (c, d, mode, first, li) in enumerate(shots):
+        cid, cstart = (c.split("@", 1) if isinstance(c, str) and "@" in c else (c, None))
         src = source(cid, cache, ep_dir)
         inputs += ["-stream_loop", "-1", "-ss", str(float(cstart) if cstart else 0.3), "-t", f"{d + 0.1:.3f}", "-i", src]
-        filters.append(scene_filter(k, d, sc.get("mode", "mood"), k == 0))
-    n = len(sc_ids)
+        filters.append(shot_filter(i, d, mode, ep["lines"][li], first, t_acc))
+        t_acc += d
     filters.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[cat]")
-    cur, nxt = "cat", 0
+    cur = "cat"
     ni = n   # 다음 입력 번호
 
-    # 메신저 판 + 말풍선: 장면 안에서 줄마다 나올 때 아래에서 살짝 떠오르며 나타나고, 장면이 끝나면 사라진다
-    for s in sc_ids:
-        sc = scenes[s]
-        if not sc.get("chat_title"):
+    # 메신저 판 + 말풍선: chat_group 이 같은 줄들 동안 판이 떠 있고, 말풍선은 줄이 시작될 때 아래에서 떠오른다.
+    # (영상 컷이 바뀌어도 판과 말풍선은 그대로 이어진다)
+    for gi, g in enumerate(ep.get("chat_groups", [])):
+        idx = [li for li, l in enumerate(ep["lines"]) if l.get("chat_group") == gi]
+        if not idx:
             continue
-        t0, t1 = sc_start[s], sc_end[s]
-        pp = f"{out_dir}/panel_{s}.png"
-        render_panel(sc["chat_title"], pp)
+        t0, t1 = starts[idx[0]], starts[idx[-1] + 1]
+        pp = f"{out_dir}/panel_{gi}.png"
+        render_panel(g["title"], pp)
         inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{t1 - t0 + 0.2:.3f}", "-i", pp]
         filters.append(f"[{ni}:v]format=rgba,fade=t=in:st=0:d=0.2:alpha=1,setpts=PTS+{t0:.3f}/TB[p{ni}]")
         filters.append(f"[{cur}][p{ni}]overlay=0:0:eval=init:enable='between(t,{t0:.3f},{t1:.3f})'[o{ni}]")
         cur = f"o{ni}"; ni += 1
-        items = []
-        for li, line in enumerate(ep["lines"]):
-            if line["scene"] != s:
-                continue
-            for b in line.get("chat", []):
-                items.append((starts[li] + b.get("delay", 0.0), b))
+        items = [(starts[li] + b.get("delay", 0.0), b) for li in idx for b in ep["lines"][li].get("chat", [])]
         y = PANEL_Y0 + 110
         placed = []
         for bi, (tb, b) in enumerate(items):
-            bp = f"{out_dir}/bubble_{s}_{bi}.png"
+            bp = f"{out_dir}/bubble_{gi}_{bi}.png"
             h = render_bubble(b, bp)
             placed.append((tb, bp, y)); y += h + 14
         if y > PANEL_Y1 - 10:
-            print(f"⚠ 장면 {s} 말풍선이 판 아래로 {y - PANEL_Y1}px 넘칩니다. 말풍선을 줄이거나 장면을 나누세요.")
+            print(f"⚠ 대화창 {gi} 말풍선이 판 아래로 {y - PANEL_Y1}px 넘칩니다. 말풍선을 줄이거나 chat_group 을 나누세요.")
         for tb, bp, by in placed:
             inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{t1 - tb + 0.2:.3f}", "-i", bp]
             filters.append(f"[{ni}:v]format=rgba,fade=t=in:st=0:d=0.14:alpha=1,setpts=PTS+{tb:.3f}/TB[b{ni}]")
@@ -724,11 +738,19 @@ def render(ep, ep_dir, cache, fonts):
     filters.append(f"[{ni}:a]adelay={int(pad * 1000)}|{int(pad * 1000)},apad=whole_dur={end:.3f},volume={vgain:.2f}dB[vo]")
     mix, k = ["[vo]"], ni + 1
     vol = {"whoosh": 0.5, "pop": 0.55, "bell": 0.45, "coin": 0.6, "doong": 0.95, "dung": 0.85}
+    t = 0.0
+    for i, (c, d, mode, first, li) in enumerate(shots):   # 같은 줄 안의 몽타주 컷마다 짧은 휙 소리
+        if i and li == shots[i - 1][4]:
+            inputs += ["-i", sfx("whoosh", cache)]
+            dl = max(0, int((t - 0.2) * 1000))
+            filters.append(f"[{k}:a]volume=0.3,adelay={dl}|{dl}[s{k}]")
+            mix.append(f"[s{k}]"); k += 1
+        t += d
     for i, line in enumerate(ep["lines"]):
-        default = ["pop"] if line.get("chat") else []
+        default = ["pop"] if line.get("chat") else (["whoosh"] if 0 < i <= ep.get("fast_cuts_until", 6) else [])
         for name in line.get("sfx", default):
             inputs += ["-i", sfx(name, cache)]
-            delay = max(0, int((starts[i] if i else pad) * 1000))
+            delay = max(0, int((starts[i] - (0.25 if name == "whoosh" else 0) if i else pad) * 1000))
             filters.append(f"[{k}:a]volume={vol.get(name, 1.0)},adelay={delay}|{delay}[s{k}]")
             mix.append(f"[s{k}]"); k += 1
     filters.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[aout]")

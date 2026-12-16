@@ -42,10 +42,13 @@ description: '사이다 스토리(통쾌한 직장·일상 사연) 유튜브 쇼
 6. **보고**: 제목, 길이, 쓴 크레딧, 아쉬운 점, 다음 단계 질문 한 줄.
 
 ## episode.json 요약
-- 최상단: `hook_title`(`"1줄\\N2줄"`, 1줄 ≤ 11자 / 2줄 ≤ 8자), `gap`, `voice_speed`, `output`, `bgm`, `bgm_name`, `intro_pad`.
-- `scenes[]`: `{mode: chat|mood|bright, clip, chat_title?}` — 장면 하나 = 영상 하나.
-- `lines[]`: `{text, scene, voice?(narr|boss|ceo), highlight?[], chat?[], pause?, sfx?[]}`.
-  `chat` 항목 `{who: other|me|sys, name?, text, title?, delay?}`. `sfx`: `whoosh`, `pop`(말풍선 줄 기본), `bell`, `coin`, `dung`/`doong`(반전).
+- 최상단: `hook_title`(`"1줄\\N2줄"`), `gap`, `voice_speed`, `output`, `bgm`, `bgm_name`, `intro_pad`, `fast_cuts_until`(기본 6: 이 줄 번호까지 줄마다 휙 소리), `chat_groups[]`(`{title}`: 메신저 판).
+- `lines[]`: `{text, clip, voice?(narr|me|boss|ceo), highlight?[], chat_group?, chat?[], mode?(mood|bright), pause?, sfx?[]}`.
+  - **첫 줄은 "○○한 사연!!" 소개 문장**(예: "내 성과를 가로챈 팀장이, 발표에서 무너진 사연!!"). 풍수 채널처럼 `"sfx":["file:느낌표.mp3"]`, `"zoomin":true`, `"shake":true`, `clip` 은 사람 클로즈업 3컷 몽타주. `느낌표.mp3` 는 `cider_story/sfx/` 에 있다.
+  - **`clip` 은 줄마다 하나**(한마디마다 영상 교체). 3초가 넘는 줄은 목록 `["23117@0.5","4809@1"]` 으로 2컷 이상. 직접 만든 이미지(말풍선·카드)가 없는 줄일수록 컷을 자주 바꾼다.
+  - `chat_group`: 같은 번호 줄들 동안 메신저 판이 떠 있고(영상 컷이 바뀌어도 이어짐), `chat` 항목 `{who: other|me|sys, name?, text, title?, delay?}` 이 줄 시작에 떠오른다. 판 하나에 말풍선 3~4개까지(넘치면 경고 → 그룹을 나눈다).
+  - `sfx`: `whoosh`, `pop`(말풍선 줄 기본), `bell`, `dung`/`doong`(반전), `file:느낌표.mp3`.
+- BGM: `"bgm": "file:이름.mp3"` 이면 `cider_story/music/이름.mp3` 를 쓴다(없으면 기본곡 Echoes 로 대신하고 경고).
 
 ## 알려진 한계
 - 잘난체(Jalnan) 글꼴은 공백 글자가 없어 Pillow 말풍선에는 Black Han Sans 를 쓴다. 상단 제목은 libass 가 처리한다.
