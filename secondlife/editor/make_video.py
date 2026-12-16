@@ -75,6 +75,9 @@ INTRO_TAIL = 1.2        # 나레이션 끝난 뒤 여유(초)
 BGM_TITLE_VOL = 0.5
 BGM_UNDER_VOICE = 0.16
 SFX_VOL = 0.8
+SFX_PEAK_DB = -5.0      # 효과음은 파일마다 소리 크기가 달라서, 최대 소리를 이 값으로 맞춰 키운다 (너무 작아서 안 들리던 문제)
+BGM_UNDER_PRACTICE = 0.14  # 연습 구간 배경음악 크기 (연습전 나레이션 구간과 같은 곡을 이어서)
+PRACTICE_BGM = False    # 정보.txt 연습배경음악=켜기 일 때 True
 
 # 예능 자막 스타일
 YELLOW = (255, 221, 0)
@@ -111,6 +114,7 @@ DEFAULT_INFO = {
     "나레이션중원본소리": "",  # 나레이션 중 원본 소리 크기 (0~1, 비우면 0.12)
     "자막글꼴": "",         # 나레이션 자막 글꼴: 도현 (배민 도현체) 또는 글꼴 파일 경로. 비우면 맑은 고딕
     "자막색": "",           # 나레이션 자막 색: 흰색 / 노랑 (비우면 노랑)
+    "연습배경음악": "",     # 켜기 → 연습 영상 구간에도 배경음악을 작게 이어서 깔기
     "첫줄효과음": "",       # 켜기 → 첫 줄(도전 N일차) 확대 때 효과음. 기본은 효과음 없이 확대만
     "음질개선": "",         # 켜기 → 연습 영상 소리 울림 줄이기 + 목소리 또렷하게
     "얼굴보정": "",         # 켜기 → 피부 부드럽게, 밝고 따뜻한 색감
@@ -678,6 +682,20 @@ def sfx_library():
             kind = p.stem.split("_")[0].lower()
             lib.setdefault(kind, []).append(p)
     return lib
+
+
+_SFX_GAIN = {}
+
+
+def sfx_gain_db(path):
+    """효과음 파일의 최대 소리를 SFX_PEAK_DB로 맞추기 위한 증폭량(dB). 최대 +24dB"""
+    key = str(path)
+    if key not in _SFX_GAIN:
+        log = subprocess.run(["ffmpeg", "-v", "info", "-i", key, "-af", "volumedetect", "-f", "null", "-"],
+                             capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+        m = re.search(r"max_volume: ([-0-9.]+) dB", log)
+        _SFX_GAIN[key] = max(0.0, min(24.0, SFX_PEAK_DB - float(m.group(1)))) if m else 0.0
+    return _SFX_GAIN[key]
 
 
 def pick_sfx(lib, prefer, rng):
@@ -1365,9 +1383,14 @@ def seg_main(work, W, H, files, captions, intro_zooms, intro_sounds, prac_zooms,
     cap_idx = [g.input("-i", c["png"]) for c in captions]
     pcap_idx = [g.input("-loop", "1", "-t", f"{c['end'] - c['start']:.2f}", "-i", c["png"]) if c.get("fade")
                 else g.input("-i", c["png"]) for c in prac_caps]
-    isfx = [(g.input("-i", str(e["sfx"])), e["t"])
+    isfx = [(g.input("-i", str(e["sfx"])), e["t"], sfx_gain_db(e["sfx"]))
             for e in intro_zooms + intro_sounds if e.get("sfx") and e["t"] < D - 0.3]
-    psfx = [(g.input("-i", str(e["sfx"])), e["t"]) for e in prac_zooms if e.get("sfx")]
+    psfx = [(g.input("-i", str(e["sfx"])), e["t"], sfx_gain_db(e["sfx"])) for e in prac_zooms if e.get("sfx")]
+    i_bg2 = None
+    if bgm and PRACTICE_BGM:   # 연습 구간 배경음악: 나레이션 구간에서 이어지는 위치부터
+        blen, _ = probe(bgm)
+        i_bg2 = g.input("-stream_loop", "-1", "-ss",
+                        f"{(files.get('bgm_start', 3.0) + D) % max(blen - 5.0, 10.0):.2f}", "-i", str(bgm))
     meme_idx = [(g.input("-i", str(m[0])), m[1], m[2]) for m in memes]
     meme_audio = [(idx, st, du) for (idx, st, du), m in zip(meme_idx, memes) if len(m) > 3 and m[3]]
 
@@ -1448,9 +1471,9 @@ def seg_main(work, W, H, files, captions, intro_zooms, intro_sounds, prac_zooms,
     if files["intro_audio"] and orig_vol > 0:
         mix.append(f"[{i_in}:a]{AF},atrim=0:{D:.2f},volume={orig_vol}[orig]")
         labels.append("[orig]")
-    for k, (idx, t) in enumerate(isfx):
+    for k, (idx, t, gn) in enumerate(isfx):
         ms = int(t * 1000)
-        mix.append(f"[{idx}:a]{AF},volume={SFX_VOL},adelay={ms}|{ms}[is{k}]")
+        mix.append(f"[{idx}:a]{AF},volume={gn:.1f}dB,volume={SFX_VOL},adelay={ms}|{ms}[is{k}]")
         labels.append(f"[is{k}]")
     for k, (idx, st, du) in enumerate(meme_audio):   # 짤 소리 (나레이션이 멈춘 사이에 나옴)
         ms = int(st * 1000)
@@ -1462,9 +1485,13 @@ def seg_main(work, W, H, files, captions, intro_zooms, intro_sounds, prac_zooms,
     p_src = f"[{i_pr}:a]" if files["practice_audio"] else f"[{i_pr_silent}:a]"
     mix.append(f"{p_src}{AF},asetpts=PTS-STARTPTS[pa0]")
     plabels = ["[pa0]"]
-    for k, (idx, t) in enumerate(psfx):
+    if i_bg2 is not None:
+        mix.append(f"[{i_bg2}:a]{AF},atrim=0:{P:.2f},volume={BGM_UNDER_PRACTICE},"
+                   f"afade=in:d=1.0,afade=out:st={max(0, P - 2.0):.2f}:d=2.0[bgm2]")
+        plabels.append("[bgm2]")
+    for k, (idx, t, gn) in enumerate(psfx):
         ms = int(t * 1000)
-        mix.append(f"[{idx}:a]{AF},volume={SFX_VOL},adelay={ms}|{ms}[ps{k}]")
+        mix.append(f"[{idx}:a]{AF},volume={gn:.1f}dB,volume={SFX_VOL},adelay={ms}|{ms}[ps{k}]")
         plabels.append(f"[ps{k}]")
     mix.append(f"{''.join(plabels)}amix=inputs={len(plabels)}:duration=first:normalize=0[pa]")
     mix.append(f"[ia][pa]acrossfade=d={DISSOLVE}[aout]")
@@ -1718,12 +1745,16 @@ def pick_song_windows(files, count, L, exclude=()):
     return sorted(out)
 
 
-def seg_practice_only(work, W, H, files, prac_caps, lyrics_ass, sfx_events, prac_home, out="02_song.mp4"):
+def seg_practice_only(work, W, H, files, prac_caps, lyrics_ass, sfx_events, prac_home, out="02_song.mp4", bgm=None):
     """노래 구간만 렌더링 (세로 꽉 채움/인물 줌/가사/말풍선/효과음) — seg_main의 노래 부분과 같은 모양"""
     g = Graph()
     i_pr = g.input("-i", str(files["practice"]))
     pcap_idx = [g.input("-loop", "1", "-t", f"{c['end'] - c['start']:.2f}", "-i", c["png"]) for c in prac_caps]
-    sfx = [(g.input("-i", str(e["sfx"])), e["t"]) for e in sfx_events if e.get("sfx")]
+    sfx = [(g.input("-i", str(e["sfx"])), e["t"], sfx_gain_db(e["sfx"])) for e in sfx_events if e.get("sfx")]
+    i_bg2 = None
+    if bgm and PRACTICE_BGM:
+        blen, _ = probe(bgm)
+        i_bg2 = g.input("-stream_loop", "-1", "-ss", f"{min(10.0, max(blen - 5.0, 0)):.2f}", "-i", str(bgm))
     cover = W < H and files["src_size"][0] > files["src_size"][1] and files.get("cover_x")
     fc = []
     if cover:
@@ -1753,9 +1784,14 @@ def seg_practice_only(work, W, H, files, prac_caps, lyrics_ass, sfx_events, prac
     fc.append(f"[{last}]fade=t=in:st=0:d=0.4,format=yuv420p[vout]")
     labels = ["[pa0]"]
     fc.append(f"[{i_pr}:a]{AF},asetpts=PTS-STARTPTS,afade=t=in:d=0.3[pa0]")
-    for k, (idx, t) in enumerate(sfx):
+    if i_bg2 is not None:
+        Lp = files["p_dur"]
+        fc.append(f"[{i_bg2}:a]{AF},atrim=0:{Lp:.2f},volume={BGM_UNDER_PRACTICE},"
+                  f"afade=in:d=1.0,afade=out:st={max(0, Lp - 2.0):.2f}:d=2.0[bgm2]")
+        labels.append("[bgm2]")
+    for k, (idx, t, gn) in enumerate(sfx):
         ms = int(t * 1000)
-        fc.append(f"[{idx}:a]{AF},volume={SFX_VOL},adelay={ms}|{ms}[ps{k}]")
+        fc.append(f"[{idx}:a]{AF},volume={gn:.1f}dB,volume={SFX_VOL},adelay={ms}|{ms}[ps{k}]")
         labels.append(f"[ps{k}]")
     fc.append(f"{''.join(labels)}amix=inputs={len(labels)}:duration=first:normalize=0[aout]")
     run(["ffmpeg", "-y", *g.args, "-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
@@ -1794,7 +1830,7 @@ def build_highlight_shorts(folder, info, files, plan_data, bgm, exclude=()):
         pf = person_at(f2["track"]) if f2.get("track") else (0.5, 0.42, 0.2)
         crop_x = min(max(cx * sw * sc - W / 2, 0), sw * sc - W) if f2.get("cover_x") else 0
         home = (float(pf[0]) * sw * sc - crop_x, float(pf[1]) * H)
-        parts = [seg_practice_only(work, W, H, f2, caps, lyr, p2["prac"], home)]
+        parts = [seg_practice_only(work, W, H, f2, caps, lyr, p2["prac"], home, bgm=bgm)]
         make_card(work / "ending.png", W, H, [(info["엔딩1"], 0.1, YELLOW), (info["엔딩2"], 0.055, WHITE)])
         parts.append(seg_card(work, "03_ending", "ending.png", 3.0, bgm, 10.0))
         dest = out_dir / f"{name}_쇼츠_하이라이트{k}.mp4"
@@ -1977,6 +2013,8 @@ def main():
     if info["나레이션중원본소리"].strip():
         args.orig_volume = float(info["나레이션중원본소리"])
 
+    global PRACTICE_BGM
+    PRACTICE_BGM = info["연습배경음악"].strip() in ("켜기", "on")
     rng = random.Random(info["회차"] or folder.name)
     sfx_lib = sfx_library()
     bgm = choose_bgm(info)
