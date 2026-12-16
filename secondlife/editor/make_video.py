@@ -255,18 +255,53 @@ def read_meme_marks(folder):
 MEME_MAX = 5.0   # 짤 최대 길이(초)
 
 
+MEME_PRE_PAD = 0.12    # 나레이션이 끝난 뒤 짤이 나오기 전 여유(초)
+MEME_POST_PAD = 0.18   # 짤이 끝난 뒤 나레이션이 다시 시작하기 전 여유(초)
+MEME_FADE = 0.035      # 자르는 지점 앞뒤 페이드(초) - 딱 끊기는 소리 방지
+
+
+def quiet_cut(narration, words, line_end):
+    """줄 끝(line_end) 뒤, 다음 단어가 시작하기 전 틈 중에서 소리가 가장 작은 시각 → 말이 잘리지 않는 자르는 지점.
+    단어 시간은 실제 소리와 조금 어긋나므로, 단어 끝 시각이 아니라 실제 소리 크기를 보고 고른다."""
+    nxt = [w["start"] for w in words if w["start"] >= line_end - 0.005]
+    dur = probe(narration)[0]
+    next_start = min(nxt) if nxt else dur
+    lo = line_end - 0.06
+    hi = min(next_start - 0.03, line_end + (0.45 if not nxt else 0.40))
+    if hi <= lo + 0.02:       # 틈이 아주 좁으면 가운데
+        return max(0.0, (line_end + next_start) / 2 if nxt else line_end + 0.1)
+    if np is None:
+        return (lo + hi) / 2
+    rate = 16000
+    raw = run_bytes(["ffmpeg", "-v", "error", "-i", str(narration), "-vn", "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"])
+    a = np.frombuffer(raw[: len(raw) // 2 * 2], dtype=np.int16).astype(np.float32)
+    fr = int(rate * 0.01)
+    i0, i1 = int(lo * rate), min(int(hi * rate), len(a))
+    best, best_t = None, (lo + hi) / 2
+    for i in range(i0, max(i0 + 1, i1 - fr), fr // 2):
+        e = float(np.sqrt((a[i:i + fr] ** 2).mean() + 1e-9))
+        mid_bias = abs((i / rate) - (lo + hi) / 2) * 0.02     # 같은 크기면 가운데 쪽
+        if best is None or e + mid_bias < best:
+            best, best_t = e + mid_bias, i / rate + 0.005
+    return best_t
+
+
 def insert_meme_pauses(narration, words, inserts, out_dir):
-    """inserts: [(나레이션 시각 T, 짤 경로, 길이 d, 짤소리 여부)] → T에서 나레이션을 d초 멈춘 새 나레이션.
+    """inserts: [(나레이션 시각 T, 짤 경로, 길이 d, 짤소리 여부)] → T에서 나레이션을 멈추고 짤을 끼움.
+    자르는 앞뒤에 짧은 페이드 + 짤 앞뒤 여유(무음)를 둬서 말이 뚝 끊기지 않음.
     반환: (새 나레이션, 시간 옮긴 단어들, [(짤, 화면 시작, 길이, 소리여부)])"""
     inserts = sorted(inserts, key=lambda x: x[0])
     fc, labels, prev = [], [], 0.0
     fmt = "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=mono"
     for k, (t, _, d, _) in enumerate(inserts):
-        fc.append(f"[0:a]atrim={prev:.3f}:{t:.3f},asetpts=PTS-STARTPTS,{fmt}[s{k}]")
-        fc.append(f"anullsrc=r=44100:cl=mono,atrim=0:{d:.3f},{fmt}[z{k}]")
+        fin = f"afade=t=in:st=0:d={MEME_FADE}," if k > 0 else ""
+        seg = max(t - prev, 0.0)
+        fout = f"afade=t=out:st={max(seg - MEME_FADE, 0):.3f}:d={MEME_FADE}"
+        fc.append(f"[0:a]atrim={prev:.3f}:{t:.3f},asetpts=PTS-STARTPTS,{fmt},{fin}{fout}[s{k}]")
+        fc.append(f"anullsrc=r=44100:cl=mono,atrim=0:{MEME_PRE_PAD + d + MEME_POST_PAD:.3f},{fmt}[z{k}]")
         labels += [f"[s{k}]", f"[z{k}]"]
         prev = t
-    fc.append(f"[0:a]atrim=start={prev:.3f},asetpts=PTS-STARTPTS,{fmt}[s_end]")
+    fc.append(f"[0:a]atrim=start={prev:.3f},asetpts=PTS-STARTPTS,{fmt},afade=t=in:st=0:d={MEME_FADE}[s_end]")
     labels.append("[s_end]")
     fc.append(f"{''.join(labels)}concat=n={len(labels)}:v=0:a=1[o]")
     out_dir.mkdir(exist_ok=True)
@@ -274,12 +309,12 @@ def insert_meme_pauses(narration, words, inserts, out_dir):
     run(["ffmpeg", "-y", "-i", str(narration), "-filter_complex", ";".join(fc), "-map", "[o]", str(out)])
     new_words = []
     for w in words:
-        sh = sum(d for t, _, d, _ in inserts if w["start"] >= t)
+        sh = sum(MEME_PRE_PAD + d + MEME_POST_PAD for t, _, d, _ in inserts if w["start"] >= t - 1e-6)
         new_words.append({**w, "start": w["start"] + sh, "end": w["end"] + sh})
     plan, acc = [], 0.0
     for t, m, d, a in inserts:
-        plan.append((m, t + acc, d, a))
-        acc += d
+        plan.append((m, t + acc + MEME_PRE_PAD, d, a))
+        acc += MEME_PRE_PAD + d + MEME_POST_PAD
     return out, new_words, plan
 
 
@@ -1873,7 +1908,7 @@ def main():
                     print(f"  (짤 '{name}' 을 못 찾았어요)")
                     continue
                 md, ma = probe(mp)
-                inserts.append((ends[li][2] + 0.15, mp, min(md, MEME_MAX), ma))
+                inserts.append((quiet_cut(narration, narr_words, ends[li][2]), mp, min(md, MEME_MAX), ma))
             if inserts:
                 narration, narr_words, meme_plan = insert_meme_pauses(narration, narr_words, inserts,
                                                                       folder / "완성")
