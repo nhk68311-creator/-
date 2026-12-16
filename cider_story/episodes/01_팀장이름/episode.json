@@ -5,7 +5,7 @@
  "intro_pad": 0.1,
  "output": "팀장이름_shorts.mp4",
  "bgm": "file:브금대통령_BlackComedy.mp3",
- "bgm_name": "브금대통령 Black Comedy (파일 필요)",
+ "bgm_name": "브금대통령 Black Comedy",
  "bgm_intro_db": 0,
  "lines": [
   {
