@@ -1,0 +1,179 @@
+{
+  "hook_title": "창문 이렇게 두면\\N복이 나갑니다",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "창문풍수_shorts.mp4",
+  "intro_pad": 0.1,
+  "checklist": [
+    "창문 깨끗이 닦기",
+    "아침엔 창문 열기",
+    "창가 짐 치우기",
+    "마주 보면 커튼",
+    "창가에 작은 화분"
+  ],
+  "lines": [
+    {
+      "text": "잠깐! 창문 이렇게 두면, 복이 빠져나갑니다.",
+      "voice_text": "[shouts] 잠깐! [urgent] 창문 이렇게 두면, 복이 빠져나갑니다.",
+      "clip": [
+        "q:shocked face@0.3",
+        "q:surprised man face close up@0.3",
+        "4508@0.7"
+      ],
+      "highlight": [
+        "복이",
+        "빠져나갑니다."
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": true,
+      "shake": true
+    },
+    {
+      "text": "풍수에서 창문은, 집의 눈이라고 해요.",
+      "clip": "q:window",
+      "highlight": [
+        "집의",
+        "눈이라고"
+      ]
+    },
+    {
+      "text": "첫 번째! 창문은 깨끗이 닦으세요.",
+      "clip": "q:window cleaning",
+      "highlight": [
+        "깨끗이",
+        "닦으세요."
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "뿌연 창은, 좋은 기운을 막는대요.",
+      "clip": "q:dirty window",
+      "highlight": [
+        "뿌연",
+        "막는대요."
+      ],
+      "start": 2.0
+    },
+    {
+      "text": "두 번째! 아침엔 창문을 열어 두세요.",
+      "clip": "q:open window",
+      "highlight": [
+        "아침엔",
+        "열어"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "아침 햇살이, 새 기운을 데려와요.",
+      "clip": "q:morning sunlight",
+      "highlight": [
+        "햇살이",
+        "새"
+      ],
+      "start": 2.0
+    },
+    {
+      "text": "세 번째! 창가에 짐을 쌓지 마세요.",
+      "clip": "q:messy room",
+      "highlight": [
+        "짐을",
+        "쌓지"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "창이 막히면, 집도 답답해진대요.",
+      "clip": "q:boxes",
+      "highlight": [
+        "답답해진대요."
+      ],
+      "start": 2.0
+    },
+    {
+      "text": "네 번째! 현관과 창문이 마주 보면, 커튼을 치세요.",
+      "clip": "q:curtains",
+      "highlight": [
+        "마주",
+        "커튼을"
+      ],
+      "badge": "04",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "들어온 복이, 바로 빠져나간대요.",
+      "clip": "q:wind curtain",
+      "highlight": [
+        "바로",
+        "빠져나간대요."
+      ],
+      "start": 2.0
+    },
+    {
+      "text": "다섯 번째! 창가에 작은 화분을 두세요.",
+      "clip": "q:window plant",
+      "highlight": [
+        "작은",
+        "화분을"
+      ],
+      "badge": "05",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "초록 식물이, 기운을 살려준대요.",
+      "clip": "q:potted plant",
+      "highlight": [
+        "초록",
+        "살려준대요."
+      ],
+      "start": 2.0
+    },
+    {
+      "text": "오늘 집에 가시면, 창문 한 번 꼭 닦아 보세요!",
+      "clip": "q:window cleaning",
+      "highlight": [
+        "오늘",
+        "창문",
+        "꼭"
+      ],
+      "start": 3.0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "조금이라도 도움이 되셨다면, 구독과! 좋아요! 한번씩 부탁드립니다! 꼭이요!",
+      "clip": "q:misty mountains",
+      "highlight": [
+        "구독과",
+        "좋아요",
+        "한번씩",
+        "꼭이요"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}
