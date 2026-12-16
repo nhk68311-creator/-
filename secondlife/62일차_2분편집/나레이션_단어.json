@@ -1,0 +1,478 @@
+{
+ "words": [
+  {
+   "text": "도전",
+   "type": "word",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "text": "62일차.",
+   "type": "word",
+   "start": 0.48,
+   "end": 2
+  },
+  {
+   "text": "오늘은",
+   "type": "word",
+   "start": 2.08,
+   "end": 2.56
+  },
+  {
+   "text": "드럼",
+   "type": "word",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "text": "앞에",
+   "type": "word",
+   "start": 2.88,
+   "end": 3
+  },
+  {
+   "text": "앉았습니다.",
+   "type": "word",
+   "start": 3.04,
+   "end": 4.24
+  },
+  {
+   "text": "곡은",
+   "type": "word",
+   "start": 4.36,
+   "end": 4.88
+  },
+  {
+   "text": "브리즈,",
+   "type": "word",
+   "start": 4.92,
+   "end": 5.76
+  },
+  {
+   "text": "뭐라할까.",
+   "type": "word",
+   "start": 5.84,
+   "end": 7.04
+  },
+  {
+   "text": "오늘",
+   "type": "word",
+   "start": 7.12,
+   "end": 7.36
+  },
+  {
+   "text": "처음",
+   "type": "word",
+   "start": 7.44,
+   "end": 7.6
+  },
+  {
+   "text": "쳐봅니다.",
+   "type": "word",
+   "start": 7.68,
+   "end": 8.72
+  },
+  {
+   "text": "악보를",
+   "type": "word",
+   "start": 8.8,
+   "end": 9.12
+  },
+  {
+   "text": "펼쳤는데",
+   "type": "word",
+   "start": 9.2,
+   "end": 10.08
+  },
+  {
+   "text": "글씨가",
+   "type": "word",
+   "start": 10.2,
+   "end": 10.56
+  },
+  {
+   "text": "개미",
+   "type": "word",
+   "start": 10.68,
+   "end": 10.88
+  },
+  {
+   "text": "수준입니다.",
+   "type": "word",
+   "start": 10.96,
+   "end": 12
+  },
+  {
+   "text": "프린트를",
+   "type": "word",
+   "start": 12.08,
+   "end": 12.48
+  },
+  {
+   "text": "잘못했나?",
+   "type": "word",
+   "start": 12.6,
+   "end": 13.68
+  },
+  {
+   "text": "아니,",
+   "type": "word",
+   "start": 13.76,
+   "end": 14.24
+  },
+  {
+   "text": "이게",
+   "type": "word",
+   "start": 14.32,
+   "end": 14.56
+  },
+  {
+   "text": "음표야",
+   "type": "word",
+   "start": 14.72,
+   "end": 15.36
+  },
+  {
+   "text": "개미야...",
+   "type": "word",
+   "start": 15.48,
+   "end": 16.64
+  },
+  {
+   "text": "내",
+   "type": "word",
+   "start": 16.72,
+   "end": 16.8
+  },
+  {
+   "text": "눈이",
+   "type": "word",
+   "start": 16.88,
+   "end": 17.04
+  },
+  {
+   "text": "먼저",
+   "type": "word",
+   "start": 17.12,
+   "end": 17.28
+  },
+  {
+   "text": "늙었나.",
+   "type": "word",
+   "start": 17.4,
+   "end": 18.56
+  },
+  {
+   "text": "악보",
+   "type": "word",
+   "start": 18.64,
+   "end": 18.88
+  },
+  {
+   "text": "보는",
+   "type": "word",
+   "start": 18.96,
+   "end": 19.12
+  },
+  {
+   "text": "것도",
+   "type": "word",
+   "start": 19.2,
+   "end": 19.333
+  },
+  {
+   "text": "익숙하지",
+   "type": "word",
+   "start": 19.387,
+   "end": 19.76
+  },
+  {
+   "text": "않은데",
+   "type": "word",
+   "start": 19.84,
+   "end": 20.48
+  },
+  {
+   "text": "글씨까지",
+   "type": "word",
+   "start": 20.6,
+   "end": 21.04
+  },
+  {
+   "text": "작으니,",
+   "type": "word",
+   "start": 21.16,
+   "end": 21.84
+  },
+  {
+   "text": "반은",
+   "type": "word",
+   "start": 21.92,
+   "end": 22.16
+  },
+  {
+   "text": "눈치로",
+   "type": "word",
+   "start": 22.24,
+   "end": 22.48
+  },
+  {
+   "text": "쳤습니다.",
+   "type": "word",
+   "start": 22.6,
+   "end": 23.76
+  },
+  {
+   "text": "괜찮아,",
+   "type": "word",
+   "start": 23.84,
+   "end": 24.56
+  },
+  {
+   "text": "아무도",
+   "type": "word",
+   "start": 24.64,
+   "end": 24.88
+  },
+  {
+   "text": "모르니까...",
+   "type": "word",
+   "start": 24.96,
+   "end": 25.76
+  },
+  {
+   "text": "자신",
+   "type": "word",
+   "start": 25.84,
+   "end": 26
+  },
+  {
+   "text": "있게",
+   "type": "word",
+   "start": 26.08,
+   "end": 26.24
+  },
+  {
+   "text": "가자.",
+   "type": "word",
+   "start": 26.28,
+   "end": 27.04
+  },
+  {
+   "text": "그래도",
+   "type": "word",
+   "start": 27.12,
+   "end": 27.6
+  },
+  {
+   "text": "스틱",
+   "type": "word",
+   "start": 27.68,
+   "end": 27.92
+  },
+  {
+   "text": "잡은",
+   "type": "word",
+   "start": 28,
+   "end": 28.16
+  },
+  {
+   "text": "폼은",
+   "type": "word",
+   "start": 28.28,
+   "end": 28.56
+  },
+  {
+   "text": "벌써",
+   "type": "word",
+   "start": 28.64,
+   "end": 28.88
+  },
+  {
+   "text": "프로입니다.",
+   "type": "word",
+   "start": 28.96,
+   "end": 30
+  },
+  {
+   "text": "문제는",
+   "type": "word",
+   "start": 30.08,
+   "end": 30.8
+  },
+  {
+   "text": "손과",
+   "type": "word",
+   "start": 30.92,
+   "end": 31.2
+  },
+  {
+   "text": "발이",
+   "type": "word",
+   "start": 31.28,
+   "end": 31.6
+  },
+  {
+   "text": "서로",
+   "type": "word",
+   "start": 31.68,
+   "end": 31.84
+  },
+  {
+   "text": "모른",
+   "type": "word",
+   "start": 31.92,
+   "end": 32.08
+  },
+  {
+   "text": "척한다는",
+   "type": "word",
+   "start": 32.16,
+   "end": 32.56
+  },
+  {
+   "text": "겁니다.",
+   "type": "word",
+   "start": 32.64,
+   "end": 33.52
+  },
+  {
+   "text": "어?",
+   "type": "word",
+   "start": 33.6,
+   "end": 34.08
+  },
+  {
+   "text": "왼발이",
+   "type": "word",
+   "start": 34.2,
+   "end": 34.48
+  },
+  {
+   "text": "왜",
+   "type": "word",
+   "start": 34.56,
+   "end": 34.64
+  },
+  {
+   "text": "거기서",
+   "type": "word",
+   "start": 34.72,
+   "end": 34.96
+  },
+  {
+   "text": "나와...",
+   "type": "word",
+   "start": 35.04,
+   "end": 35.84
+  },
+  {
+   "text": "내",
+   "type": "word",
+   "start": 35.88,
+   "end": 35.92
+  },
+  {
+   "text": "발",
+   "type": "word",
+   "start": 36,
+   "end": 36.08
+  },
+  {
+   "text": "맞아?",
+   "type": "word",
+   "start": 36.16,
+   "end": 37.04
+  },
+  {
+   "text": "이",
+   "type": "word",
+   "start": 37.12,
+   "end": 37.2
+  },
+  {
+   "text": "곡,",
+   "type": "word",
+   "start": 37.28,
+   "end": 37.76
+  },
+  {
+   "text": "과연",
+   "type": "word",
+   "start": 37.84,
+   "end": 38.08
+  },
+  {
+   "text": "완주할",
+   "type": "word",
+   "start": 38.16,
+   "end": 38.48
+  },
+  {
+   "text": "수",
+   "type": "word",
+   "start": 38.507,
+   "end": 38.533
+  },
+  {
+   "text": "있을까요?",
+   "type": "word",
+   "start": 38.56,
+   "end": 39.68
+  },
+  {
+   "text": "완주만",
+   "type": "word",
+   "start": 39.76,
+   "end": 40.08
+  },
+  {
+   "text": "하자...",
+   "type": "word",
+   "start": 40.16,
+   "end": 40.88
+  },
+  {
+   "text": "제발,",
+   "type": "word",
+   "start": 41,
+   "end": 41.6
+  },
+  {
+   "text": "제발.",
+   "type": "word",
+   "start": 41.68,
+   "end": 42.64
+  },
+  {
+   "text": "제",
+   "type": "word",
+   "start": 42.72,
+   "end": 42.88
+  },
+  {
+   "text": "연주를",
+   "type": "word",
+   "start": 43,
+   "end": 43.36
+  },
+  {
+   "text": "한마디로",
+   "type": "word",
+   "start": 43.44,
+   "end": 43.84
+  },
+  {
+   "text": "하면,",
+   "type": "word",
+   "start": 44.04,
+   "end": 44.8
+  },
+  {
+   "text": "뭐라할까.",
+   "type": "word",
+   "start": 44.88,
+   "end": 45.84
+  }
+ ]
+}

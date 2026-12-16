@@ -823,6 +823,34 @@ def read_practice_captions(folder):
     return out
 
 
+def read_score_panels(folder):
+    """연습악보.txt → [(시작, 끝, 이미지경로)]. 줄: '0:09-0:18 악보패널/패널_02.png' (연습 영상 기준 시간)"""
+    p = folder / "연습악보.txt"
+    if not p.exists():
+        return []
+    out = []
+    for raw in read_text(p).splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        m = re.match(r"^(\S+)\s*[-~]\s*(\S+)\s+(.+)$", line)
+        if not m:
+            continue
+        a, b = parse_time(m.group(1)), parse_time(m.group(2))
+        img = folder / m.group(3).strip()
+        if a is not None and b is not None and b > a and img.exists():
+            out.append((a, b, img))
+    return out
+
+
+def make_panel(src, dst, W, H):
+    """악보 패널 이미지를 화면 폭에 맞춰 줄여서 저장"""
+    im = Image.open(src).convert("RGBA")
+    w = int(W * (0.90 if W > H else 0.95))
+    im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    im.save(dst)
+
+
 def schedule_practice_captions(caps, highlights, p_dur):
     """시간 없는 자막은 하이라이트 순서대로, 남으면 빈 구간에 고르게 배치"""
     placed = [(t, s) for t, s in caps if t is not None and t < p_dur - 1]
@@ -1362,7 +1390,7 @@ def seg_card(work, name, png, dur, bgm, bgm_start=0.0):
 
 
 def seg_main(work, W, H, files, captions, intro_zooms, intro_sounds, prac_zooms, bgm, orig_vol,
-             intro_home, prac_home, prac_caps, lyrics_ass=None, memes=()):
+             intro_home, prac_home, prac_caps, lyrics_ass=None, memes=(), prac_panels=()):
     """연습전(나레이션) ~디졸브~ 연습 을 한 번에 렌더링.
     lyrics_ass: 연습 영상에 입힐 노래방 가사 자막 파일(작업 폴더 기준 이름), memes: [(짤 경로, 시작, 길이)]
     intro_sounds: 화면 줌 없이 소리만 나는 이벤트 (예: 마지막 웃음소리)
@@ -1383,6 +1411,7 @@ def seg_main(work, W, H, files, captions, intro_zooms, intro_sounds, prac_zooms,
     cap_idx = [g.input("-i", c["png"]) for c in captions]
     pcap_idx = [g.input("-loop", "1", "-t", f"{c['end'] - c['start']:.2f}", "-i", c["png"]) if c.get("fade")
                 else g.input("-i", c["png"]) for c in prac_caps]
+    pan_idx = [g.input("-loop", "1", "-t", f"{c['end'] - c['start']:.2f}", "-i", c["png"]) for c in prac_panels]
     isfx = [(g.input("-i", str(e["sfx"])), e["t"], sfx_gain_db(e["sfx"]))
             for e in intro_zooms + intro_sounds if e.get("sfx") and e["t"] < D - 0.3]
     psfx = [(g.input("-i", str(e["sfx"])), e["t"], sfx_gain_db(e["sfx"])) for e in prac_zooms if e.get("sfx")]
@@ -1456,6 +1485,15 @@ def seg_main(work, W, H, files, captions, intro_zooms, intro_sounds, prac_zooms,
             fc.append(f"[{last}][{idx}:v]overlay=(W-w)/2:{y}:"
                       f"enable='between(t,{c['start']:.2f},{c['end']:.2f})'[pc{k + 1}]")
         last = f"pc{k + 1}"
+    for k, (c, idx) in enumerate(zip(prac_panels, pan_idx)):   # 악보 패널: 지금 치는 부분 (화면 아래)
+        du = c["end"] - c["start"]
+        fd = min(0.35, du / 3)
+        fc.append(f"[{idx}:v]format=rgba,fade=t=in:st=0:d={fd:.2f}:alpha=1,"
+                  f"fade=t=out:st={du - fd:.2f}:d={fd:.2f}:alpha=1,"
+                  f"setpts=PTS-STARTPTS+{c['start']:.2f}/TB[ppan{k}]")
+        y = f"H-h-{int(H * 0.035)}" if W > H else f"H-h-{int(H * 0.11)}"
+        fc.append(f"[{last}][ppan{k}]overlay=(W-w)/2:{y}:eof_action=pass[pp{k + 1}]")
+        last = f"pp{k + 1}"
     fc.append(f"[{last}]format=yuv420p,settb=AVTB[pv]")
     fc.append(f"[iv][pv]xfade=transition=fade:duration={DISSOLVE}:offset={D - DISSOLVE:.2f},"
               f"format=yuv420p[vout]")
@@ -1664,10 +1702,14 @@ def build(folder, fmt_key, info, files, script, plan_data, bgm, orig_vol, keep):
         else:
             make_fun_caption(work / png, text, W, H)
             prac_caps.append({"png": png, "start": s, "end": e})
+    prac_panels = []
+    for i, (a, b, img) in enumerate(plan_data.get("panels", [])):
+        make_panel(img, work / f"panel_{i:02d}.png", W, H)
+        prac_panels.append({"png": f"panel_{i:02d}.png", "start": a, "end": b})
     parts.append(seg_main(work, W, H, files, captions, place_fn(intro_ev, W, H),
                           [laugh] if laugh else [], place_fn(prac_ev, W, H), bgm, orig_vol,
                           home(plan_data["intro_home"]), home(plan_data["prac_home"]), prac_caps,
-                          lyrics_ass, plan_data.get("memes", ())))
+                          lyrics_ass, plan_data.get("memes", ()), prac_panels))
 
     print("  3/4 엔딩")
     make_card(work / "ending.png", W, H, [
@@ -1721,6 +1763,12 @@ def make_short_variant(files, plan_data, out_dir, length, force_start=None):
     p2["prac"] = [{**e, "t": e["t"] - st} for e in plan_data["prac"] if inside(e["t"], e["t"] + 1.0)]
     caps = [(a - st, b - st, txt) for a, b, txt in plan_data["prac_caps"] if inside(a, a + 1.0)]
     p2["prac_caps"] = [(a, min(b, L - 0.3), txt) for a, b, txt in caps]
+    pans = []
+    for a, b, img in plan_data.get("panels", []):
+        a2, b2 = max(a, st) - st, min(b, st + L - 0.3) - st
+        if b2 - a2 > 1.0:
+            pans.append((a2, b2, img))
+    p2["panels"] = pans
     return f2, p2, st
 
 
@@ -1745,11 +1793,13 @@ def pick_song_windows(files, count, L, exclude=()):
     return sorted(out)
 
 
-def seg_practice_only(work, W, H, files, prac_caps, lyrics_ass, sfx_events, prac_home, out="02_song.mp4", bgm=None):
+def seg_practice_only(work, W, H, files, prac_caps, lyrics_ass, sfx_events, prac_home, out="02_song.mp4", bgm=None,
+                      panels=()):
     """노래 구간만 렌더링 (세로 꽉 채움/인물 줌/가사/말풍선/효과음) — seg_main의 노래 부분과 같은 모양"""
     g = Graph()
     i_pr = g.input("-i", str(files["practice"]))
     pcap_idx = [g.input("-loop", "1", "-t", f"{c['end'] - c['start']:.2f}", "-i", c["png"]) for c in prac_caps]
+    pan_idx = [g.input("-loop", "1", "-t", f"{c['end'] - c['start']:.2f}", "-i", c["png"]) for c in panels]
     sfx = [(g.input("-i", str(e["sfx"])), e["t"], sfx_gain_db(e["sfx"])) for e in sfx_events if e.get("sfx")]
     i_bg2 = None
     if bgm and PRACTICE_BGM:
@@ -1781,6 +1831,14 @@ def seg_practice_only(work, W, H, files, prac_caps, lyrics_ass, sfx_events, prac
         y = f"{int(H * 0.08)}" if W > H else f"{int(H * 0.14)}"
         fc.append(f"[{last}][pcap{k}]overlay={x}:{y}:eof_action=pass[pc{k}]")
         last = f"pc{k}"
+    for k, (c, idx) in enumerate(zip(panels, pan_idx)):
+        du = c["end"] - c["start"]
+        fd = min(0.35, du / 3)
+        fc.append(f"[{idx}:v]format=rgba,fade=t=in:st=0:d={fd:.2f}:alpha=1,"
+                  f"fade=t=out:st={du - fd:.2f}:d={fd:.2f}:alpha=1,setpts=PTS-STARTPTS+{c['start']:.2f}/TB[ppan{k}]")
+        y = f"H-h-{int(H * 0.035)}" if W > H else f"H-h-{int(H * 0.11)}"
+        fc.append(f"[{last}][ppan{k}]overlay=(W-w)/2:{y}:eof_action=pass[pp{k}]")
+        last = f"pp{k}"
     fc.append(f"[{last}]fade=t=in:st=0:d=0.4,format=yuv420p[vout]")
     labels = ["[pa0]"]
     fc.append(f"[{i_pr}:a]{AF},asetpts=PTS-STARTPTS,afade=t=in:d=0.3[pa0]")
@@ -1830,7 +1888,11 @@ def build_highlight_shorts(folder, info, files, plan_data, bgm, exclude=()):
         pf = person_at(f2["track"]) if f2.get("track") else (0.5, 0.42, 0.2)
         crop_x = min(max(cx * sw * sc - W / 2, 0), sw * sc - W) if f2.get("cover_x") else 0
         home = (float(pf[0]) * sw * sc - crop_x, float(pf[1]) * H)
-        parts = [seg_practice_only(work, W, H, f2, caps, lyr, p2["prac"], home, bgm=bgm)]
+        pans = []
+        for i, (a, b, img) in enumerate(p2.get("panels", [])):
+            make_panel(img, work / f"panel_{i:02d}.png", W, H)
+            pans.append({"png": f"panel_{i:02d}.png", "start": a, "end": b})
+        parts = [seg_practice_only(work, W, H, f2, caps, lyr, p2["prac"], home, bgm=bgm, panels=pans)]
         make_card(work / "ending.png", W, H, [(info["엔딩1"], 0.1, YELLOW), (info["엔딩2"], 0.055, WHITE)])
         parts.append(seg_card(work, "03_ending", "ending.png", 3.0, bgm, 10.0))
         dest = out_dir / f"{name}_쇼츠_하이라이트{k}.mp4"
@@ -2039,6 +2101,9 @@ def main():
           + (", ".join(fmt(t) for t in hl) or "없음"))
     plan_data["prac_caps"] = schedule_practice_captions(
         read_practice_captions(folder), hl, files["p_dur"])
+    plan_data["panels"] = read_score_panels(folder)
+    if plan_data["panels"]:
+        print(f"  악보 패널: {len(plan_data['panels'])}개")
     if plan_data["prac_caps"]:
         print("  연습 자막: " + " / ".join(f"{fmt(s)} {t}" for s, _, t in plan_data["prac_caps"]))
     else:
