@@ -16,8 +16,8 @@
       "text": "잠깐! 연말에 이거 안 하면, 새해 복이 안 옵니다.",
       "voice_text": "[shouts] 잠깐! [urgent] 연말에 이거 안 하면, 새해 복이 안 옵니다.",
       "clip": [
-        "q:surprised woman face close up@0.3",
-        "q:looking back over shoulder@0.3",
+        "px332391@0.3",
+        "43832@0.3",
         "4508@0.7"
       ],
       "highlight": [
@@ -33,7 +33,7 @@
     },
     {
       "text": "풍수에서 연말은, 묵은 기운을 내보내는 때예요.",
-      "clip": "q:new year",
+      "clip": "51544",
       "highlight": [
         "묵은",
         "내보내는"
@@ -41,7 +41,7 @@
     },
     {
       "text": "첫 번째! 현관부터 깨끗이 닦으세요.",
-      "clip": "q:mop floor",
+      "clip": "43380",
       "highlight": [
         "현관부터",
         "닦으세요."
@@ -54,7 +54,7 @@
     },
     {
       "text": "복은 현관으로, 들어온다고 해요.",
-      "clip": "q:front door",
+      "clip": "px364287",
       "highlight": [
         "현관으로"
       ],
@@ -62,7 +62,7 @@
     },
     {
       "text": "두 번째! 올해 영수증은 정리하세요.",
-      "clip": "q:receipts",
+      "clip": "20847",
       "highlight": [
         "영수증은",
         "정리하세요."
@@ -75,7 +75,7 @@
     },
     {
       "text": "묵은 종이가 쌓이면, 돈 흐름이 막혀요.",
-      "clip": "q:paperwork",
+      "clip": "45923",
       "highlight": [
         "돈",
         "막혀요."
@@ -84,7 +84,7 @@
     },
     {
       "text": "세 번째! 냉장고 속을 비우세요.",
-      "clip": "q:fridge",
+      "clip": "px113990",
       "highlight": [
         "냉장고",
         "비우세요."
@@ -97,7 +97,7 @@
     },
     {
       "text": "상한 음식은, 재물운을 떨어뜨린대요.",
-      "clip": "q:rotten food",
+      "clip": "px23769",
       "highlight": [
         "재물운을"
       ],
@@ -105,7 +105,7 @@
     },
     {
       "text": "네 번째! 이불은 빨아서 새로 까세요.",
-      "clip": "q:bed sheets",
+      "clip": "45121",
       "highlight": [
         "이불은",
         "새로"
@@ -118,7 +118,7 @@
     },
     {
       "text": "깨끗한 잠자리가, 새 복을 부른대요.",
-      "clip": "q:laundry",
+      "clip": "926",
       "highlight": [
         "새",
         "복을"
@@ -127,7 +127,7 @@
     },
     {
       "text": "다섯 번째! 새 달력은 밝은 곳에 거세요.",
-      "clip": "q:calendar",
+      "clip": "px197974",
       "highlight": [
         "새",
         "달력은",
@@ -141,7 +141,7 @@
     },
     {
       "text": "밝은 자리에서, 한 해가 환해진대요.",
-      "clip": "q:morning sunlight",
+      "clip": "51106",
       "highlight": [
         "한",
         "해가",
@@ -151,7 +151,7 @@
     },
     {
       "text": "오늘 집에 가시면, 현관 바닥 꼭 한 번 닦아 보세요!",
-      "clip": "q:mop floor",
+      "clip": "px138391",
       "highlight": [
         "오늘",
         "현관",
@@ -165,7 +165,7 @@
     },
     {
       "text": "조금이라도 도움이 되셨다면, 구독과! 좋아요! 한번씩 부탁드립니다! 꼭이요!",
-      "clip": "q:lake sunrise",
+      "clip": "px177223",
       "highlight": [
         "구독과",
         "좋아요",
