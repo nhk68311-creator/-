@@ -74,6 +74,9 @@ python3 SKILL/scripts/make_short.py WORK/episodes/NN_주제/episode.json
 - 실패해도 나레이션 생성을 반복 호출하지 않는다(매번 크레딧). 오류 메시지를 보고 원인을 고친다.
 
 ### 4. 점검
+
+> **자막 전 구간 확인(필수, 2026-12-17 채널 주인 지적):** `build/subs.ass` 의 나레이션 자막(Dialogue: 2) 덩어리마다 가운데 시점 장면을 뽑아 한 장으로 붙여 보고, ① 단어가 중간에 쪼개지거나 "두 / 번"·"장롱 / 위"처럼 한 글자 어절이 홀로 떨어진 곳 ② 화면 가장자리에서 잘리거나 넘치는 곳이 없는지 하나씩 확인한다. 편집기는 띄어쓰기(어절) 단위로만 나누고 한 글자 어절은 뒤 어절과 묶는다(`chunks`). 확인한 장면 사진은 `자막점검.jpg` 로 결과와 함께 전달한다.
+
 ```bash
 python3 SKILL/scripts/preview.py WORK/episodes/NN_주제/<output>.mp4 /tmp/preview.png
 ```
