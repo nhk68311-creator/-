@@ -529,9 +529,11 @@ def chunks(ws, max_chars=8):
 def checklist_preview_events(labels, starts, last, end, Y0, DY, FS, x, coin=()):
     """22편(채널 주인 요청, 마케터 의견 반영): 첫 번째 팁부터 세 줄을 모두 미리 보여 준다.
     세 줄 묶음은 화면 가운데, 묶음 안은 왼쪽 정렬(번호 자리 맞춤).
-    지금 줄 = 노란색·굵은 테두리·1.1배 / 지나간 줄 = 흰색 보통 / 아직 안 나온 줄 = 회색 반투명·가는 테두리.
+    지금 줄 = 노란색·굵은 테두리·1.1배 / 지나간 줄 = 흰색 보통 / 아직 안 나온 줄 = 연한 회색(#BEBEBE) 불투명·같은 테두리.
     황금동전 줄과 마지막 문장 구간은 세 줄 모두 흰색 보통. 잘난체는 굵기가 하나라 테두리 두께로 굵기 차이를 낸다."""
     ev = []
+    # 황금동전 구간의 "모두 흰색"은 다음 팁이 시작하는 순간까지 이어 간다(사이 틈에 이전 상태로 돌아가지 않게)
+    coin = [(a, min([s0 for s0 in starts if s0 > a], default=b)) for a, b in coin]
     cuts = sorted(set(list(starts) + [last, end] + [t for c in coin for t in c]))
     cuts = [t for t in cuts if starts[0] <= t <= end]
     for t0, t1 in zip(cuts, cuts[1:]):
@@ -548,7 +550,7 @@ def checklist_preview_events(labels, starts, last, end, Y0, DY, FS, x, coin=()):
                 pop = r"\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)" if abs(t0 - starts[k]) < 0.01 else r"\fscx110\fscy110"
                 tag = rf"{{{pos}\c&H00E5FF&\bord11\shad6{pop}}}"
             else:
-                tag = rf"{{{pos}\c&HAAAAAA&\alpha&H80&\bord3\shad0}}"
+                tag = rf"{{{pos}\c&HBEBEBE&\bord7\shad6}}"   # 연한 회색 불투명(회색 문·타일 위에서도 읽히게, 22편 마케터)
             fad = r"{\fad(200,0)}" if t0 == cuts[0] else ""
             ev.append(f"Dialogue: 4,{ass_time(t0)},{ass_time(t1)},Check,,0,0,0,,{tag}{fad}{label}")
     return ev
