@@ -340,6 +340,8 @@ def _attach(prev, w):
         return True
     if re.match(r"위(에|에서|는|엔|의|로)?[.!?,]?$", w[0]):
         return True
+    if pw.endswith("지") and w[0].startswith(("마", "말", "않", "못")):   # "두지 마세요", "모으지 마세요"(부정 보조용언)
+        return True
     return pw.endswith(_CONNECT) and w[0].startswith(_AUX)
 
 
