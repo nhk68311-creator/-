@@ -228,19 +228,78 @@ def spoken(line):
     return vt
 
 
+def spoken_lines(ep):
+    """줄마다 TTS 에 보낼 문장. 마지막 줄(구독 멘트)은 밝고 활기차게 끝나도록 앞에 오디오 태그를 붙인다
+    (기본 "[cheerfully]", 2026-12-17 채널 주인 "마지막이 너무 밋밋해, 밝은 목소리로"). 끄려면 "outro_tag": ""."""
+    out = [spoken(l) for l in ep["lines"]]
+    tag = ep.get("outro_tag", "[cheerfully]")
+    if tag and out and not out[-1].lstrip().startswith("["):
+        out[-1] = f"{tag} {out[-1]}"
+    return out
+
+
+def _retake_last(ep, out_dir, old_lines, new_lines, tail, voice_id, model, mp3, aj, log_path):
+    """앞 줄은 그대로이고 마지막 줄만 바뀌었으면 그 줄만 새로 만들어 기존 나레이션 뒤에 이어 붙인다(크레딧 최소).
+    자르는 자리 = 기존 마지막 줄 첫 글자 시작과 앞 글자 끝의 가운데."""
+    old = json.load(open(aj))
+    idx = len(" ".join(old_lines[:-1])) + 1                 # 기존 마지막 줄 첫 글자 위치
+    t_prev = old["character_end_times_seconds"][idx - 2]
+    t_next = old["character_start_times_seconds"][idx]
+    cut = round((t_prev + t_next) / 2, 3)
+    text = new_lines[-1] + tail
+    log, month = spend(len(text), log_path)
+    body = {"text": text, "model_id": model, "language_code": "ko"}
+    if ep.get("voice_settings"):
+        body["voice_settings"] = ep["voice_settings"]
+    req = urllib.request.Request(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json", "xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy")})
+    resp = urllib.request.urlopen(req, timeout=180)
+    cost = int(resp.headers.get("character-cost") or len(text))
+    r = json.load(resp)
+    part = f"{out_dir}/voice_last.mp3"
+    open(part, "wb").write(base64.b64decode(r["audio_base64"]))
+    head = f"{out_dir}/voice_head.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-t", str(cut), "-af", "areverse,afade=t=in:d=0.02,areverse",
+         "-ar", "44100", "-ac", "1", head])
+    run(["ffmpeg", "-y", "-v", "error", "-i", head, "-i", part, "-filter_complex",
+         "[0:a]aformat=sample_rates=44100:channel_layouts=mono[a];[1:a]aformat=sample_rates=44100:channel_layouts=mono[b];"
+         "[a][b]concat=n=2:v=0:a=1", "-c:a", "libmp3lame", "-b:a", "128k", mp3 + ".new.mp3"])
+    os.replace(mp3 + ".new.mp3", mp3)
+    na = r["alignment"]
+    al = {"characters": old["characters"][:idx] + na["characters"],
+          "character_start_times_seconds": old["character_start_times_seconds"][:idx]
+          + [t + cut for t in na["character_start_times_seconds"]],
+          "character_end_times_seconds": old["character_end_times_seconds"][:idx]
+          + [t + cut for t in na["character_end_times_seconds"]]}
+    json.dump(al, open(aj, "w"), ensure_ascii=False)
+    log[month]["credits"] += cost
+    json.dump(log, open(log_path, "w"), ensure_ascii=False, indent=2)
+    print(f"마지막 줄만 다시 생성: {cost} 크레딧 (이번 달 {log[month]['credits']}/{MONTHLY_BUDGET}), {cut}초부터 교체")
+    return al
+
+
 def tts(ep, out_dir, log_path):
     mp3, aj = f"{out_dir}/voice_raw.mp3", f"{out_dir}/align.json"
-    text = " ".join(spoken(l) for l in ep["lines"])
+    lines_sp = spoken_lines(ep)
+    text = " ".join(lines_sp)
     voice_id = ep.get("voice_id", VOICE_ID)        # 시험용 덮어쓰기(기본은 채널 고정 목소리)
     model = ep.get("voice_model", VOICE_MODEL)
     # eleven_v3 는 대본 맨 끝 글자를 소리가 끝나기 전에 뚝 끊어 내는 일이 있다("꼭이요!" 의 '요' 잘림, 채널 주인 지적).
     # 끝에 말줄임표를 붙여 보내면 마지막 문장이 끝까지 발음되고 소리가 잦아든다. 자막 계산은 이 꼬리를 무시한다.
     tail = ep.get("tts_tail", " ...")
-    key = json.dumps([voice_id, model, ep.get("voice_settings"), tail,
-                      [spoken(l) for l in ep["lines"]]], ensure_ascii=False)
+    key = json.dumps([voice_id, model, ep.get("voice_settings"), tail, lines_sp], ensure_ascii=False)
     kf = f"{out_dir}/voice_key.txt"
     if os.path.exists(mp3) and os.path.exists(kf) and open(kf).read() == key:
         return mp3, json.load(open(aj))   # 대본이 그대로면 다시 만들지 않는다(크레딧 0)
+    if os.path.exists(mp3) and os.path.exists(kf) and os.path.exists(aj):
+        ok = json.loads(open(kf).read())
+        if ok[:4] == [voice_id, model, ep.get("voice_settings"), tail] and len(ok[4]) == len(lines_sp) \
+                and ok[4][:-1] == lines_sp[:-1]:
+            al = _retake_last(ep, out_dir, ok[4], lines_sp, tail, voice_id, model, mp3, aj, log_path)
+            open(kf, "w").write(key)
+            return mp3, al
     limit = ep.get("max_chars", MAX_CHARS_PER_VIDEO)   # 60초 미만을 지키는 안전선(약 450자)
     if len(text) > limit:
         sys.exit(f"대본이 {len(text)}자입니다. 1편당 {limit}자 이하로 줄여 주세요.")
@@ -274,8 +333,7 @@ def words_with_times(ep, align):
     """문장별 [(어절, 시작, 끝)] 목록 (원본 음성 기준). 오디오 태그 글자는 건너뛴다."""
     st, en = align["character_start_times_seconds"], align["character_end_times_seconds"]
     out, pos = [], 0
-    for line in ep["lines"]:
-        sp = spoken(line)
+    for line, sp in zip(ep["lines"], spoken_lines(ep)):
         # 태그를 뺀 글자가 sp 의 몇 번째 글자인지 대응표를 만든다
         keep, i = [], 0
         for m in TAG_RE.finditer(sp):
