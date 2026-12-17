@@ -65,13 +65,17 @@ Dialogue: 2,0:00:34.73,0:00:36.12,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t
 Dialogue: 2,0:00:36.12,0:00:36.99,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}구독해{\c&HFFFFFF&} 두시면,
 Dialogue: 2,0:00:36.99,0:00:37.70,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}하나씩{\c&HFFFFFF&}
 Dialogue: 2,0:00:37.70,0:00:38.69,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}알려 드릴게요.
-Dialogue: 4,0:00:06.76,0:00:17.27,Check,,0,0,0,,{\an4\move(116,1415,116,1375,0,160)\fscx70\fscy70\fad(60,0)\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&\fs96}1. 빈 상자 버리기
-Dialogue: 4,0:00:17.27,0:00:33.18,Check,,0,0,0,,{\an4\pos(116,1375)\c&HFFFFFF&\fs96}1. 빈 상자 버리기
-Dialogue: 4,0:00:33.18,0:00:39.34,Check,,0,0,0,,{\an4\pos(116,1375)\c&H00E5FF&\fs96\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}1. 빈 상자 버리기
-Dialogue: 4,0:00:17.27,0:00:23.05,Check,,0,0,0,,{\an4\move(116,1525,116,1485,0,160)\fscx70\fscy70\fad(60,0)\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&\fs96}2. 보따리 풀기
-Dialogue: 4,0:00:23.05,0:00:33.18,Check,,0,0,0,,{\an4\pos(116,1485)\c&HFFFFFF&\fs96}2. 보따리 풀기
-Dialogue: 4,0:00:33.18,0:00:39.34,Check,,0,0,0,,{\an4\pos(116,1485)\c&H00E5FF&\fs96\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}2. 보따리 풀기
-Dialogue: 4,0:00:23.05,0:00:33.18,Check,,0,0,0,,{\an4\move(116,1635,116,1595,0,160)\fscx70\fscy70\fad(60,0)\t(0,160,\fscx112\fscy112)\t(160,260,\fscx100\fscy100)\c&H00E5FF&\fs96}3. 공구·가위 내리기
-Dialogue: 4,0:00:33.18,0:00:39.34,Check,,0,0,0,,{\an4\pos(116,1595)\c&H00E5FF&\fs96\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}3. 공구·가위 내리기
+Dialogue: 4,0:00:06.76,0:00:17.27,Check,,0,0,0,,{\an4\pos(223,1375)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}{\fad(200,0)}1. 빈 상자 버리기
+Dialogue: 4,0:00:06.76,0:00:17.27,Check,,0,0,0,,{\an4\pos(223,1485)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}2. 보따리 풀기
+Dialogue: 4,0:00:06.76,0:00:17.27,Check,,0,0,0,,{\an4\pos(223,1595)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}3. 공구·가위 내리기
+Dialogue: 4,0:00:17.27,0:00:23.05,Check,,0,0,0,,{\an4\pos(223,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 빈 상자 버리기
+Dialogue: 4,0:00:17.27,0:00:23.05,Check,,0,0,0,,{\an4\pos(223,1485)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}2. 보따리 풀기
+Dialogue: 4,0:00:17.27,0:00:23.05,Check,,0,0,0,,{\an4\pos(223,1595)\fs72\c&HBEBEBE&\bord7\shad6}3. 공구·가위 내리기
+Dialogue: 4,0:00:23.05,0:00:33.18,Check,,0,0,0,,{\an4\pos(223,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 빈 상자 버리기
+Dialogue: 4,0:00:23.05,0:00:33.18,Check,,0,0,0,,{\an4\pos(223,1485)\fs72\c&HFFFFFF&\bord7\shad6}2. 보따리 풀기
+Dialogue: 4,0:00:23.05,0:00:33.18,Check,,0,0,0,,{\an4\pos(223,1595)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}3. 공구·가위 내리기
+Dialogue: 4,0:00:33.18,0:00:39.34,Check,,0,0,0,,{\an4\pos(223,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 빈 상자 버리기
+Dialogue: 4,0:00:33.18,0:00:39.34,Check,,0,0,0,,{\an4\pos(223,1485)\fs72\c&HFFFFFF&\bord7\shad6}2. 보따리 풀기
+Dialogue: 4,0:00:33.18,0:00:39.34,Check,,0,0,0,,{\an4\pos(223,1595)\fs72\c&HFFFFFF&\bord7\shad6}3. 공구·가위 내리기
 Dialogue: 1,0:00:00.00,0:00:39.34,TitleTop,,0,0,0,,{\an8\move(540,120,540,190,0,260)\fad(200,0)}장롱 위에 이거 두면
 Dialogue: 1,0:00:00.12,0:00:39.34,TitleMain,,0,0,0,,{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)\t(2000,2150,\fscx109\fscy109)\t(2150,2320,\fscx100\fscy100)\t(4000,4150,\fscx109\fscy109)\t(4150,4320,\fscx100\fscy100)\t(6000,6150,\fscx109\fscy109)\t(6150,6320,\fscx100\fscy100)\t(8000,8150,\fscx109\fscy109)\t(8150,8320,\fscx100\fscy100)\t(10000,10150,\fscx109\fscy109)\t(10150,10320,\fscx100\fscy100)\t(12000,12150,\fscx109\fscy109)\t(12150,12320,\fscx100\fscy100)\t(14000,14150,\fscx109\fscy109)\t(14150,14320,\fscx100\fscy100)\t(16000,16150,\fscx109\fscy109)\t(16150,16320,\fscx100\fscy100)\t(18000,18150,\fscx109\fscy109)\t(18150,18320,\fscx100\fscy100)\t(20000,20150,\fscx109\fscy109)\t(20150,20320,\fscx100\fscy100)\t(22000,22150,\fscx109\fscy109)\t(22150,22320,\fscx100\fscy100)\t(24000,24150,\fscx109\fscy109)\t(24150,24320,\fscx100\fscy100)\t(26000,26150,\fscx109\fscy109)\t(26150,26320,\fscx100\fscy100)\t(28000,28150,\fscx109\fscy109)\t(28150,28320,\fscx100\fscy100)\t(30000,30150,\fscx109\fscy109)\t(30150,30320,\fscx100\fscy100)\t(32000,32150,\fscx109\fscy109)\t(32150,32320,\fscx100\fscy100)\t(34000,34150,\fscx109\fscy109)\t(34150,34320,\fscx100\fscy100)\t(36000,36150,\fscx109\fscy109)\t(36150,36320,\fscx100\fscy100)\t(38000,38150,\fscx109\fscy109)\t(38150,38320,\fscx100\fscy100)}복이 눌립니다
