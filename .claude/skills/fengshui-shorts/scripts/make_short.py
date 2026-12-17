@@ -559,19 +559,28 @@ def checklist_events(ep, timing, end):
     ev, Y0, DY, FS = [], 1310, 120, 96     # 3가지: 크고 왼쪽 정렬
     if len(items) > 3:                      # 5가지처럼 줄이 많으면 줄 간격·글자를 줄여 하단 버튼 위에 맞춘다
         Y0, DY, FS = 1355, 88, 72
+    Y0 = ep.get("checklist_y0", Y0)         # 나레이션 자막과 간격을 더 띄우려면 키운다(21편: 1375)
+    DY = ep.get("checklist_dy", DY)
     fs = rf"\fs{FS}"
     # 덩어리 전체는 화면 가운데, 글자는 왼쪽 정렬: 가장 긴 줄 너비를 재서 왼쪽 시작점을 정한다
-    labels = [f"{i + 1:02d}  {t}" for i, t in enumerate(items)]
+    if ep.get("checklist_num") == "1.":     # "1. 빈 상자" 꼴(21편, 채널 주인 요청). 기본은 "01  빈 상자"
+        labels = [f"{i + 1}. {t}" for i, t in enumerate(items)]
+    else:
+        labels = [f"{i + 1:02d}  {t}" for i, t in enumerate(items)]
     try:
         from PIL import ImageFont
         fdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
         fpath = os.path.join(fdir, "JalnanGothic.otf")
-        asc, desc = ImageFont.truetype(fpath, FS).getmetrics()
-        # ASS 의 \fs 는 글꼴 줄 높이(ascent+descent)가 FS 가 되게 맞추므로, 같은 크기로 재려면 PIL 크기를 환산한다
-        font = ImageFont.truetype(fpath, max(1, round(FS * FS / (asc + desc))))
-        maxw = max(font.getlength(l) for l in labels)
+        # libass 가 그린 잘난체는 PIL 같은 크기보다 약 0.84배 폭이다(21편 화면에서 실측: \fs96 "3. 공구·가위 내리기" = 825px).
+        # 예전 환산식(FS²/(ascent+descent))은 폭을 0.65배로 작게 잡아 긴 줄이 오른쪽으로 넘쳤다.
+        font = ImageFont.truetype(fpath, max(1, round(FS * 0.84)))
+        maxw = max(font.getlength(l) for l in labels) + 20     # 테두리 두께 포함
     except Exception:
         maxw = max(len(l) for l in labels) * FS * 0.95
+    if maxw > 1080 - 80:                    # 화면 양 끝 40px 안쪽에 들어오도록 글자를 줄인다
+        FS = int(FS * (1080 - 80) / maxw)
+        fs = rf"\fs{FS}"
+        maxw = 1080 - 80
     x = int(540 - maxw / 2)
     for i, (txt, s0) in enumerate(zip(items, starts)):
         y = Y0 + DY * i
