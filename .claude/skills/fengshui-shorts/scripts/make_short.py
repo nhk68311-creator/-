@@ -633,8 +633,9 @@ def shot_filter(i, d, line, t0=0.0):
         sec = line["shake"] if isinstance(line["shake"], (int, float)) and not isinstance(line["shake"], bool) else 1e9
         if t0 < sec:
             on = f"lt(t+{t0:.3f},{sec})"
+            amp = line.get("shake_amp", 12)   # 흔들림 세기(px). 가볍게는 6
             f += (f",pad={W+40}:{H+40}:20:20,"
-                  f"crop={W}:{H}:x='20+12*if({on},sin(t*53),0)':y='20+12*if({on},cos(t*47),0)'")
+                  f"crop={W}:{H}:x='20+{amp}*if({on},sin(t*53),0)':y='20+{amp}*if({on},cos(t*47),0)'")
     if i > 0:
         f += ",fade=t=in:st=0:d=0.10:color=white"
     elif line.get("flash"):      # 첫 컷: 효과음과 함께 흰색에서 번쩍 밝아지며 시작(흔들림 대신)
