@@ -306,14 +306,25 @@ def ass_time(t):
 
 
 def chunks(ws, max_chars=8):
-    """어절을 1~2개씩 묶어 화면에 짧게 띄울 덩어리로 만든다."""
-    out, cur = [], []
-    for w in ws:
-        if cur and (len("".join(x[0] for x in cur)) + len(w[0]) > max_chars or len(cur) >= 2):
-            out.append(cur); cur = []
+    """어절을 1~2개씩 묶어 화면에 짧게 띄울 덩어리로 만든다.
+    자막은 띄어쓰기(어절) 단위로만 나눈다. 한 글자 어절("두 번", "장롱 위", "아직 더", "꼭 내려")은
+    뒤 어절과 한 덩어리로 묶어서 "두 / 번" 처럼 말이 중간에 끊겨 보이지 않게 한다(채널 주인 지적, 2026-12-17)."""
+    units, cur = [], []
+    for w in ws:                      # 1) 한 글자 어절은 다음 어절과 붙여 한 단위로
         cur.append(w)
-        if re.search(r"[.!?,]$", w[0]):
-            out.append(cur); cur = []
+        if len(w[0]) == 1 and not re.search(r"[.!?,]$", w[0]):
+            continue
+        units.append(cur); cur = []
+    if cur:
+        units.append(cur)
+    out, cur, k = [], [], 0
+    for u in units:                   # 2) 단위를 최대 2개, 약 8자까지 묶고 문장부호에서 끊는다
+        n = len("".join(x[0] for x in cur + u))
+        if cur and (n > max_chars or k >= 2):
+            out.append(cur); cur, k = [], 0
+        cur += u; k += 1
+        if re.search(r"[.!?,]$", u[-1][0]):
+            out.append(cur); cur, k = [], 0
     if cur:
         out.append(cur)
     return out
