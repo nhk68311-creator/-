@@ -526,6 +526,34 @@ def chunks(ws, max_chars=8):
     return out
 
 
+def checklist_preview_events(labels, starts, last, end, Y0, DY, FS, x, coin=()):
+    """22편(채널 주인 요청, 마케터 의견 반영): 첫 번째 팁부터 세 줄을 모두 미리 보여 준다.
+    세 줄 묶음은 화면 가운데, 묶음 안은 왼쪽 정렬(번호 자리 맞춤).
+    지금 줄 = 노란색·굵은 테두리·1.1배 / 지나간 줄 = 흰색 보통 / 아직 안 나온 줄 = 회색 반투명·가는 테두리.
+    황금동전 줄과 마지막 문장 구간은 세 줄 모두 흰색 보통. 잘난체는 굵기가 하나라 테두리 두께로 굵기 차이를 낸다."""
+    ev = []
+    cuts = sorted(set(list(starts) + [last, end] + [t for c in coin for t in c]))
+    cuts = [t for t in cuts if starts[0] <= t <= end]
+    for t0, t1 in zip(cuts, cuts[1:]):
+        if t1 - t0 < 0.01:
+            continue
+        mid = (t0 + t1) / 2
+        neutral = mid >= last or any(a <= mid < b for a, b in coin)
+        k = sum(1 for s0 in starts if s0 <= mid) - 1          # 지금 설명 중인 항목
+        for i, label in enumerate(labels):
+            pos = rf"\an4\pos({x},{Y0 + DY * i})\fs{FS}"
+            if neutral or i < k:
+                tag = rf"{{{pos}\c&HFFFFFF&\bord7\shad6}}"
+            elif i == k:
+                pop = r"\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)" if abs(t0 - starts[k]) < 0.01 else r"\fscx110\fscy110"
+                tag = rf"{{{pos}\c&H00E5FF&\bord11\shad6{pop}}}"
+            else:
+                tag = rf"{{{pos}\c&HAAAAAA&\alpha&H80&\bord3\shad0}}"
+            fad = r"{\fad(200,0)}" if t0 == cuts[0] else ""
+            ev.append(f"Dialogue: 4,{ass_time(t0)},{ass_time(t1)},Check,,0,0,0,,{tag}{fad}{label}")
+    return ev
+
+
 def title_events(hook, end):
     """상단 제목: 1줄째 흰색이 위에서 미끄러져 내려오고, 2줄째 노란 큰 글씨가
     튕기듯 등장한 뒤 2초마다 살짝 두근거린다."""
@@ -561,12 +589,15 @@ def checklist_events(ep, timing, end):
     ev, Y0, DY, FS = [], 1310, 120, 96     # 3가지: 크고 왼쪽 정렬
     if len(items) > 3:                      # 5가지처럼 줄이 많으면 줄 간격·글자를 줄여 하단 버튼 위에 맞춘다
         Y0, DY, FS = 1355, 88, 72
+    preview = ep.get("checklist_preview", True)   # 기본(22편부터, 채널 주인 지시): 첫 팁부터 세 줄 미리 표시 + 지금 줄 강조
+    if preview and len(items) <= 3:
+        Y0, DY, FS = 1375, 110, 72          # 나레이션 자막과 100px 이상 띄우고, 행동까지 쓴 줄이 화면 안에 들어오게
     Y0 = ep.get("checklist_y0", Y0)         # 나레이션 자막과 간격을 더 띄우려면 키운다(21편: 1375)
     DY = ep.get("checklist_dy", DY)
     FS = ep.get("checklist_fs", FS)         # 행동까지 쓴 긴 줄(22편)은 글자를 조금 줄인다
     fs = rf"\fs{FS}"
     # 덩어리 전체는 화면 가운데, 글자는 왼쪽 정렬: 가장 긴 줄 너비를 재서 왼쪽 시작점을 정한다
-    if ep.get("checklist_num") == "1.":     # "1. 빈 상자" 꼴(21편, 채널 주인 요청). 기본은 "01  빈 상자"
+    if ep.get("checklist_num", "1." if preview else None) == "1.":     # "1. 빈 상자" 꼴(21편, 채널 주인 요청). 기본은 "01  빈 상자"
         labels = [f"{i + 1}. {t}" for i, t in enumerate(items)]
     else:
         labels = [f"{i + 1:02d}  {t}" for i, t in enumerate(items)]
@@ -584,6 +615,9 @@ def checklist_events(ep, timing, end):
         FS = int(FS * (1080 - 80) / maxw)
         fs = rf"\fs{FS}"
         maxw = 1080 - 80
+    if preview:
+        coin = [timing[li] for li, l in enumerate(ep["lines"]) if "coin" in l.get("sfx", [])]
+        return checklist_preview_events(labels, starts, last, end, Y0, DY, FS, int(540 - maxw / 2), coin)
     x = int(ep.get("checklist_x", 540 - maxw / 2))   # 숫자면 왼쪽 시작점 고정(오른쪽 좋아요 버튼 피하기, 22편: 50)
     for i, (txt, s0) in enumerate(zip(items, starts)):
         y = Y0 + DY * i
