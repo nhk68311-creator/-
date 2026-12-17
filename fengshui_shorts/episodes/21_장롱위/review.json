@@ -1,1 +1,8 @@
-{"status": "완료", "reviewed_at": "2026-12-17", "revision": "3tips-final", "reviewer": "마케터 스레드 2차 통과", "length_sec": 39.3}
+{
+  "status": "완료",
+  "reviewed_at": "2026-12-17",
+  "revision": "3tips-final",
+  "reviewer": "마케터 스레드 2차 통과",
+  "length_sec": 39.3,
+  "note": "2026-12-17 최신 편집기 기본값 재렌더링, 마케터 통과(보따리 번쩍임 제거)"
+}
