@@ -238,16 +238,55 @@ def spoken_lines(ep):
     return out
 
 
-def _retake_last(ep, out_dir, old_lines, new_lines, tail, voice_id, model, mp3, aj, log_path):
-    """앞 줄은 그대로이고 마지막 줄만 바뀌었으면 그 줄만 새로 만들어 기존 나레이션 뒤에 이어 붙인다(크레딧 최소).
-    자르는 자리 = 기존 마지막 줄 첫 글자 시작과 앞 글자 끝의 가운데."""
-    old = json.load(open(aj))
-    idx = len(" ".join(old_lines[:-1])) + 1                 # 기존 마지막 줄 첫 글자 위치
-    t_prev = old["character_end_times_seconds"][idx - 2]
-    t_next = old["character_start_times_seconds"][idx]
-    cut = round((t_prev + t_next) / 2, 3)
-    text = new_lines[-1] + tail
-    log, month = spend(len(text), log_path)
+OUTRO_ASSET = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "outro", "outro_voice.json")
+
+
+def load_outro(ep, last_spoken, voice_id, model, tail):
+    """확정된 마지막 멘트 음성(assets/outro/outro_voice.mp3, 22편에서 만든 것)을 그대로 쓸 수 있으면 그 정보를 돌려준다.
+    2026-12-17 채널 주인: "마지막 나레이션은 매번 새로 만들지 말고 그대로 사용". 마지막 줄 문장·목소리·모델이 같을 때만 쓴다.
+    끄려면 "outro_audio": false, 다른 파일을 쓰려면 "outro_audio": "<json 경로>"."""
+    opt = ep.get("outro_audio", True)
+    if opt is False:
+        return None
+    path = opt if isinstance(opt, str) else OUTRO_ASSET
+    if not os.path.exists(path):
+        return None
+    d = json.load(open(path))
+    if d["spoken"] != last_spoken or d["voice_id"] != voice_id or d["model"] != model or d["tail"] != tail:
+        return None
+    d["mp3"] = os.path.splitext(path)[0] + ".mp3"
+    return d
+
+
+def _mean_db(path, start=None, dur=None):
+    cmd = ["ffmpeg", "-v", "info", "-nostats"] + (["-ss", str(start)] if start is not None else []) + \
+          ["-i", path] + (["-t", str(dur)] if dur else []) + ["-af", "volumedetect", "-f", "null", "-"]
+    m = re.search(r"mean_volume: (-?[\d.]+) dB", subprocess.run(cmd, capture_output=True, text=True).stderr)
+    return float(m.group(1)) if m else None
+
+
+def _splice_last(out_dir, mp3, aj_head, keep_chars, cut, part_mp3, part_align):
+    """mp3 의 cut 초까지(앞 글자 keep_chars 개의 정렬 포함) 남기고, 그 뒤에 part_mp3 를 이어 붙인다.
+    이어 붙이는 줄의 평균 음량을 앞부분 마지막 12초에 맞춘다(±6dB, 21편 스레드 방식과 같음)."""
+    head = f"{out_dir}/voice_head.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-t", str(cut), "-af", "areverse,afade=t=in:d=0.02,areverse",
+         "-ar", "44100", "-ac", "1", head])
+    a, b = _mean_db(head, max(0, cut - 12)), _mean_db(part_mp3)
+    gain = max(-6.0, min(6.0, a - b)) if a is not None and b is not None else 0.0
+    run(["ffmpeg", "-y", "-v", "error", "-i", head, "-i", part_mp3, "-filter_complex",
+         "[0:a]aformat=sample_rates=44100:channel_layouts=mono[a];"
+         f"[1:a]aformat=sample_rates=44100:channel_layouts=mono,volume={gain:.2f}dB[b];"
+         "[a][b]concat=n=2:v=0:a=1", "-c:a", "libmp3lame", "-b:a", "128k", mp3 + ".new.mp3"])
+    os.replace(mp3 + ".new.mp3", mp3)
+    al = {k: aj_head[k][:keep_chars] for k in ("characters", "character_start_times_seconds", "character_end_times_seconds")}
+    al["characters"] += part_align["characters"]
+    al["character_start_times_seconds"] += [t + cut for t in part_align["character_start_times_seconds"]]
+    al["character_end_times_seconds"] += [t + cut for t in part_align["character_end_times_seconds"]]
+    print(f"마지막 줄 이어 붙임: {cut:.2f}초부터, 음량 {gain:+.1f}dB 보정")
+    return al
+
+
+def _tts_call(ep, text, voice_id, model):
     body = {"text": text, "model_id": model, "language_code": "ko"}
     if ep.get("voice_settings"):
         body["voice_settings"] = ep["voice_settings"]
@@ -257,32 +296,26 @@ def _retake_last(ep, out_dir, old_lines, new_lines, tail, voice_id, model, mp3, 
         headers={"Content-Type": "application/json", "xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy")})
     resp = urllib.request.urlopen(req, timeout=180)
     cost = int(resp.headers.get("character-cost") or len(text))
-    r = json.load(resp)
+    return cost, json.load(resp)
+
+
+def _retake_last(ep, out_dir, old_lines, new_lines, tail, voice_id, model, mp3, aj, log_path, outro=None):
+    """앞 줄은 그대로이고 마지막 줄만 바뀌었으면 그 줄만 새로 만들어(확정 멘트면 저장된 음성, 크레딧 0)
+    기존 나레이션 뒤에 이어 붙인다. 자르는 자리 = 기존 마지막 줄 첫 글자 시작과 앞 글자 끝의 가운데."""
+    old = json.load(open(aj))
+    idx = len(" ".join(old_lines[:-1])) + 1                 # 기존 마지막 줄 첫 글자 위치
+    cut = round((old["character_end_times_seconds"][idx - 2] + old["character_start_times_seconds"][idx]) / 2, 3)
+    if outro:
+        return _splice_last(out_dir, mp3, old, idx, cut, outro["mp3"], outro["alignment"])
+    text = new_lines[-1] + tail
+    log, month = spend(len(text), log_path)
+    cost, r = _tts_call(ep, text, voice_id, model)
     part = f"{out_dir}/voice_last.mp3"
     open(part, "wb").write(base64.b64decode(r["audio_base64"]))
-    head = f"{out_dir}/voice_head.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-t", str(cut), "-af", "areverse,afade=t=in:d=0.02,areverse",
-         "-ar", "44100", "-ac", "1", head])
-    # 새로 만든 줄은 앞 줄들보다 크게 나오는 일이 있다(21편 약 +2.5dB, 마케터). 앞 12초 음량에 맞춘다.
-    ref = f"{out_dir}/voice_ref.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-ss", str(max(0, cut - 12)), "-i", head, "-ac", "1", ref])
-    match = max(-6.0, min(6.0, lufs(ref) - lufs(part)))
-    print(f"마지막 줄 음량 맞춤: {match:+.1f}dB")
-    run(["ffmpeg", "-y", "-v", "error", "-i", head, "-i", part, "-filter_complex",
-         "[0:a]aformat=sample_rates=44100:channel_layouts=mono[a];[1:a]aformat=sample_rates=44100:channel_layouts=mono,"
-         f"volume={match:.2f}dB[b];"
-         "[a][b]concat=n=2:v=0:a=1", "-c:a", "libmp3lame", "-b:a", "128k", mp3 + ".new.mp3"])
-    os.replace(mp3 + ".new.mp3", mp3)
-    na = r["alignment"]
-    al = {"characters": old["characters"][:idx] + na["characters"],
-          "character_start_times_seconds": old["character_start_times_seconds"][:idx]
-          + [t + cut for t in na["character_start_times_seconds"]],
-          "character_end_times_seconds": old["character_end_times_seconds"][:idx]
-          + [t + cut for t in na["character_end_times_seconds"]]}
-    json.dump(al, open(aj, "w"), ensure_ascii=False)
+    al = _splice_last(out_dir, mp3, old, idx, cut, part, r["alignment"])
     log[month]["credits"] += cost
     json.dump(log, open(log_path, "w"), ensure_ascii=False, indent=2)
-    print(f"마지막 줄만 다시 생성: {cost} 크레딧 (이번 달 {log[month]['credits']}/{MONTHLY_BUDGET}), {cut}초부터 교체")
+    print(f"마지막 줄만 다시 생성: {cost} 크레딧 (이번 달 {log[month]['credits']}/{MONTHLY_BUDGET})")
     return al
 
 
@@ -303,36 +336,36 @@ def tts(ep, out_dir, log_path):
         ok = json.loads(open(kf).read())
         if ok[:4] == [voice_id, model, ep.get("voice_settings"), tail] and len(ok[4]) == len(lines_sp) \
                 and ok[4][:-1] == lines_sp[:-1]:
-            al = _retake_last(ep, out_dir, ok[4], lines_sp, tail, voice_id, model, mp3, aj, log_path)
+            al = _retake_last(ep, out_dir, ok[4], lines_sp, tail, voice_id, model, mp3, aj, log_path,
+                              load_outro(ep, lines_sp[-1], voice_id, model, tail))
+            json.dump(al, open(aj, "w"), ensure_ascii=False)
             open(kf, "w").write(key)
             return mp3, al
     limit = ep.get("max_chars", MAX_CHARS_PER_VIDEO)   # 60초 미만을 지키는 안전선(약 450자)
     if len(text) > limit:
         sys.exit(f"대본이 {len(text)}자입니다. 1편당 {limit}자 이하로 줄여 주세요.")
-    text = text + tail
+    outro = load_outro(ep, lines_sp[-1], voice_id, model, tail)
+    # 확정 마지막 멘트가 있으면 그 줄은 만들지 않고(크레딧 0) 앞 줄만 만든 뒤 저장된 음성을 이어 붙인다
+    text = (" ".join(lines_sp[:-1]) if outro else text) + tail
     log, month = spend(len(text), log_path)
-    body = {"text": text, "model_id": model, "language_code": "ko"}
-    if ep.get("voice_settings"):
-        body["voice_settings"] = ep["voice_settings"]
-    req = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps"
-        "?output_format=mp3_44100_128",
-        data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json",
-                 # 클라우드 환경에선 프록시가 실제 키로 바꿔 넣는다. 로컬에선 환경변수 사용.
-                 "xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy")})
-    resp = urllib.request.urlopen(req, timeout=180)
-    cost = int(resp.headers.get("character-cost") or len(text))
-    r = json.load(resp)
+    cost, r = _tts_call(ep, text, voice_id, model)
     open(mp3, "wb").write(base64.b64decode(r["audio_base64"]))
-    json.dump(r["alignment"], open(aj, "w"), ensure_ascii=False)
+    al = r["alignment"]
+    if outro:
+        n = len(" ".join(lines_sp[:-1]))                   # 앞 줄 마지막 글자 다음(말줄임 꼬리는 버린다)
+        gap = ep.get("outro_gap", 0.3)                       # 앞 줄 끝과 마지막 멘트 사이 쉼(다른 문장 사이와 비슷하게)
+        lead = outro["alignment"]["character_start_times_seconds"][len(outro["spoken"]) - len(outro["text"])]
+        cut = round(al["character_end_times_seconds"][n - 1] + max(0.05, gap - lead), 3)
+        al = _splice_last(out_dir, mp3, al, n, cut, outro["mp3"],
+                          {k: [" "] + v if k == "characters" else [0.0] + v for k, v in outro["alignment"].items()})
+    json.dump(al, open(aj, "w"), ensure_ascii=False)
     open(kf, "w").write(key)
     log[month]["credits"] += cost
     log[month]["videos"] += 1
     json.dump(log, open(log_path, "w"), ensure_ascii=False, indent=2)
     print(f"나레이션 생성: {cost} 크레딧 (이번 달 {log[month]['credits']}/{MONTHLY_BUDGET}, "
-          f"{log[month]['videos']}편)")
-    return mp3, r["alignment"]
+          f"{log[month]['videos']}편)" + (" · 마지막 멘트는 저장된 음성 사용(0 크레딧)" if outro else ""))
+    return mp3, al
 
 
 def words_with_times(ep, align):
