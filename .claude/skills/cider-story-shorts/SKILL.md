@@ -39,7 +39,8 @@ description: '사이다 스토리(통쾌한 직장·일상 사연) 유튜브 쇼
 3. **제작**: `python3 -I SKILL/scripts/make_story.py WORK/episodes/NN_제목/episode.json` (나레이션 → STT 보정 → 편집 → BGM). 결과 `output` 파일과 `build/`.
 4. **점검**: `scripts/preview.py 영상 시트.png 12` 로 프레임 확인(제목·말풍선 넘침·자막 위치), 음량 `ffmpeg -af ebur128`, 마지막 소리 구간 RMS/무음, **완성 음성을 STT 로 다시 인식해 자막 시작 시간과 비교**(오차 0.15초 이내 목표), 60초 미만 확인.
 5. **업로드.txt**: `assets/upload_example.txt` 형식(제목, 설명+AI 표시, 해시태그, 고정 댓글).
-6. **보고**: 제목, 길이, 쓴 크레딧, 아쉬운 점, 다음 단계 질문 한 줄.
+6. **드라이브**: 저장소 맨 위 `DRIVE_SYNC.md` 대로 `G:\내 드라이브\사이다스토리\NN_제목\` 에 영상(24MB 이하)·`업로드.txt`·`검토.md` 를 저장한다.
+7. **보고**: 제목, 길이, 쓴 크레딧, 아쉬운 점, 다음 단계 질문 한 줄.
 
 ## 제작 다음: 마케터 검토
 제작이 끝나면 에피소드 폴더에 `review.json` 을 `{"status": "검토"}` 로 만들고, `shorts-marketer-review` 스킬로 검토를 넘긴다(마케터 스레드가 있으면 그 스레드에 에피소드 폴더 경로를 보낸다). 최종 완료 자료 전달(드라이브 업로드)은 검토 단계에서 한다. 관리 시트(`channels.json` 의 `management_sheet`) `회차` 탭에 이 편을 상태 `검토`로 한 줄 추가한다.
