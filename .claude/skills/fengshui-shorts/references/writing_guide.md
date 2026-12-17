@@ -2,6 +2,22 @@
 
 채널 주인과 여러 번 고쳐 가며 확정한 기준이다. 각 항목의 이유를 알면 새 주제에도 응용할 수 있다.
 
+
+## 0. 2026-12-17 채널 주인 지시 (아래 1~2절보다 우선)
+65세 이상 시청자가 보자마자 "어? 우리집인데?" 하게 만드는 것이 목표다.
+- **첫 문장:** "잠깐!"이나 "풍수에서~"로 시작하지 않고 바로 찌른다. 편마다 **체크형 ↔ 경고형**을 번갈아 쓴다(episode.json 에 `"hook_type"` 으로 적어 두고, 직전 편의 반대 유형을 쓴다).
+  - 체크형: "혹시 지금 집 [현관/옷장]에 이거 두셨나요?" (21편 장롱위: "혹시 지금, 안방 장롱 위에 이거 올려 두셨나요?")
+  - 경고형: "[현관]에 이거 하나 있으면, 들어오던 복도 막힙니다."
+  - 둘째 줄도 "풍수에서"로 열지 않는다. `voice_text` 는 `"[urgent] 첫 문장"`.
+- **초반 영상:** 서양 모델·화보·추상 배경(4508 고정 컷 포함)을 쓰지 않고 **한국형 아파트 실제 공간 클로즈업** 실사 이미지로 시작한다(첫 줄 3컷 몽타주 + 둘째 줄 1컷).
+  - 이미지 프롬프트 공식: **한국형 아파트 공간 + 주제 사물 클로즈업 + 문제 상황 + 자연광 실사**
+  - 예: "Realistic close-up photo inside an older Korean apartment master bedroom: the top of a tall brown wooden wardrobe piled up to the ceiling with bundled floral-pattern quilts…, beige Korean apartment wallpaper. Soft natural daylight from a side window, shot on a smartphone, natural colors, film grain. No people, no text, no letters, no logos."
+  - 한국 느낌을 내는 단어: ondol yellow linoleum floor, beige floral wallpaper, grey metal apartment front door, tiled entryway, floor sleeping mat (yo), sheer curtains.
+  - 생성: ElevenLabs `creative_generate_image`, 모델 `bytedance-seedream-5-lite`, `aspect_ratio 9:16`, 1장씩(장당 약 106 크레딧). PNG 를 `episodes/NN/img/` 에 받고 `ffmpeg -loop 1 -i x.png -t 8 -r 30 -vf scale=1080:1920,format=yuv420p x.mp4` 로 8초 클립을 만들어 `clip` 에 `"img/x.mp4@0"` 로 적는다(줌·플래시는 편집기가 넣는다).
+  - 21편은 팁 01~05·오늘 할 일 줄까지 10장을 만들었다(1,060 크레딧). 크레딧을 아끼려면 초반 4장만 만들고 나머지는 Pixabay.
+  - 실사처럼 보이므로 유튜브 업로드 때 "변경되거나 합성된 콘텐츠" 표시를 권한다고 보고한다.
+- 새 편에서 "잠깐!" 특별 자막은 자동으로 꺼진다(첫 단어가 "잠깐!"이 아니므로). 느낌표 효과음·zoomin·shake 는 그대로 둔다.
+
 ## 1. 대본 (episode.json 의 lines)
 
 ### 구조 (기본: 팁 5가지 + 이유, 14줄, 약 38~47초)
