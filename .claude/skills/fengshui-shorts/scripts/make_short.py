@@ -618,7 +618,8 @@ def checklist_events(ep, timing, end):
         fs = rf"\fs{FS}"
         maxw = 1080 - 80
     if preview:
-        coin = [timing[li] for li, l in enumerate(ep["lines"]) if "coin" in l.get("sfx", [])]
+        coin = [timing[li] for li, l in enumerate(ep["lines"])
+                if "coin" in l.get("sfx", []) and ep.get("checklist_coin_neutral", True)]   # false: 동전 장면에서도 직전 상태 유지(22편)
         return checklist_preview_events(labels, starts, last, end, Y0, DY, FS, int(540 - maxw / 2), coin)
     x = int(ep.get("checklist_x", 540 - maxw / 2))   # 숫자면 왼쪽 시작점 고정(오른쪽 좋아요 버튼 피하기, 22편: 50)
     for i, (txt, s0) in enumerate(zip(items, starts)):

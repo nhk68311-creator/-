@@ -154,5 +154,6 @@
         "pop"
       ]
     }
-  ]
+  ],
+  "checklist_coin_neutral": false
 }

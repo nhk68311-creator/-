@@ -69,12 +69,9 @@ Dialogue: 2,0:00:34.10,0:00:35.23,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t
 Dialogue: 2,0:00:35.23,0:00:36.10,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}구독해{\c&HFFFFFF&} 두시면,
 Dialogue: 2,0:00:36.10,0:00:36.70,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}하나씩{\c&HFFFFFF&}
 Dialogue: 2,0:00:36.70,0:00:37.81,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}알려 드릴게요.
-Dialogue: 4,0:00:06.33,0:00:12.58,Check,,0,0,0,,{\an4\pos(172,1375)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}{\fad(200,0)}1. 자석 전단지 떼기
-Dialogue: 4,0:00:06.33,0:00:12.58,Check,,0,0,0,,{\an4\pos(172,1485)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}2. 젖은 우산 접기
-Dialogue: 4,0:00:06.33,0:00:12.58,Check,,0,0,0,,{\an4\pos(172,1595)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}3. 재활용 봉투 치우기
-Dialogue: 4,0:00:12.58,0:00:16.67,Check,,0,0,0,,{\an4\pos(172,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 자석 전단지 떼기
-Dialogue: 4,0:00:12.58,0:00:16.67,Check,,0,0,0,,{\an4\pos(172,1485)\fs72\c&HFFFFFF&\bord7\shad6}2. 젖은 우산 접기
-Dialogue: 4,0:00:12.58,0:00:16.67,Check,,0,0,0,,{\an4\pos(172,1595)\fs72\c&HFFFFFF&\bord7\shad6}3. 재활용 봉투 치우기
+Dialogue: 4,0:00:06.33,0:00:16.67,Check,,0,0,0,,{\an4\pos(172,1375)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}{\fad(200,0)}1. 자석 전단지 떼기
+Dialogue: 4,0:00:06.33,0:00:16.67,Check,,0,0,0,,{\an4\pos(172,1485)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}2. 젖은 우산 접기
+Dialogue: 4,0:00:06.33,0:00:16.67,Check,,0,0,0,,{\an4\pos(172,1595)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}3. 재활용 봉투 치우기
 Dialogue: 4,0:00:16.67,0:00:22.98,Check,,0,0,0,,{\an4\pos(172,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 자석 전단지 떼기
 Dialogue: 4,0:00:16.67,0:00:22.98,Check,,0,0,0,,{\an4\pos(172,1485)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}2. 젖은 우산 접기
 Dialogue: 4,0:00:16.67,0:00:22.98,Check,,0,0,0,,{\an4\pos(172,1595)\fs72\c&HBEBEBE&\bord7\shad6}3. 재활용 봉투 치우기
