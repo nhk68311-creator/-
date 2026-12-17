@@ -263,8 +263,14 @@ def _retake_last(ep, out_dir, old_lines, new_lines, tail, voice_id, model, mp3, 
     head = f"{out_dir}/voice_head.wav"
     run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-t", str(cut), "-af", "areverse,afade=t=in:d=0.02,areverse",
          "-ar", "44100", "-ac", "1", head])
+    # 새로 만든 줄은 앞 줄들보다 크게 나오는 일이 있다(21편 약 +2.5dB, 마케터). 앞 12초 음량에 맞춘다.
+    ref = f"{out_dir}/voice_ref.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-ss", str(max(0, cut - 12)), "-i", head, "-ac", "1", ref])
+    match = max(-6.0, min(6.0, lufs(ref) - lufs(part)))
+    print(f"마지막 줄 음량 맞춤: {match:+.1f}dB")
     run(["ffmpeg", "-y", "-v", "error", "-i", head, "-i", part, "-filter_complex",
-         "[0:a]aformat=sample_rates=44100:channel_layouts=mono[a];[1:a]aformat=sample_rates=44100:channel_layouts=mono[b];"
+         "[0:a]aformat=sample_rates=44100:channel_layouts=mono[a];[1:a]aformat=sample_rates=44100:channel_layouts=mono,"
+         f"volume={match:.2f}dB[b];"
          "[a][b]concat=n=2:v=0:a=1", "-c:a", "libmp3lame", "-b:a", "128k", mp3 + ".new.mp3"])
     os.replace(mp3 + ".new.mp3", mp3)
     na = r["alignment"]
