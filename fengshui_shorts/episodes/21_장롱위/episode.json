@@ -6,9 +6,9 @@
   "intro_pad": 0.1,
   "hook_type": "체크형",
   "checklist": [
-    "빈 상자 버리기",
-    "보따리 풀어 두기",
-    "공구·가위 내리기"
+    "빈 상자",
+    "보따리",
+    "공구함"
   ],
   "lines": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "text": "첫 번째! 빈 상자와 쇼핑백은 버리세요.",
-      "clip": "img/t4_recycle.mp4",
+      "clip": "img/z1_pile_zoom.mp4",
       "highlight": [
         "빈",
         "쇼핑백은"
@@ -91,7 +91,7 @@
     },
     {
       "text": "꽁꽁 묶은 보따리는, 집 떠날 짐으로 본대요.",
-      "clip": "img/t3_quilt.mp4",
+      "clip": "img/z2_bojagi_zoom.mp4",
       "highlight": [
         "묶은",
         "떠날"
@@ -110,16 +110,17 @@
         "whoosh",
         "bell"
       ],
-      "start": 0
+      "start": 0,
+      "badge_dy": 180
     },
     {
       "text": "머리 위 날붙이는, 잠을 자꾸 깨운대요.",
-      "clip": "px151297",
+      "clip": "img/z3_yo_zoom.mp4",
       "highlight": [
         "날붙이는,",
         "깨운대요."
       ],
-      "start": 1.0
+      "start": 0
     },
     {
       "text": "오늘 집에 가시면, 장롱 위 상자 하나만 꼭 내려 보세요!",
@@ -149,5 +150,11 @@
         "pop"
       ]
     }
+  ],
+  "raw_cut": [
+    [
+      5.0,
+      5.58
+    ]
   ]
 }

@@ -428,6 +428,24 @@ def cut_points(sentences, iv, env, total):
     return [tuple(x) for x in out]
 
 
+def cut_raw(raw, cuts, out_dir):
+    """"raw_cut": [[시작초, 끝초], ...] 원본 나레이션에서 그 구간을 빼고 잇는다.
+    자른 소리로 음성 인식을 다시 해 자막 시간을 맞추도록 build/cut/ 에 따로 캐시한다."""
+    d = f"{out_dir}/cut"
+    os.makedirs(d, exist_ok=True)
+    key = open(f"{out_dir}/voice_key.txt").read() + json.dumps(cuts)
+    open(f"{d}/voice_key.txt", "w").write(key)
+    keep, t = [], 0.0
+    for a, b in sorted(cuts):
+        keep.append((t, a)); t = b
+    keep.append((t, duration(raw)))
+    sel = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in keep)
+    out = f"{d}/voice_raw_cut.mp3"
+    run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", f"aselect='{sel}',asetpts=N/SR/TB",
+         "-c:a", "libmp3lame", "-q:a", "2", out])
+    return out, d
+
+
 def tighten(raw, words, out_dir, gap, speed):
     """문장별로 잘라 쉼을 gap 초로 맞춰 다시 잇고, 단어 시간도 새 타임라인으로 옮긴다."""
     parts, timing, new_words, t = [], [], [], 0.0
@@ -464,21 +482,38 @@ def ass_time(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
+_AUX = ("보", "봐", "본", "볼", "드리", "드릴", "드려", "드립", "두", "둬", "둔", "둘", "주", "줘", "준", "줄", "놓", "놔", "낸", "내", "버리", "버려", "버린")
+_CONNECT = tuple("아어여려워와해러봐줘둬놔내")
+
+
+def _attach(prev, w):
+    """w 를 앞 어절(prev)과 한 덩어리로 붙여야 하면 True.
+    - 한 글자 꾸밈말은 뒤와 묶기("두 번", "꼭 내려", "아직 더 있습니다")
+    - 명사+위("장롱 위에", "머리 위")
+    - 본용언+보조용언("내려 보세요", "알려 드릴게요", "올려 두셨나요", "풀어 두세요")"""
+    pw = prev[0]
+    if re.search(r"[.!?,]$", pw):
+        return False
+    if len(pw) == 1:
+        return True
+    if re.match(r"위(에|에서|는|엔|의|로)?[.!?,]?$", w[0]):
+        return True
+    return pw.endswith(_CONNECT) and w[0].startswith(_AUX)
+
+
 def chunks(ws, max_chars=8):
-    """어절을 1~2개씩 묶어 화면에 짧게 띄울 덩어리로 만든다.
-    자막은 띄어쓰기(어절) 단위로만 나눈다. 한 글자 어절("두 번", "장롱 위", "아직 더", "꼭 내려")은
-    뒤 어절과 한 덩어리로 묶어서 "두 / 번" 처럼 말이 중간에 끊겨 보이지 않게 한다(채널 주인 지적, 2026-12-17)."""
-    units, cur = [], []
-    for w in ws:                      # 1) 한 글자 어절은 다음 어절과 붙여 한 단위로
-        cur.append(w)
-        if len(w[0]) == 1 and not re.search(r"[.!?,]$", w[0]):
-            continue
-        units.append(cur); cur = []
-    if cur:
-        units.append(cur)
+    """어절을 화면에 짧게 띄울 덩어리로 묶는다. 자막은 띄어쓰기(어절) 단위로만 나누고,
+    뜻이 붙어 있는 어절(한 글자 꾸밈말, 명사+위, 본용언+보조용언)은 절대 갈라 놓지 않는다
+    (채널 주인·마케터 지적, 2026-12-17). 단위는 최대 2개, 약 8자까지 묶고 문장부호에서 끊는다."""
+    units = []
+    for w in ws:
+        if units and _attach(units[-1][-1], w):
+            units[-1].append(w)
+        else:
+            units.append([w])
     out, cur, k = [], [], 0
-    for u in units:                   # 2) 단위를 최대 2개, 약 8자까지 묶고 문장부호에서 끊는다
-        n = len("".join(x[0] for x in cur + u))
+    for u in units:
+        n = len(re.sub(r"[.!?,·]", "", "".join(x[0] for x in cur + u)))   # 문장부호는 글자 수에서 뺀다
         if cur and (n > max_chars or k >= 2):
             out.append(cur); cur, k = [], 0
         cur += u; k += 1
@@ -561,7 +596,7 @@ def make_ass(ep, timing, words, end, path):
         alert = None
         if li == 0 and ep.get("alert_word", True) and len(ws) > 1 and ws[0][0].startswith("잠깐"):
             alert, ws = ws[0], ws[1:]          # "잠깐!"은 따로 크고 눈에 띄게(후킹)
-        cs = chunks(ws)
+        cs = chunks(ws, ep.get("sub_max_chars", 7))   # 7자: 오른쪽 좋아요·댓글 버튼에 덜 가리게
         if alert:
             a0 = max(0.0, alert[1] - 0.05)
             a1 = max(a0 + 0.6, (cs[0][0][1] - 0.05) if cs else alert[2] + 0.5)
@@ -585,16 +620,17 @@ def make_ass(ep, timing, words, end, path):
         if line.get("badge"):
             s, e = timing[li][0], timing[li][1] + 0.1
             b = line["badge"]
+            dy = line.get("badge_dy", 0)      # 사진 속 핵심 사물이 번호에 가리면 아래(+)로 내린다
             # 번호: 배경 없이 잘난체 노란 큰 숫자. 위에서 떨어지며 흰색→노란색으로 번쩍,
             # 살짝 튕긴 뒤 좌우로 한 번 흔들린다. 위에 작은 'POINT' 라벨이 뒤따라 나온다.
             ev.append(f"Dialogue: 3,{ass_time(s)},{ass_time(e)},Badge,,0,0,0,,"
-                      r"{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&"
+                      rf"{{\an5\move(540,{560+dy},540,{770+dy},0,220)\fad(0,150)\c&HFFFFFF&"
                       r"\fscx150\fscy150\frz-20"
                       r"\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)"
                       r"\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)"
                       r"\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}" + b)
             ev.append(f"Dialogue: 3,{ass_time(s + 0.18)},{ass_time(e)},BadgeLabel,,0,0,0,,"
-                      r"{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60"
+                      rf"{{\an5\pos(540,{600+dy})\fad(80,150)\fscx60\fscy60"
                       r"\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT")
     ev += checklist_events(ep, timing, end)
     hook = ep.get("hook_title")
@@ -694,9 +730,12 @@ def render(ep, ep_dir, cache, fonts):
     out_dir = f"{ep_dir}/build"
     os.makedirs(out_dir, exist_ok=True)
     raw, align = tts(ep, out_dir, os.path.join(os.path.dirname(cache), "credits_log.json"))
+    stt_dir = out_dir
+    if ep.get("raw_cut"):      # TTS 가 단어를 두 번 읽는 등 군더더기를 낸 구간을 원본에서 잘라 낸다(크레딧 0)
+        raw, stt_dir = cut_raw(raw, ep["raw_cut"], out_dir)
     base_words = words_with_times(ep, align)
     try:
-        base_words = refine_with_stt(base_words, stt_words(raw, out_dir))
+        base_words = refine_with_stt(base_words, stt_words(raw, stt_dir))
     except Exception as e:      # 음성 인식이 안 되면 TTS 타이밍을 그대로 쓴다
         print("경고: 음성 인식 보정 실패, TTS 타이밍 사용:", e)
     voice, timing, words = tighten(raw, base_words, out_dir,

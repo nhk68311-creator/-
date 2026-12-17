@@ -324,21 +324,38 @@ def ass_time(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
+_AUX = ("보", "봐", "본", "볼", "드리", "드릴", "드려", "드립", "두", "둬", "둔", "둘", "주", "줘", "준", "줄", "놓", "놔", "낸", "내", "버리", "버려", "버린")
+_CONNECT = tuple("아어여려워와해러봐줘둬놔내")
+
+
+def _attach(prev, w):
+    """w 를 앞 어절(prev)과 한 덩어리로 붙여야 하면 True.
+    - 한 글자 꾸밈말은 뒤와 묶기("두 번", "꼭 내려", "아직 더 있습니다")
+    - 명사+위("장롱 위에", "머리 위")
+    - 본용언+보조용언("내려 보세요", "알려 드릴게요", "올려 두셨나요", "풀어 두세요")"""
+    pw = prev[0]
+    if re.search(r"[.!?,]$", pw):
+        return False
+    if len(pw) == 1:
+        return True
+    if re.match(r"위(에|에서|는|엔|의|로)?[.!?,]?$", w[0]):
+        return True
+    return pw.endswith(_CONNECT) and w[0].startswith(_AUX)
+
+
 def chunks(ws, max_chars=8):
-    """어절을 1~2개씩 묶어 화면에 짧게 띄울 덩어리로 만든다.
-    자막은 띄어쓰기(어절) 단위로만 나눈다. 한 글자 어절("두 번", "장롱 위", "아직 더", "꼭 내려")은
-    뒤 어절과 한 덩어리로 묶어서 "두 / 번" 처럼 말이 중간에 끊겨 보이지 않게 한다(채널 주인 지적, 2026-12-17)."""
-    units, cur = [], []
-    for w in ws:                      # 1) 한 글자 어절은 다음 어절과 붙여 한 단위로
-        cur.append(w)
-        if len(w[0]) == 1 and not re.search(r"[.!?,]$", w[0]):
-            continue
-        units.append(cur); cur = []
-    if cur:
-        units.append(cur)
+    """어절을 화면에 짧게 띄울 덩어리로 묶는다. 자막은 띄어쓰기(어절) 단위로만 나누고,
+    뜻이 붙어 있는 어절(한 글자 꾸밈말, 명사+위, 본용언+보조용언)은 절대 갈라 놓지 않는다
+    (채널 주인·마케터 지적, 2026-12-17). 단위는 최대 2개, 약 8자까지 묶고 문장부호에서 끊는다."""
+    units = []
+    for w in ws:
+        if units and _attach(units[-1][-1], w):
+            units[-1].append(w)
+        else:
+            units.append([w])
     out, cur, k = [], [], 0
-    for u in units:                   # 2) 단위를 최대 2개, 약 8자까지 묶고 문장부호에서 끊는다
-        n = len("".join(x[0] for x in cur + u))
+    for u in units:
+        n = len(re.sub(r"[.!?,·]", "", "".join(x[0] for x in cur + u)))   # 문장부호는 글자 수에서 뺀다
         if cur and (n > max_chars or k >= 2):
             out.append(cur); cur, k = [], 0
         cur += u; k += 1
