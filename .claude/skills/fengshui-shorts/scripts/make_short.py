@@ -563,6 +563,7 @@ def checklist_events(ep, timing, end):
         Y0, DY, FS = 1355, 88, 72
     Y0 = ep.get("checklist_y0", Y0)         # 나레이션 자막과 간격을 더 띄우려면 키운다(21편: 1375)
     DY = ep.get("checklist_dy", DY)
+    FS = ep.get("checklist_fs", FS)         # 행동까지 쓴 긴 줄(22편)은 글자를 조금 줄인다
     fs = rf"\fs{FS}"
     # 덩어리 전체는 화면 가운데, 글자는 왼쪽 정렬: 가장 긴 줄 너비를 재서 왼쪽 시작점을 정한다
     if ep.get("checklist_num") == "1.":     # "1. 빈 상자" 꼴(21편, 채널 주인 요청). 기본은 "01  빈 상자"
@@ -583,7 +584,7 @@ def checklist_events(ep, timing, end):
         FS = int(FS * (1080 - 80) / maxw)
         fs = rf"\fs{FS}"
         maxw = 1080 - 80
-    x = int(540 - maxw / 2)
+    x = int(ep.get("checklist_x", 540 - maxw / 2))   # 숫자면 왼쪽 시작점 고정(오른쪽 좋아요 버튼 피하기, 22편: 50)
     for i, (txt, s0) in enumerate(zip(items, starts)):
         y = Y0 + DY * i
         label = labels[i]
@@ -694,7 +695,7 @@ def shot_filter(i, d, line, t0=0.0):
             amp = line.get("shake_amp", 12)   # 흔들림 세기(px). 가볍게는 6
             f += (f",pad={W+40}:{H+40}:20:20,"
                   f"crop={W}:{H}:x='20+{amp}*if({on},sin(t*53),0)':y='20+{amp}*if({on},cos(t*47),0)'")
-    if i > 0:
+    if i > 0 and line.get("cut_flash", True):   # 같은 사진의 다른 구도로 넘어갈 땐 false(팁 설명 중 번쩍임 방지, 22편 마케터)
         f += ",fade=t=in:st=0:d=0.10:color=white"
     elif line.get("flash"):      # 첫 컷: 효과음과 함께 흰색에서 번쩍 밝아지며 시작(흔들림 대신)
         f += ",fade=t=in:st=0:d=0.30:color=white"
