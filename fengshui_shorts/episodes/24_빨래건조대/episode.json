@@ -1,0 +1,162 @@
+{
+  "hook_title": "거실에 이거 두면\\N복이 눅눅해집니다",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "빨래건조대_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "경고형",
+  "checklist": [
+    "마른 빨래 걷기",
+    "현관 앞 건조대 옮기기",
+    "구멍 난 양말 버리기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "댓글로 번호만 남겨 주세요!",
+  "lines": [
+    {
+      "text": "거실에 이거 하나 있으면, 들어오던 복도 눅눅해집니다.",
+      "voice_text": "[urgent] 거실에 이거 하나 있으면, 들어오던 복도 눅눅해집니다.",
+      "clip": [
+        "img/a1.mp4@0",
+        "img/a3.mp4@0",
+        "img/a2.mp4@0"
+      ],
+      "highlight": [
+        "이거",
+        "눅눅해집니다."
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": true,
+      "shake": 0.5,
+      "shake_amp": 6
+    },
+    {
+      "text": "거실은, 집안 기운이 머무는 자리래요.",
+      "clip": "img/a4.mp4",
+      "highlight": [
+        "기운이",
+        "머무는"
+      ],
+      "start": 0
+    },
+    {
+      "text": "첫 번째! 다 마른 빨래는 바로 걷으세요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "마른",
+        "걷으세요."
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "걸어 둔 채 꺼내 입으면, 집이 잠깐 머무는 곳이 된대요.",
+      "clip": "img/p1.mp4",
+      "highlight": [
+        "잠깐",
+        "머무는"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "잠깐! 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[shouts] 잠깐! [calls out] 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "잠깐!",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 건조대는 현관 정면에 두지 마세요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "현관",
+        "정면에"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "문 열자마자 빨래가 막으면, 복이 돌아간대요.",
+      "clip": "img/p2.mp4",
+      "highlight": [
+        "막으면,",
+        "돌아간대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 구멍 난 양말은 널지 말고 버리세요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "구멍",
+        "버리세요."
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "구멍 난 자리로, 들어온 돈이 샌대요.",
+      "clip": "img/p3.mp4",
+      "highlight": [
+        "돈이",
+        "샌대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 집에 가시면, 마른 빨래 하나만 꼭 걷어 보세요!",
+      "clip": "img/p4.mp4",
+      "highlight": [
+        "오늘",
+        "하나만",
+        "꼭"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px74888",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}

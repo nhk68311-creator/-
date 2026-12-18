@@ -1,0 +1,85 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Word,Black Han Sans,132,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,10,5,5,60,60,0,1
+Style: Alert,Jalnan Gothic,250,&H00303BFF,&H00FFFFFF,&H00FFFFFF,&HC8000000,0,0,0,0,100,100,0,0,1,22,12,5,40,40,0,1
+Style: Badge,Jalnan Gothic,240,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,14,10,5,40,40,0,1
+Style: BadgeLabel,Jalnan Gothic,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,4,0,1,8,6,5,40,40,0,1
+Style: Check,Jalnan Gothic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,9,6,5,40,40,0,1
+Style: TitleTop,Jalnan Gothic,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,8,6,8,40,40,0,1
+Style: TitleMain,Jalnan Gothic,124,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,11,8,8,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.17,0:00:00.83,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}거실에 {\c&H00E5FF&}이거{\c&HFFFFFF&}
+Dialogue: 2,0:00:00.83,0:00:01.67,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}하나 있으면,
+Dialogue: 2,0:00:01.67,0:00:02.69,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}들어오던 복도
+Dialogue: 2,0:00:02.69,0:00:03.76,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}눅눅해집니다.{\c&HFFFFFF&}
+Dialogue: 2,0:00:03.80,0:00:04.46,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}거실은,
+Dialogue: 2,0:00:04.46,0:00:05.26,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}집안 {\c&H00E5FF&}기운이{\c&HFFFFFF&}
+Dialogue: 2,0:00:05.26,0:00:06.43,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}머무는{\c&HFFFFFF&} 자리래요.
+Dialogue: 2,0:00:06.50,0:00:07.18,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}첫 번째!
+Dialogue: 2,0:00:07.18,0:00:08.33,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}다 {\c&H00E5FF&}마른{\c&HFFFFFF&} 빨래는
+Dialogue: 2,0:00:08.33,0:00:09.45,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}바로 {\c&H00E5FF&}걷으세요.{\c&HFFFFFF&}
+Dialogue: 3,0:00:06.38,0:00:09.40,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}01
+Dialogue: 3,0:00:06.56,0:00:09.40,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:09.31,0:00:10.50,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}걸어 둔 채 꺼내
+Dialogue: 2,0:00:10.50,0:00:11.18,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}입으면,
+Dialogue: 2,0:00:11.18,0:00:12.20,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}집이 {\c&H00E5FF&}잠깐{\c&HFFFFFF&}
+Dialogue: 2,0:00:12.20,0:00:12.83,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}머무는{\c&HFFFFFF&} 곳이
+Dialogue: 2,0:00:12.83,0:00:13.58,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}된대요.
+Dialogue: 2,0:00:13.67,0:00:14.22,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}잠깐!{\c&HFFFFFF&}
+Dialogue: 2,0:00:14.22,0:00:14.89,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}황금{\c&HFFFFFF&} {\c&H00E5FF&}동전{\c&HFFFFFF&}
+Dialogue: 2,0:00:14.89,0:00:15.85,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번 터치하면,
+Dialogue: 2,0:00:15.85,0:00:16.74,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}저에게 많은
+Dialogue: 2,0:00:16.74,0:00:17.69,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}도움이{\c&HFFFFFF&} 됩니다!
+Dialogue: 2,0:00:17.69,0:00:18.45,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번째!
+Dialogue: 2,0:00:18.45,0:00:19.60,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}건조대는 {\c&H00E5FF&}현관{\c&HFFFFFF&}
+Dialogue: 2,0:00:19.60,0:00:20.02,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}정면에{\c&HFFFFFF&}
+Dialogue: 2,0:00:20.02,0:00:20.89,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두지 마세요.
+Dialogue: 3,0:00:17.64,0:00:20.84,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}02
+Dialogue: 3,0:00:17.82,0:00:20.84,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:21.03,0:00:21.86,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}문 열자마자
+Dialogue: 2,0:00:21.86,0:00:23.05,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}빨래가 {\c&H00E5FF&}막으면,{\c&HFFFFFF&}
+Dialogue: 2,0:00:23.05,0:00:24.34,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}복이 {\c&H00E5FF&}돌아간대요.{\c&HFFFFFF&}
+Dialogue: 2,0:00:24.40,0:00:25.08,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}세 번째!
+Dialogue: 2,0:00:25.08,0:00:26.25,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}구멍{\c&HFFFFFF&} 난 양말은
+Dialogue: 2,0:00:26.25,0:00:27.21,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}널지 말고
+Dialogue: 2,0:00:27.21,0:00:27.89,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}버리세요.{\c&HFFFFFF&}
+Dialogue: 3,0:00:24.29,0:00:27.84,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}03
+Dialogue: 3,0:00:24.47,0:00:27.84,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:27.89,0:00:28.96,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}구멍 난 자리로,
+Dialogue: 2,0:00:28.96,0:00:29.91,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}들어온 {\c&H00E5FF&}돈이{\c&HFFFFFF&}
+Dialogue: 2,0:00:29.91,0:00:30.50,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}샌대요.{\c&HFFFFFF&}
+Dialogue: 2,0:00:30.53,0:00:31.12,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}오늘{\c&HFFFFFF&} 집에
+Dialogue: 2,0:00:31.12,0:00:31.79,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}가시면,
+Dialogue: 2,0:00:31.79,0:00:32.29,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}마른 빨래
+Dialogue: 2,0:00:32.29,0:00:33.01,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}하나만{\c&HFFFFFF&}
+Dialogue: 2,0:00:33.01,0:00:34.18,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}꼭{\c&HFFFFFF&} 걷어 보세요!
+Dialogue: 2,0:00:34.19,0:00:34.91,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}우리 집에
+Dialogue: 2,0:00:34.91,0:00:35.86,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}복{\c&HFFFFFF&} 막는 자리!
+Dialogue: 2,0:00:35.86,0:00:37.04,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}아직{\c&HFFFFFF&} 더 있습니다!
+Dialogue: 2,0:00:37.04,0:00:37.77,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}구독하시고,{\c&HFFFFFF&}
+Dialogue: 2,0:00:37.77,0:00:38.32,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}다음 풍수
+Dialogue: 2,0:00:38.32,0:00:38.88,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}꿀팁도{\c&HFFFFFF&}
+Dialogue: 2,0:00:38.88,0:00:40.10,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}놓치지 마세요!
+Dialogue: 4,0:00:06.38,0:00:17.64,Check,,0,0,0,,{\an4\pos(112,1375)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}{\fad(200,0)}1. 마른 빨래 걷기
+Dialogue: 4,0:00:06.38,0:00:17.64,Check,,0,0,0,,{\an4\pos(112,1485)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}2. 현관 앞 건조대 옮기기
+Dialogue: 4,0:00:06.38,0:00:17.64,Check,,0,0,0,,{\an4\pos(112,1595)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}3. 구멍 난 양말 버리기
+Dialogue: 4,0:00:17.64,0:00:24.29,Check,,0,0,0,,{\an4\pos(112,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 마른 빨래 걷기
+Dialogue: 4,0:00:17.64,0:00:24.29,Check,,0,0,0,,{\an4\pos(112,1485)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}2. 현관 앞 건조대 옮기기
+Dialogue: 4,0:00:17.64,0:00:24.29,Check,,0,0,0,,{\an4\pos(112,1595)\fs72\c&HBEBEBE&\bord7\shad6}3. 구멍 난 양말 버리기
+Dialogue: 4,0:00:24.29,0:00:34.13,Check,,0,0,0,,{\an4\pos(112,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 마른 빨래 걷기
+Dialogue: 4,0:00:24.29,0:00:34.13,Check,,0,0,0,,{\an4\pos(112,1485)\fs72\c&HFFFFFF&\bord7\shad6}2. 현관 앞 건조대 옮기기
+Dialogue: 4,0:00:24.29,0:00:34.13,Check,,0,0,0,,{\an4\pos(112,1595)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}3. 구멍 난 양말 버리기
+Dialogue: 4,0:00:34.13,0:00:40.75,Check,,0,0,0,,{\an4\pos(112,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 마른 빨래 걷기
+Dialogue: 4,0:00:34.13,0:00:40.75,Check,,0,0,0,,{\an4\pos(112,1485)\fs72\c&HFFFFFF&\bord7\shad6}2. 현관 앞 건조대 옮기기
+Dialogue: 4,0:00:34.13,0:00:40.75,Check,,0,0,0,,{\an4\pos(112,1595)\fs72\c&HFFFFFF&\bord7\shad6}3. 구멍 난 양말 버리기
+Dialogue: 3,0:00:34.43,0:00:40.75,BadgeLabel,,0,0,0,,{\an5\pos(540,760)\fad(200,0)\fscx60\fscy60\t(0,180,\fscx112\fscy112)\t(180,300,\fscx100\fscy100)}댓글로 번호만 남겨 주세요!
+Dialogue: 1,0:00:00.00,0:00:40.75,TitleTop,,0,0,0,,{\an8\move(540,120,540,190,0,260)\fad(200,0)}거실에 이거 두면
+Dialogue: 1,0:00:00.12,0:00:40.75,TitleMain,,0,0,0,,{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)\fs103\t(2000,2150,\fscx109\fscy109)\t(2150,2320,\fscx100\fscy100)\t(4000,4150,\fscx109\fscy109)\t(4150,4320,\fscx100\fscy100)\t(6000,6150,\fscx109\fscy109)\t(6150,6320,\fscx100\fscy100)\t(8000,8150,\fscx109\fscy109)\t(8150,8320,\fscx100\fscy100)\t(10000,10150,\fscx109\fscy109)\t(10150,10320,\fscx100\fscy100)\t(12000,12150,\fscx109\fscy109)\t(12150,12320,\fscx100\fscy100)\t(14000,14150,\fscx109\fscy109)\t(14150,14320,\fscx100\fscy100)\t(16000,16150,\fscx109\fscy109)\t(16150,16320,\fscx100\fscy100)\t(18000,18150,\fscx109\fscy109)\t(18150,18320,\fscx100\fscy100)\t(20000,20150,\fscx109\fscy109)\t(20150,20320,\fscx100\fscy100)\t(22000,22150,\fscx109\fscy109)\t(22150,22320,\fscx100\fscy100)\t(24000,24150,\fscx109\fscy109)\t(24150,24320,\fscx100\fscy100)\t(26000,26150,\fscx109\fscy109)\t(26150,26320,\fscx100\fscy100)\t(28000,28150,\fscx109\fscy109)\t(28150,28320,\fscx100\fscy100)\t(30000,30150,\fscx109\fscy109)\t(30150,30320,\fscx100\fscy100)\t(32000,32150,\fscx109\fscy109)\t(32150,32320,\fscx100\fscy100)\t(34000,34150,\fscx109\fscy109)\t(34150,34320,\fscx100\fscy100)\t(36000,36150,\fscx109\fscy109)\t(36150,36320,\fscx100\fscy100)\t(38000,38150,\fscx109\fscy109)\t(38150,38320,\fscx100\fscy100)\t(40000,40150,\fscx109\fscy109)\t(40150,40320,\fscx100\fscy100)}복이 눅눅해집니다

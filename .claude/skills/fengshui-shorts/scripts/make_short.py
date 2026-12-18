@@ -779,6 +779,13 @@ def make_ass(ep, timing, words, end, path):
                       rf"{{\an5\pos(540,{600+dy})\fad(80,150)\fscx60\fscy60"
                       r"\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT")
     ev += checklist_events(ep, timing, end)
+    # 마지막 장면 댓글 유도 한 줄(음성 없음, 2026-12-18 채널 주인: 23편부터 시험). 화면 가운데 위쪽, 흰 글자.
+    cap = ep.get("outro_caption")
+    if cap and timing:
+        s = timing[-1][0]
+        ev.append(f"Dialogue: 3,{ass_time(s + 0.3)},{ass_time(end)},BadgeLabel,,0,0,0,,"
+                  rf"{{\an5\pos(540,{ep.get('outro_caption_y', 760)})\fad(200,0)\fscx60\fscy60"
+                  r"\t(0,180,\fscx112\fscy112)\t(180,300,\fscx100\fscy100)}" + cap)
     hook = ep.get("hook_title")
     if hook:
         ev += title_events(hook, end)

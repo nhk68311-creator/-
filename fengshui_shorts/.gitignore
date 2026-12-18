@@ -5,3 +5,4 @@ episodes/*/candidates/
 episodes/*/build/no_bgm.mp4
 episodes/*/img/*.png
 episodes/*/*_shorts.mp4
+episodes/*/img/*_old.png
