@@ -14,7 +14,7 @@
   "checklist_y0": 1375,
   "checklist_dy": 110,
   "checklist_coin_neutral": false,
-  "outro_caption": "댓글로 번호만 남겨 주세요!",
+  "outro_caption": "우리 집은 몇 번?\\N댓글로 번호만\\N남겨 주세요!",
   "lines": [
     {
       "text": "거실에 이거 하나 있으면, 들어오던 복도 눅눅해집니다.",
@@ -66,7 +66,10 @@
         "머무는"
       ],
       "start": 0,
-      "cut_flash": false
+      "cut_flash": false,
+      "sub_break_before": [
+        "꺼내"
+      ]
     },
     {
       "text": "잠깐! 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",

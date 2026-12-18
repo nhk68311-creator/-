@@ -742,7 +742,13 @@ def make_ass(ep, timing, words, end, path):
         alert = None
         if li == 0 and ep.get("alert_word", True) and len(ws) > 1 and ws[0][0].startswith("잠깐"):
             alert, ws = ws[0], ws[1:]          # "잠깐!"은 따로 크고 눈에 띄게(후킹)
-        cs = chunks(ws, ep.get("sub_max_chars", 7))   # 7자: 오른쪽 좋아요·댓글 버튼에 덜 가리게
+        # "sub_break_before": ["꺼내"] → 그 단어 앞에서 자막을 끊는다(한 덩어리로 읽히는 말을 붙여 두려고, 24편 마케터)
+        brk, segs = set(line.get("sub_break_before", [])), [[]]
+        for w in ws:
+            if segs[-1] and w[0] in brk:
+                segs.append([])
+            segs[-1].append(w)
+        cs = [c for sg in segs for c in chunks(sg, ep.get("sub_max_chars", 7))]   # 7자: 오른쪽 좋아요·댓글 버튼에 덜 가리게
         if alert:
             a0 = max(0.0, alert[1] - 0.05)
             a1 = max(a0 + 0.6, (cs[0][0][1] - 0.05) if cs else alert[2] + 0.5)
@@ -783,9 +789,13 @@ def make_ass(ep, timing, words, end, path):
     cap = ep.get("outro_caption")
     if cap and timing:
         s = timing[-1][0]
+        # 나레이션 자막(132)의 약 75% 크기, 두 줄이면 첫 줄은 노란색(23·24편 마케터: 어르신이 놓치지 않게)
+        lines_c = cap.split(r"\N")
+        if len(lines_c) > 1:
+            cap = YEL + lines_c[0] + WHT + r"\N" + r"\N".join(lines_c[1:])
         ev.append(f"Dialogue: 3,{ass_time(s + 0.3)},{ass_time(end)},BadgeLabel,,0,0,0,,"
-                  rf"{{\an5\pos(540,{ep.get('outro_caption_y', 760)})\fad(200,0)\fscx60\fscy60"
-                  r"\t(0,180,\fscx112\fscy112)\t(180,300,\fscx100\fscy100)}" + cap)
+                  rf"{{\an5\pos(540,{ep.get('outro_caption_y', 720)})\fnBlack Han Sans\fs{ep.get('outro_caption_fs', 100)}\fsp0\bord10\shad5\fad(200,0)\fscx60\fscy60"
+                  r"\t(0,180,\fscx110\fscy110)\t(180,300,\fscx100\fscy100)}" + cap)
     hook = ep.get("hook_title")
     if hook:
         ev += title_events(hook, end)
