@@ -1,0 +1,165 @@
+{
+  "hook_title": "머리맡에 이거 두면\\N복이 달아납니다",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "머리맡_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "경고형",
+  "checklist": [
+    "휴대폰 충전 멀리",
+    "벗은 옷 걸어 두기",
+    "쓰레기통 멀리 두기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "우리 집은 몇 번?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "머리맡에 이거 하나 있으면, 밤새 들어온 복도 달아납니다.",
+      "voice_text": "[urgent] 머리맡에 이거 하나 있으면, 밤새 들어온 복도 달아납니다.",
+      "clip": [
+        "img/a1.mp4@0",
+        "img/a2.mp4@0",
+        "img/a3.mp4@0"
+      ],
+      "highlight": [
+        "이거",
+        "달아납니다."
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": true,
+      "shake": 0.5,
+      "shake_amp": 6
+    },
+    {
+      "text": "머리맡은, 잠든 동안 기운을 채우는 자리래요.",
+      "clip": "img/a4.mp4",
+      "highlight": [
+        "잠든",
+        "채우는"
+      ],
+      "start": 0
+    },
+    {
+      "text": "첫 번째! 휴대폰 충전은 머리맡에서 하지 마세요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "휴대폰",
+        "충전은"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "밤새 깜빡이는 불빛이, 잠든 기운을 깨운대요.",
+      "clip": "img/p1.mp4",
+      "highlight": [
+        "깜빡이는",
+        "깨운대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "잠깐! 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[shouts] 잠깐! [calls out] 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "잠깐!",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 침대에 벗어 둔 옷은 걸어 두세요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "벗어",
+        "걸어"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "벗어 둔 옷 더미는, 하루 피로를 안고 잔대요.",
+      "clip": "img/p2.mp4",
+      "highlight": [
+        "피로를",
+        "안고"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 머리맡 쓰레기통은 멀리 두세요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "쓰레기통은",
+        "멀리"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0,
+      "sub_break_before": [
+        "멀리"
+      ]
+    },
+    {
+      "text": "머리 가까운 쓰레기는, 꿈자리까지 어지럽힌대요.",
+      "clip": "img/p3.mp4",
+      "highlight": [
+        "꿈자리까지",
+        "어지럽힌대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 집에 가시면, 휴대폰 하나만 꼭 멀리 두고 주무세요!",
+      "clip": "img/t1.mp4",
+      "highlight": [
+        "오늘",
+        "하나만",
+        "꼭"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px135658",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}

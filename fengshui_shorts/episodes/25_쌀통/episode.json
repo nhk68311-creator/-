@@ -1,0 +1,172 @@
+{
+  "hook_title": "싱크대 밑 이거 두면\\N먹을 복이 샙니다",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "쌀통_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "체크형",
+  "checklist": [
+    "싱크대 밑 쌀통 옮기기",
+    "바닥 보이기 전 채우기",
+    "묵은 쌀 먼저 비우기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "우리 집은 몇 번?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "혹시 지금, 싱크대 밑에 이거 넣어 두셨나요?",
+      "voice_text": "[urgent] 혹시 지금, 싱크대 밑에 이거 넣어 두셨나요?",
+      "clip": [
+        "img/a1.mp4@0",
+        "img/a2.mp4@0",
+        "img/a3.mp4@0"
+      ],
+      "highlight": [
+        "이거",
+        "두셨나요?"
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": true,
+      "shake": 0.5,
+      "shake_amp": 6
+    },
+    {
+      "text": "쌀통은, 집안 먹을 복을 담는 곳이래요.",
+      "clip": "img/a4.mp4",
+      "highlight": [
+        "쌀통은,",
+        "먹을"
+      ],
+      "start": 0
+    },
+    {
+      "text": "첫 번째! 쌀통은 싱크대 밑에 두지 마세요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "싱크대",
+        "밑에"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0,
+      "sub_break_before": [
+        "싱크대",
+        "두지"
+      ]
+    },
+    {
+      "text": "물 내려가는 자리에선, 먹을 복도 쓸려 간대요.",
+      "clip": "img/p1.mp4",
+      "highlight": [
+        "먹을",
+        "쓸려"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "잠깐! 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[shouts] 잠깐! [calls out] 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "잠깐!",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 쌀은 바닥 보이기 전에 채우세요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "바닥",
+        "채우세요."
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "쌀독이 비면, 집 곳간도 빈다고 해요.",
+      "clip": "img/p2.mp4",
+      "highlight": [
+        "곳간도",
+        "빈다고"
+      ],
+      "start": 0,
+      "cut_flash": false,
+      "sub_break_before": [
+        "빈다고"
+      ]
+    },
+    {
+      "text": "세 번째! 새 쌀은 묵은 쌀 위에 붓지 마세요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "묵은",
+        "붓지"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0,
+      "sub_break_before": [
+        "묵은"
+      ]
+    },
+    {
+      "text": "묵은 쌀부터 비워야, 새 복이 들어온대요.",
+      "clip": "img/p3.mp4",
+      "highlight": [
+        "비워야,",
+        "새"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 집에 가시면, 쌀통 자리 한 번만 꼭 확인해 보세요!",
+      "clip": "img/t1.mp4",
+      "highlight": [
+        "오늘",
+        "쌀통",
+        "꼭"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px127993",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}
