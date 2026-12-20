@@ -1,0 +1,162 @@
+{
+  "hook_title": "소파에 이거 두면\\N복이 샙니다",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "소파_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "체크형",
+  "checklist": [
+    "벗겨진 가죽 덮기",
+    "소파 밑 비우기",
+    "꺼진 쿠션 털기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "우리 집은 몇 번?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "혹시 지금, 거실 소파에 이거 그냥 두셨나요?",
+      "voice_text": "[urgent] 혹시 지금, 거실 소파에 이거 그냥 두셨나요?",
+      "clip": [
+        "img/a1.mp4@0",
+        "img/a2.mp4@0",
+        "img/a3.mp4@0"
+      ],
+      "highlight": [
+        "이거",
+        "두셨나요?"
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": true,
+      "shake": 0.5,
+      "shake_amp": 6
+    },
+    {
+      "text": "소파는, 온 가족 기운이 쉬어 가는 자리래요.",
+      "clip": "img/a4.mp4",
+      "highlight": [
+        "온",
+        "쉬어"
+      ],
+      "start": 0
+    },
+    {
+      "text": "첫 번째! 벗겨진 소파 가죽은 덮어 두세요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "벗겨진",
+        "덮어"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "가죽이 갈라지면, 모인 복이 샌대요.",
+      "clip": "img/p1.mp4",
+      "highlight": [
+        "갈라지면,",
+        "샌대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "잠깐! 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[shouts] 잠깐! [calls out] 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "잠깐!",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 소파 밑 잡동사니는 꺼내 두세요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "잡동사니는",
+        "꺼내"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "깔고 앉은 잡동사니는, 쉬는 기운을 막는대요.",
+      "clip": "img/p2.mp4",
+      "highlight": [
+        "쉬는",
+        "막는대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 꺼진 쿠션은 털어서 세워 두세요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "꺼진",
+        "털어서"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "납작한 쿠션은, 집 기운도 주저앉힌대요.",
+      "clip": "img/p3.mp4",
+      "highlight": [
+        "납작한",
+        "주저앉힌대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 집에 가시면, 소파 밑 한 번만 꼭 들여다보세요!",
+      "clip": "img/t1.mp4",
+      "highlight": [
+        "오늘",
+        "소파",
+        "꼭"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px7127",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}
