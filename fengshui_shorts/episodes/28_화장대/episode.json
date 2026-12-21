@@ -1,0 +1,153 @@
+{
+  "hook_title": "화장대에 이거 두면\\N복이 빠져나갑니다",
+  "gap": 0.1,
+  "voice_speed": 1.08,
+  "output": "화장대_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "경고형",
+  "checklist": [
+    "다 쓴 공병 버리기",
+    "빗 머리카락 빼기",
+    "화장품 뚜껑 닫기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "우리 집은 몇 번?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "화장대에 이거 하나 있으면, 모인 복도 빠져나갑니다.",
+      "voice_text": "[urgent] 화장대에 이거 하나 있으면, 모인 복도 빠져나갑니다.",
+      "clip": [
+        "img/a1.mp4@0",
+        "img/a2.mp4@0",
+        "img/a3.mp4@0"
+      ],
+      "highlight": [
+        "이거",
+        "빠져나갑니다."
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": true,
+      "shake": 0.5,
+      "shake_amp": 6
+    },
+    {
+      "text": "첫 번째! 다 쓴 공병은 바로 버리세요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "공병은",
+        "버리세요."
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "빈 병이 쌓이면, 재물도 비어 간대요.",
+      "clip": "img/p1.mp4",
+      "highlight": [
+        "빈",
+        "재물도"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "잠깐! 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[shouts] 잠깐! [calls out] 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "잠깐!",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 빗에 낀 머리카락은 빼 두세요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "머리카락은",
+        "빼"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "엉킨 머리카락은, 하는 일도 엉키게 한대요.",
+      "clip": "img/p2.mp4",
+      "highlight": [
+        "엉킨",
+        "엉키게"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 화장품 뚜껑은 꼭 닫으세요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "뚜껑은",
+        "닫으세요."
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "열린 뚜껑으로, 좋은 기운이 날아간대요.",
+      "clip": "img/p3.mp4",
+      "highlight": [
+        "열린",
+        "날아간대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘, 빈 화장품 병 하나만 꼭 버려 보세요!",
+      "clip": "img/t1.mp4",
+      "highlight": [
+        "오늘,",
+        "빈",
+        "꼭"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px7127",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}
