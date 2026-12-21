@@ -1,0 +1,158 @@
+{
+  "hook_title": "싱크대에 이거 두면\\N복이 막힙니다",
+  "gap": 0.08,
+  "voice_speed": 1.08,
+  "output": "싱크대_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "체크형",
+  "checklist": [
+    "쌓인 설거지 끝내기",
+    "젖은 수세미 말리기",
+    "이 빠진 그릇 버리기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "우리 집은 몇 번?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "혹시 지금, 싱크대에 이거 그대로 두셨나요?",
+      "voice_text": "[urgent] 혹시 지금, 싱크대에 이거 그대로 두셨나요?",
+      "clip": [
+        "img/a1.mp4@0",
+        "img/a2.mp4@0",
+        "px122389@0.6"
+      ],
+      "clip_secs": [
+        null,
+        null,
+        1.5
+      ],
+      "hold_after": 0.3,
+      "highlight": [
+        "이거",
+        "두셨나요?"
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": true,
+      "shake": 0.5,
+      "shake_amp": 6
+    },
+    {
+      "text": "첫 번째! 쌓인 설거지는 자기 전에 끝내세요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "설거지는",
+        "끝내세요."
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "밤새 쌓인 그릇은, 들어올 재물을 막는대요.",
+      "clip": "img/p1.mp4",
+      "highlight": [
+        "밤새",
+        "막는대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "잠깐! 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[shouts] 잠깐! [calls out] 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "잠깐!",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 젖은 수세미는 바짝 말려 두세요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "수세미는",
+        "말려"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "축축한 수세미는, 나쁜 기운을 키운대요.",
+      "clip": "img/p2.mp4",
+      "highlight": [
+        "축축한",
+        "키운대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 이 빠진 그릇은 바로 버리세요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "그릇은",
+        "버리세요."
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "깨진 그릇은, 담긴 복도 새게 한대요.",
+      "clip": "img/p3.mp4",
+      "highlight": [
+        "깨진",
+        "새게"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 밤, 싱크대만큼은 꼭 비우고 주무세요!",
+      "clip": "px109878",
+      "highlight": [
+        "오늘",
+        "꼭"
+      ],
+      "start": 3.5,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px7127",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}

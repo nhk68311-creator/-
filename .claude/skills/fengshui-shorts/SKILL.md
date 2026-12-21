@@ -111,6 +111,7 @@ python3 SKILL/scripts/preview.py WORK/episodes/NN_주제/<output>.mp4 /tmp/previ
 
 ### 선택 옵션
 - `"clip"` 목록의 `"id@초"`: 그 영상만 해당 초부터. 줄 전체는 `"start": 초`(기본 0.3).
+- `"clip_secs": [null, null, 1.5]`: 몽타주 컷마다 길이(초) 지정, null 은 남은 시간을 나눔. `"hold_after": 0.3`: 그 문장 뒤에 쉼을 더 줌. 29편부터 훅 마지막 사람 반응 컷(Pixabay 122389·107264·82130·135138·129427만 사용)에 씀.
 - `"zoompulse": true`(줌인아웃) / `"flash": true`(흰색 번쩍임) / `"shake": 3`(처음 3초만, 채널 주인이 별로라고 함) / 첫 문장 `"sfx": ["doong"]`(북소리 합성).
 - `"bgm": "<mp3 주소>"`, `"bgm_name"`: 이 편만 다른 곡. 지금까지 쓴 곡: Monkeys(기본, 출처 필요) / Motivating Mornings(`https://assets.mixkit.co/music/33/33.mp3`, Mixkit, 출처 불필요). 곡을 따로 말하지 않으면 `bgm` 을 적지 않는다(`"bgm": "rotate"` 일 때만 `bgm_rotation.json` 로테이션). `"bgm_fadein": 14, "bgm_start": 0.12` 는 작게 시작해 점점 커지는 옵션(이사 첫날 편).
 - `"max_chars"`: 글자 수 안전선(기본 450) 올리기. `"voice_id"`, `"voice_model"`, `"voice_settings"`: 시험용.

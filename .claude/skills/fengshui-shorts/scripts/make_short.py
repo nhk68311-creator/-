@@ -543,8 +543,10 @@ def cut_raw(raw, cuts, out_dir):
     return out, d
 
 
-def tighten(raw, words, out_dir, gap, speed):
-    """문장별로 잘라 쉼을 gap 초로 맞춰 다시 잇고, 단어 시간도 새 타임라인으로 옮긴다."""
+def tighten(raw, words, out_dir, gap, speed, holds=None):
+    """문장별로 잘라 쉼을 gap 초로 맞춰 다시 잇고, 단어 시간도 새 타임라인으로 옮긴다.
+    holds[i] > 0 이면 그 문장 뒤에 그만큼 더 쉰다(줄의 "hold_after", 29편 훅 끝 반응 영상용)."""
+    holds = holds or [0] * len(words)
     parts, timing, new_words, t = [], [], [], 0.0
     total = duration(raw)
     sil_iv = silences(raw)
@@ -559,14 +561,19 @@ def tighten(raw, words, out_dir, gap, speed):
         new_words.append([(w, t + (a - s0) / speed, t + (b - s0) / speed) for w, a, b in ws])
         timing.append((t, t + d))
         parts.append(p)
-        t += d + gap
+        t += d + gap + holds[i]
     sil = f"{out_dir}/gap.wav"
     run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
          "-t", f"{gap}", sil])
     lst = f"{out_dir}/segs.txt"
     with open(lst, "w") as f:
-        for p in parts:
+        for i, p in enumerate(parts):
             f.write(f"file '{os.path.abspath(p)}'\nfile '{os.path.abspath(sil)}'\n")
+            if holds[i] > 0:
+                hp = f"{out_dir}/hold_{i:02d}.wav"
+                run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+                     "-t", f"{holds[i]}", hp])
+                f.write(f"file '{os.path.abspath(hp)}'\n")
     voice = f"{out_dir}/voice.wav"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, voice])
     return voice, timing, new_words
@@ -908,7 +915,8 @@ def render(ep, ep_dir, cache, fonts):
     except Exception as e:      # 음성 인식이 안 되면 TTS 타이밍을 그대로 쓴다
         print("경고: 음성 인식 보정 실패, TTS 타이밍 사용:", e)
     voice, timing, words = tighten(raw, base_words, out_dir,
-                                   ep.get("gap", 0.12), ep.get("voice_speed", 1.0))
+                                   ep.get("gap", 0.12), ep.get("voice_speed", 1.0),
+                                   [l.get("hold_after", 0) for l in ep["lines"]])
     pad = ep.get("intro_pad", 0)
     if pad:
         timing = [(a + pad, b + pad) for a, b in timing]
@@ -920,9 +928,14 @@ def render(ep, ep_dir, cache, fonts):
     shots = []
     for li, line in enumerate(ep["lines"]):
         clips = line["clip"] if isinstance(line["clip"], list) else [line["clip"]]
-        seg = (starts[li + 1] - starts[li]) / len(clips)
+        total = starts[li + 1] - starts[li]
+        # "clip_secs": [null, null, 1.6] 처럼 컷마다 길이를 정할 수 있다(null 은 남은 시간을 나눔). 29편 훅 끝 반응 영상용
+        secs = line.get("clip_secs") or [None] * len(clips)
+        fixed = sum(x for x in secs if x)
+        free = [x for x in secs if not x]
+        seg = (total - fixed) / len(free) if free else 0
         for ci, c in enumerate(clips):
-            shots.append((c, seg, line, li == 0 and ci == 0))
+            shots.append((c, secs[ci] or seg, line, li == 0 and ci == 0))
     n = len(shots)
     inputs, filters = [], []
     t_acc = 0.0
