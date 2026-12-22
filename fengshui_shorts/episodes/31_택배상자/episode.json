@@ -1,7 +1,6 @@
 {
   "hook_title": "쌓아둔 택배 상자\\N복 길 막힌대요",
-  "gap": 0.02,
-  "voice_speed": 1.24,
+  "voice_speed": 1.0,
   "output": "택배상자_shorts.mp4",
   "intro_pad": 0.1,
   "hook_type": "경고형",

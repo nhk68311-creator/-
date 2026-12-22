@@ -1,7 +1,6 @@
 {
   "hook_title": "예쁜 마른 꽃,\\N둘 자리가 따로 있습니다",
-  "gap": 0.02,
-  "voice_speed": 1.25,
+  "voice_speed": 1.0,
   "output": "마른꽃_shorts.mp4",
   "intro_pad": 0.1,
   "hook_type": "경고형",

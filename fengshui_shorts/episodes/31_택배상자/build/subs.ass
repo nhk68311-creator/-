@@ -16,67 +16,67 @@ Style: TitleMain,Jalnan Gothic,124,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,0
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 5,0:00:00.10,0:00:00.71,Alert,,0,0,0,,{\bord44\3c&H0000FF&\blur22\1c&H0000FF&\an5\pos(540,860)\fscx300\fscy300\frz-8\alpha&HFF&\t(0,50,\alpha&H00&)\t(0,110,\fscx100\fscy100\frz5)\t(110,170,\fscx118\fscy118\frz-3)\t(170,260,\fscx100\fscy100\frz0)\t(300,420,\fscx106\fscy106)}잠깐!
-Dialogue: 6,0:00:00.10,0:00:00.71,Alert,,0,0,0,,{\an5\pos(540,860)\fscx300\fscy300\frz-8\alpha&HFF&\t(0,50,\alpha&H00&)\t(0,110,\fscx100\fscy100\frz5)\t(110,170,\fscx118\fscy118\frz-3)\t(170,260,\fscx100\fscy100\frz0)\t(300,420,\fscx106\fscy106)}잠깐!
-Dialogue: 2,0:00:00.71,0:00:01.31,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}현관 {\c&H00E5FF&}택배{\c&HFFFFFF&}
-Dialogue: 2,0:00:01.31,0:00:01.95,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}상자 틈에,
-Dialogue: 2,0:00:01.95,0:00:02.81,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}바퀴가 {\c&H00E5FF&}알을{\c&HFFFFFF&}
-Dialogue: 2,0:00:02.81,0:00:03.77,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}붙여 놓는대요!
-Dialogue: 2,0:00:03.68,0:00:04.26,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}첫 번째!
-Dialogue: 2,0:00:04.26,0:00:04.96,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}뜯은 상자는
-Dialogue: 2,0:00:04.96,0:00:05.70,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}그날{\c&HFFFFFF&} 현관
-Dialogue: 2,0:00:05.70,0:00:06.56,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}밖으로 {\c&H00E5FF&}빼세요.{\c&HFFFFFF&}
-Dialogue: 3,0:00:03.64,0:00:06.51,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}01
-Dialogue: 3,0:00:03.82,0:00:06.51,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
-Dialogue: 2,0:00:06.54,0:00:07.19,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}현관은 복이
-Dialogue: 2,0:00:07.19,0:00:07.62,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}들어오는
-Dialogue: 2,0:00:07.62,0:00:08.20,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}길목이라,{\c&HFFFFFF&}
-Dialogue: 2,0:00:08.20,0:00:08.99,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}쌓이면 길이
-Dialogue: 2,0:00:08.99,0:00:09.75,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}막힌대요.{\c&HFFFFFF&}
-Dialogue: 2,0:00:09.65,0:00:10.20,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}여러분,{\c&HFFFFFF&}
-Dialogue: 2,0:00:10.20,0:00:10.85,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}황금{\c&HFFFFFF&} {\c&H00E5FF&}동전{\c&HFFFFFF&}
-Dialogue: 2,0:00:10.85,0:00:11.69,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번 터치하면,
-Dialogue: 2,0:00:11.69,0:00:12.35,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}저에게 많은
-Dialogue: 2,0:00:12.35,0:00:13.21,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}도움이{\c&HFFFFFF&} 됩니다!
-Dialogue: 2,0:00:13.10,0:00:13.72,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번째!
-Dialogue: 2,0:00:13.72,0:00:14.56,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}송장{\c&HFFFFFF&} 스티커는
-Dialogue: 2,0:00:14.56,0:00:15.57,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}떼고{\c&HFFFFFF&} 버리세요.
-Dialogue: 3,0:00:13.08,0:00:15.52,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}02
-Dialogue: 3,0:00:13.26,0:00:15.52,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
-Dialogue: 2,0:00:15.50,0:00:16.32,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}이름과{\c&HFFFFFF&} {\c&H00E5FF&}주소,{\c&HFFFFFF&}
-Dialogue: 2,0:00:16.32,0:00:17.09,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}전화번호가{\c&HFFFFFF&} 적혀
-Dialogue: 2,0:00:17.09,0:00:17.69,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}있대요.
-Dialogue: 2,0:00:17.65,0:00:18.30,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}세 번째!
-Dialogue: 2,0:00:18.30,0:00:19.28,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}상자는 {\c&H00E5FF&}문{\c&HFFFFFF&} {\c&H00E5FF&}앞에서{\c&HFFFFFF&}
-Dialogue: 2,0:00:19.28,0:00:19.92,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}뜯으세요.
-Dialogue: 3,0:00:17.56,0:00:19.87,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}03
-Dialogue: 3,0:00:17.74,0:00:19.87,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
-Dialogue: 2,0:00:19.80,0:00:20.41,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}골판지
-Dialogue: 2,0:00:20.41,0:00:21.43,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}틈 {\c&H00E5FF&}알주머니가,{\c&HFFFFFF&}
-Dialogue: 2,0:00:21.43,0:00:22.10,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}상자째{\c&HFFFFFF&} 들어올
-Dialogue: 2,0:00:22.10,0:00:22.87,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}수 있대요.
-Dialogue: 2,0:00:22.77,0:00:23.43,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}오늘{\c&HFFFFFF&} 밤,
-Dialogue: 2,0:00:23.43,0:00:24.17,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}송장부터{\c&HFFFFFF&}
-Dialogue: 2,0:00:24.17,0:00:24.77,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}떼 보세요!
-Dialogue: 2,0:00:24.69,0:00:25.30,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}우리 집에
-Dialogue: 2,0:00:25.30,0:00:26.12,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}복{\c&HFFFFFF&} 막는 자리!
-Dialogue: 2,0:00:26.12,0:00:27.16,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}아직{\c&HFFFFFF&} 더 있습니다!
-Dialogue: 2,0:00:27.16,0:00:27.75,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}구독하시고,{\c&HFFFFFF&}
-Dialogue: 2,0:00:27.75,0:00:28.27,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}다음 풍수
-Dialogue: 2,0:00:28.27,0:00:28.75,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}꿀팁도{\c&HFFFFFF&}
-Dialogue: 2,0:00:28.75,0:00:29.80,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}놓치지 마세요!
-Dialogue: 4,0:00:03.64,0:00:13.08,Check,,0,0,0,,{\an4\pos(174,1375)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}{\fad(200,0)}1. 상자는 그날 내놓기
-Dialogue: 4,0:00:03.64,0:00:13.08,Check,,0,0,0,,{\an4\pos(174,1485)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}2. 송장 스티커 떼기
-Dialogue: 4,0:00:03.64,0:00:13.08,Check,,0,0,0,,{\an4\pos(174,1595)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}3. 문 앞에서 뜯기
-Dialogue: 4,0:00:13.08,0:00:17.56,Check,,0,0,0,,{\an4\pos(174,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 상자는 그날 내놓기
-Dialogue: 4,0:00:13.08,0:00:17.56,Check,,0,0,0,,{\an4\pos(174,1485)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}2. 송장 스티커 떼기
-Dialogue: 4,0:00:13.08,0:00:17.56,Check,,0,0,0,,{\an4\pos(174,1595)\fs72\c&HBEBEBE&\bord7\shad6}3. 문 앞에서 뜯기
-Dialogue: 4,0:00:17.56,0:00:24.64,Check,,0,0,0,,{\an4\pos(174,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 상자는 그날 내놓기
-Dialogue: 4,0:00:17.56,0:00:24.64,Check,,0,0,0,,{\an4\pos(174,1485)\fs72\c&HFFFFFF&\bord7\shad6}2. 송장 스티커 떼기
-Dialogue: 4,0:00:17.56,0:00:24.64,Check,,0,0,0,,{\an4\pos(174,1595)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}3. 문 앞에서 뜯기
-Dialogue: 4,0:00:24.64,0:00:30.45,Check,,0,0,0,,{\an4\pos(174,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 상자는 그날 내놓기
-Dialogue: 4,0:00:24.64,0:00:30.45,Check,,0,0,0,,{\an4\pos(174,1485)\fs72\c&HFFFFFF&\bord7\shad6}2. 송장 스티커 떼기
-Dialogue: 4,0:00:24.64,0:00:30.45,Check,,0,0,0,,{\an4\pos(174,1595)\fs72\c&HFFFFFF&\bord7\shad6}3. 문 앞에서 뜯기
-Dialogue: 3,0:00:24.94,0:00:30.45,BadgeLabel,,0,0,0,,{\an5\pos(540,720)\fnBlack Han Sans\fs100\fsp0\bord10\shad5\fad(200,0)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,300,\fscx100\fscy100)}{\c&H00E5FF&}몇 번 지키세요?{\c&HFFFFFF&}\N댓글로 번호만\N남겨 주세요!
-Dialogue: 1,0:00:00.00,0:00:30.45,TitleTop,,0,0,0,,{\an8\move(540,120,540,190,0,260)\fad(200,0)}쌓아둔 택배 상자
-Dialogue: 1,0:00:00.12,0:00:30.45,TitleMain,,0,0,0,,{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)\t(2000,2150,\fscx109\fscy109)\t(2150,2320,\fscx100\fscy100)\t(4000,4150,\fscx109\fscy109)\t(4150,4320,\fscx100\fscy100)\t(6000,6150,\fscx109\fscy109)\t(6150,6320,\fscx100\fscy100)\t(8000,8150,\fscx109\fscy109)\t(8150,8320,\fscx100\fscy100)\t(10000,10150,\fscx109\fscy109)\t(10150,10320,\fscx100\fscy100)\t(12000,12150,\fscx109\fscy109)\t(12150,12320,\fscx100\fscy100)\t(14000,14150,\fscx109\fscy109)\t(14150,14320,\fscx100\fscy100)\t(16000,16150,\fscx109\fscy109)\t(16150,16320,\fscx100\fscy100)\t(18000,18150,\fscx109\fscy109)\t(18150,18320,\fscx100\fscy100)\t(20000,20150,\fscx109\fscy109)\t(20150,20320,\fscx100\fscy100)\t(22000,22150,\fscx109\fscy109)\t(22150,22320,\fscx100\fscy100)\t(24000,24150,\fscx109\fscy109)\t(24150,24320,\fscx100\fscy100)\t(26000,26150,\fscx109\fscy109)\t(26150,26320,\fscx100\fscy100)\t(28000,28150,\fscx109\fscy109)\t(28150,28320,\fscx100\fscy100)\t(30000,30150,\fscx109\fscy109)\t(30150,30320,\fscx100\fscy100)}복 길 막힌대요
+Dialogue: 5,0:00:00.12,0:00:00.79,Alert,,0,0,0,,{\bord44\3c&H0000FF&\blur22\1c&H0000FF&\an5\pos(540,860)\fscx300\fscy300\frz-8\alpha&HFF&\t(0,50,\alpha&H00&)\t(0,110,\fscx100\fscy100\frz5)\t(110,170,\fscx118\fscy118\frz-3)\t(170,260,\fscx100\fscy100\frz0)\t(300,420,\fscx106\fscy106)}잠깐!
+Dialogue: 6,0:00:00.12,0:00:00.79,Alert,,0,0,0,,{\an5\pos(540,860)\fscx300\fscy300\frz-8\alpha&HFF&\t(0,50,\alpha&H00&)\t(0,110,\fscx100\fscy100\frz5)\t(110,170,\fscx118\fscy118\frz-3)\t(170,260,\fscx100\fscy100\frz0)\t(300,420,\fscx106\fscy106)}잠깐!
+Dialogue: 2,0:00:00.79,0:00:01.49,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}현관 {\c&H00E5FF&}택배{\c&HFFFFFF&}
+Dialogue: 2,0:00:01.49,0:00:02.29,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}상자 틈에,
+Dialogue: 2,0:00:02.29,0:00:03.41,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}바퀴가 {\c&H00E5FF&}알을{\c&HFFFFFF&}
+Dialogue: 2,0:00:03.41,0:00:04.56,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}붙여 놓는대요!
+Dialogue: 2,0:00:04.62,0:00:05.32,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}첫 번째!
+Dialogue: 2,0:00:05.32,0:00:06.24,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}뜯은 상자는
+Dialogue: 2,0:00:06.24,0:00:07.10,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}그날{\c&HFFFFFF&} 현관
+Dialogue: 2,0:00:07.10,0:00:08.13,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}밖으로 {\c&H00E5FF&}빼세요.{\c&HFFFFFF&}
+Dialogue: 3,0:00:04.53,0:00:08.08,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}01
+Dialogue: 3,0:00:04.71,0:00:08.08,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:08.26,0:00:09.10,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}현관은 복이
+Dialogue: 2,0:00:09.10,0:00:09.54,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}들어오는
+Dialogue: 2,0:00:09.54,0:00:10.34,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}길목이라,{\c&HFFFFFF&}
+Dialogue: 2,0:00:10.34,0:00:11.18,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}쌓이면 길이
+Dialogue: 2,0:00:11.18,0:00:12.19,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}막힌대요.{\c&HFFFFFF&}
+Dialogue: 2,0:00:12.21,0:00:12.87,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}여러분,{\c&HFFFFFF&}
+Dialogue: 2,0:00:12.87,0:00:13.59,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}황금{\c&HFFFFFF&} {\c&H00E5FF&}동전{\c&HFFFFFF&}
+Dialogue: 2,0:00:13.59,0:00:14.63,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번 터치하면,
+Dialogue: 2,0:00:14.63,0:00:15.53,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}저에게 많은
+Dialogue: 2,0:00:15.53,0:00:16.64,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}도움이{\c&HFFFFFF&} 됩니다!
+Dialogue: 2,0:00:16.65,0:00:17.43,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}두 번째!
+Dialogue: 2,0:00:17.43,0:00:18.53,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}송장{\c&HFFFFFF&} 스티커는
+Dialogue: 2,0:00:18.53,0:00:19.66,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}떼고{\c&HFFFFFF&} 버리세요.
+Dialogue: 3,0:00:16.61,0:00:19.61,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}02
+Dialogue: 3,0:00:16.79,0:00:19.61,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:19.70,0:00:20.86,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}이름과{\c&HFFFFFF&} {\c&H00E5FF&}주소,{\c&HFFFFFF&}
+Dialogue: 2,0:00:20.86,0:00:21.85,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}전화번호가{\c&HFFFFFF&} 적혀
+Dialogue: 2,0:00:21.85,0:00:22.55,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}있대요.
+Dialogue: 2,0:00:22.68,0:00:23.42,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}세 번째!
+Dialogue: 2,0:00:23.42,0:00:24.78,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}상자는 {\c&H00E5FF&}문{\c&HFFFFFF&} {\c&H00E5FF&}앞에서{\c&HFFFFFF&}
+Dialogue: 2,0:00:24.78,0:00:25.45,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}뜯으세요.
+Dialogue: 3,0:00:22.52,0:00:25.40,Badge,,0,0,0,,{\an5\move(540,560,540,770,0,220)\fad(0,150)\c&HFFFFFF&\fscx150\fscy150\frz-20\t(0,220,\fscx92\fscy92\frz6)\t(220,330,\fscx108\fscy108\frz0)\t(330,420,\fscx100\fscy100)\t(120,300,\c&H00E5FF&)\t(800,950,\frz-5)\t(950,1100,\frz4)\t(1100,1250,\frz0)}03
+Dialogue: 3,0:00:22.70,0:00:25.40,BadgeLabel,,0,0,0,,{\an5\pos(540,600)\fad(80,150)\fscx60\fscy60\t(0,160,\fscx110\fscy110)\t(160,260,\fscx100\fscy100)}POINT
+Dialogue: 2,0:00:25.37,0:00:26.13,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}골판지
+Dialogue: 2,0:00:26.13,0:00:27.39,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}틈 {\c&H00E5FF&}알주머니가,{\c&HFFFFFF&}
+Dialogue: 2,0:00:27.39,0:00:28.27,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}상자째{\c&HFFFFFF&} 들어올
+Dialogue: 2,0:00:28.27,0:00:29.13,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}수 있대요.
+Dialogue: 2,0:00:29.15,0:00:29.95,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}오늘{\c&HFFFFFF&} 밤,
+Dialogue: 2,0:00:29.95,0:00:30.87,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}송장부터{\c&HFFFFFF&}
+Dialogue: 2,0:00:30.87,0:00:31.51,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}떼 보세요!
+Dialogue: 2,0:00:31.56,0:00:32.32,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}우리 집에
+Dialogue: 2,0:00:32.32,0:00:33.34,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}복{\c&HFFFFFF&} 막는 자리!
+Dialogue: 2,0:00:33.34,0:00:34.62,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}아직{\c&HFFFFFF&} 더 있습니다!
+Dialogue: 2,0:00:34.62,0:00:35.40,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}구독하시고,{\c&HFFFFFF&}
+Dialogue: 2,0:00:35.40,0:00:36.00,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}다음 풍수
+Dialogue: 2,0:00:36.00,0:00:36.60,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}{\c&H00E5FF&}꿀팁도{\c&HFFFFFF&}
+Dialogue: 2,0:00:36.60,0:00:37.85,Word,,0,0,0,,{\pos(540,1180)}{\fscx72\fscy72\t(0,90,\fscx112\fscy112)\t(90,170,\fscx100\fscy100)}놓치지 마세요!
+Dialogue: 4,0:00:04.53,0:00:16.61,Check,,0,0,0,,{\an4\pos(174,1375)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}{\fad(200,0)}1. 상자는 그날 내놓기
+Dialogue: 4,0:00:04.53,0:00:16.61,Check,,0,0,0,,{\an4\pos(174,1485)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}2. 송장 스티커 떼기
+Dialogue: 4,0:00:04.53,0:00:16.61,Check,,0,0,0,,{\an4\pos(174,1595)\fs72\c&HBEBEBE&\bord7\shad6}{\fad(200,0)}3. 문 앞에서 뜯기
+Dialogue: 4,0:00:16.61,0:00:22.52,Check,,0,0,0,,{\an4\pos(174,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 상자는 그날 내놓기
+Dialogue: 4,0:00:16.61,0:00:22.52,Check,,0,0,0,,{\an4\pos(174,1485)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}2. 송장 스티커 떼기
+Dialogue: 4,0:00:16.61,0:00:22.52,Check,,0,0,0,,{\an4\pos(174,1595)\fs72\c&HBEBEBE&\bord7\shad6}3. 문 앞에서 뜯기
+Dialogue: 4,0:00:22.52,0:00:31.48,Check,,0,0,0,,{\an4\pos(174,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 상자는 그날 내놓기
+Dialogue: 4,0:00:22.52,0:00:31.48,Check,,0,0,0,,{\an4\pos(174,1485)\fs72\c&HFFFFFF&\bord7\shad6}2. 송장 스티커 떼기
+Dialogue: 4,0:00:22.52,0:00:31.48,Check,,0,0,0,,{\an4\pos(174,1595)\fs72\c&H00E5FF&\bord11\shad6\fscx100\fscy100\t(0,160,\fscx116\fscy116)\t(160,280,\fscx110\fscy110)}3. 문 앞에서 뜯기
+Dialogue: 4,0:00:31.48,0:00:38.50,Check,,0,0,0,,{\an4\pos(174,1375)\fs72\c&HFFFFFF&\bord7\shad6}1. 상자는 그날 내놓기
+Dialogue: 4,0:00:31.48,0:00:38.50,Check,,0,0,0,,{\an4\pos(174,1485)\fs72\c&HFFFFFF&\bord7\shad6}2. 송장 스티커 떼기
+Dialogue: 4,0:00:31.48,0:00:38.50,Check,,0,0,0,,{\an4\pos(174,1595)\fs72\c&HFFFFFF&\bord7\shad6}3. 문 앞에서 뜯기
+Dialogue: 3,0:00:31.78,0:00:38.50,BadgeLabel,,0,0,0,,{\an5\pos(540,720)\fnBlack Han Sans\fs100\fsp0\bord10\shad5\fad(200,0)\fscx60\fscy60\t(0,180,\fscx110\fscy110)\t(180,300,\fscx100\fscy100)}{\c&H00E5FF&}몇 번 지키세요?{\c&HFFFFFF&}\N댓글로 번호만\N남겨 주세요!
+Dialogue: 1,0:00:00.00,0:00:38.50,TitleTop,,0,0,0,,{\an8\move(540,120,540,190,0,260)\fad(200,0)}쌓아둔 택배 상자
+Dialogue: 1,0:00:00.12,0:00:38.50,TitleMain,,0,0,0,,{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)\t(2000,2150,\fscx109\fscy109)\t(2150,2320,\fscx100\fscy100)\t(4000,4150,\fscx109\fscy109)\t(4150,4320,\fscx100\fscy100)\t(6000,6150,\fscx109\fscy109)\t(6150,6320,\fscx100\fscy100)\t(8000,8150,\fscx109\fscy109)\t(8150,8320,\fscx100\fscy100)\t(10000,10150,\fscx109\fscy109)\t(10150,10320,\fscx100\fscy100)\t(12000,12150,\fscx109\fscy109)\t(12150,12320,\fscx100\fscy100)\t(14000,14150,\fscx109\fscy109)\t(14150,14320,\fscx100\fscy100)\t(16000,16150,\fscx109\fscy109)\t(16150,16320,\fscx100\fscy100)\t(18000,18150,\fscx109\fscy109)\t(18150,18320,\fscx100\fscy100)\t(20000,20150,\fscx109\fscy109)\t(20150,20320,\fscx100\fscy100)\t(22000,22150,\fscx109\fscy109)\t(22150,22320,\fscx100\fscy100)\t(24000,24150,\fscx109\fscy109)\t(24150,24320,\fscx100\fscy100)\t(26000,26150,\fscx109\fscy109)\t(26150,26320,\fscx100\fscy100)\t(28000,28150,\fscx109\fscy109)\t(28150,28320,\fscx100\fscy100)\t(30000,30150,\fscx109\fscy109)\t(30150,30320,\fscx100\fscy100)\t(32000,32150,\fscx109\fscy109)\t(32150,32320,\fscx100\fscy100)\t(34000,34150,\fscx109\fscy109)\t(34150,34320,\fscx100\fscy100)\t(36000,36150,\fscx109\fscy109)\t(36150,36320,\fscx100\fscy100)\t(38000,38150,\fscx109\fscy109)\t(38150,38320,\fscx100\fscy100)}복 길 막힌대요
