@@ -228,6 +228,22 @@ def spoken(line):
     return vt
 
 
+SHOUT_WORD = "잠깐! "
+
+
+def shout_on(ep):
+    return ep.get("shout_first", True) is not False and ep["lines"][0]["text"].startswith("잠깐!")
+
+
+def tts_lines(ep):
+    """TTS 에 실제로 보내는 줄. 첫 "잠깐!" 은 따로 소리쳐 끼우므로(shout_first) 본문 TTS 에서는 뺀다.
+    (eleven_v3 가 "잠깐! 잠깐!" 처럼 두 번 읽는 일이 있어서 2026-12-22 채널 주인 지적 후 이렇게 바꿨다.)"""
+    out = spoken_lines(ep)
+    if shout_on(ep):
+        out[0] = out[0].replace(SHOUT_WORD, "", 1)
+    return out
+
+
 def spoken_lines(ep):
     """줄마다 TTS 에 보낼 문장. 마지막 줄(구독 멘트)은 밝고 활기차게 끝나도록 앞에 오디오 태그를 붙인다
     (기본 "[cheerfully]", 2026-12-17 채널 주인 "마지막이 너무 밋밋해, 밝은 목소리로"). 끄려면 "outro_tag": ""."""
@@ -346,11 +362,21 @@ def tts(ep, out_dir, log_path):
         sys.exit(f"대본이 {len(text)}자입니다. 1편당 {limit}자 이하로 줄여 주세요.")
     outro = load_outro(ep, lines_sp[-1], voice_id, model, tail)
     # 확정 마지막 멘트가 있으면 그 줄은 만들지 않고(크레딧 0) 앞 줄만 만든 뒤 저장된 음성을 이어 붙인다
-    text = (" ".join(lines_sp[:-1]) if outro else text) + tail
+    send = tts_lines(ep)
+    text = (" ".join(send[:-1]) if outro else " ".join(send)) + tail
     log, month = spend(len(text), log_path)
     cost, r = _tts_call(ep, text, voice_id, model)
     open(mp3, "wb").write(base64.b64decode(r["audio_base64"]))
     al = r["alignment"]
+    if shout_on(ep):                                   # 빠진 "잠깐! " 글자 자리를 정렬에 끼워 둔다(시간은 shout_first 가 채움)
+        k = len(TAG_RE.match(lines_sp[0]).group(0)) if TAG_RE.match(lines_sp[0]) else 0
+        t = al["character_start_times_seconds"][k]
+        for key_, vals in (("characters", list(SHOUT_WORD)), ("character_start_times_seconds", [t] * 4),
+                           ("character_end_times_seconds", [t] * 4)):
+            al[key_] = al[key_][:k] + vals + al[key_][k:]
+        mk = f"{out_dir}/shout_done.txt"
+        if os.path.exists(mk):
+            os.remove(mk)
     if outro:
         n = len(" ".join(lines_sp[:-1]))                   # 앞 줄 마지막 글자 다음(말줄임 꼬리는 버린다)
         gap = ep.get("outro_gap", 0.3)                       # 앞 줄 끝과 마지막 멘트 사이 쉼(다른 문장 사이와 비슷하게)
@@ -368,62 +394,86 @@ def tts(ep, out_dir, log_path):
     return mp3, al
 
 
+def _env(path, hop=0.02):
+    """소리 크기 윤곽(hop 초 간격 RMS) 과 hop 을 돌려준다."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "8000", "-"],
+                         capture_output=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(float)
+    n = int(8000 * hop)
+    return [float(np.sqrt((x[i:i + n] ** 2).mean())) for i in range(0, len(x) - n, n)], hop
+
+
 def shout_first(ep, out_dir, mp3, al, log_path):
-    """첫 줄이 "잠깐!"으로 시작하면 그 한 마디만 [shouts] 태그로 따로 만들어(약 6 크레딧) 다급하게 소리치듯 바꿔 끼운다.
-    (2026-12-22 채널 주인 지시: 첫 시작 "잠깐!" 나레이션은 다급하게, 모든 편 적용.) 나머지 나레이션·길이는 그대로 두고
-    정렬 시간만 바뀐 길이만큼 민다. 끄려면 "shout_first": false."""
-    if ep.get("shout_first", True) is False or not ep["lines"][0]["text"].startswith("잠깐!"):
+    """첫 줄이 "잠깐!"으로 시작하면 그 한 마디를 [shouts] 로 따로 만들어(약 6 크레딧) 나레이션 맨 앞에 붙인다.
+    본문 TTS 에는 "잠깐!" 을 보내지 않으므로(tts_lines) 두 번 들리지 않는다. 2026-12-22 채널 주인 지시:
+    첫 "잠깐!" 은 다급·위급하게(더 크고 빠르고 숨 가쁘게), 모든 편 적용.
+    끄려면 "shout_first": false, 다른 소리는 "shout_text"."""
+    if not shout_on(ep):
         return mp3, al
-    sp = spoken_lines(ep)
     voice_id, model = ep.get("voice_id", VOICE_ID), ep.get("voice_model", VOICE_MODEL)
+    stext = ep.get("shout_text", "[shouts][urgent] 잠깐!!")
+    sp = spoken_lines(ep)
     mk = f"{out_dir}/shout_done.txt"
-    marker = json.dumps([voice_id, model, ep.get("shout_text", "[shouts] 잠깐!"), sp[:-1]], ensure_ascii=False)
+    marker = json.dumps([voice_id, model, stext, ep.get("voice_settings"), sp[:-1]], ensure_ascii=False)
     if os.path.exists(mk) and open(mk).read() == marker:
         return mp3, al
     ch, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
     i0 = ch.index("잠")
-    i1 = i0 + 2                                            # '!' 위치 (잠, 깐, !)
-    assert ch[i1] == "!", "첫 줄 정렬에서 '잠깐!'을 못 찾았습니다"
-    cut = round((en[i1] + st[i1 + 1]) / 2, 3)              # '!' 와 다음 글자 사이 가운데
-    text = ep.get("shout_text", "[shouts] 잠깐!") + " ..."
+    assert "".join(ch[i0:i0 + 4]) == SHOUT_WORD, "정렬에 '잠깐! ' 자리가 없습니다"
+    j = i0 + 4                                             # 본문 첫 글자
+    body_t = st[j]
+    cut = max(0.0, body_t - 0.03)                          # 본문 첫 소리 직전부터 이어 붙인다
+    text = stext + " ..."
     log, month = spend(len(text), log_path)
-    cost, r = _tts_call(ep, text, voice_id, model)
+    ep2 = dict(ep, voice_settings={"stability": 0.0})      # 가장 감정 크게(Creative)
+    cost, r = _tts_call(ep2, text, voice_id, model)
     new = f"{out_dir}/voice_shout.mp3"
     open(new, "wb").write(base64.b64decode(r["audio_base64"]))
     na = r["alignment"]
     j0 = na["characters"].index("잠")
-    nend = na["character_end_times_seconds"][j0 + 2]
-    lead_s = na["character_start_times_seconds"][j0]
-    # 소리치는 부분만(앞 무음 없이 0.05초 앞부터 '!' 끝 + 0.06초), 뒤에 원래 자리의 쉼을 이어 붙인다
-    t0 = max(0.0, lead_s - 0.05)
+    last = max(k for k, c in enumerate(na["characters"]) if c in "잠깐!" and k >= j0)
+    env, hop = _env(new)                                   # 정렬 시간은 뒤쪽 여운까지 길게 잡히므로 실제 소리 구간은 에너지로 찾는다
+    pk = max(env)
+    on = [i for i, v in enumerate(env) if v > pk * 0.06]
+    t0 = max(0.0, on[0] * hop - 0.03)
+    nend = on[-1] * hop + hop + 0.04
+    # 본문 첫 소리도 같은 방식으로(본문 TTS 에는 "잠깐!" 이 없으므로 처음 나는 소리가 본문 첫 글자)
+    env2, hop2 = _env(mp3)
+    k1 = next((i for i, v in enumerate(env2) if v > max(env2) * 0.06), 0)
+    cut = max(0.0, k1 * hop2 - 0.04)
+    speed = ep.get("shout_speed", 1.18)                    # 숨 가쁘게 조금 빠르게
     clip = f"{out_dir}/voice_shout_trim.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-ss", str(t0), "-i", new, "-t", str(nend - t0 + 0.06),
-         "-af", "afade=t=in:d=0.01,areverse,afade=t=in:d=0.03,areverse", "-ar", "44100", "-ac", "1", clip])
-    clip_len = nend - t0 + 0.06
+    run(["ffmpeg", "-y", "-v", "error", "-ss", str(t0), "-i", new, "-t", str(nend - t0 + 0.08),
+         "-af", f"atempo={speed},afade=t=in:d=0.008,areverse,afade=t=in:d=0.04,areverse", "-ar", "44100", "-ac", "1", clip])
+    clip_len = duration(clip)
     a, b = _mean_db(mp3, cut, 6), _mean_db(clip)
-    gain = max(-6.0, min(6.0, a - b + 2.0)) if a is not None and b is not None else 0.0   # 외치는 느낌: 본문보다 2dB 크게
+    gain = max(-6.0, min(8.0, a - b + 4.0)) if a is not None and b is not None else 0.0   # 외치는 느낌: 본문보다 4dB 크게
+    gap = ep.get("shout_gap", 0.07)
     tail = f"{out_dir}/voice_after_shout.wav"
     run(["ffmpeg", "-y", "-v", "error", "-ss", str(cut), "-i", mp3, "-ar", "44100", "-ac", "1", tail])
     run(["ffmpeg", "-y", "-v", "error", "-i", clip, "-i", tail, "-filter_complex",
-         f"[0:a]volume={gain:.2f}dB[a];[a][1:a]concat=n=2:v=0:a=1", "-c:a", "libmp3lame", "-b:a", "128k", mp3 + ".new.mp3"])
+         f"[0:a]volume={gain:.2f}dB,alimiter=limit=0.95,apad=pad_dur={gap}[a];[a][1:a]concat=n=2:v=0:a=1",
+         "-c:a", "libmp3lame", "-b:a", "128k", mp3 + ".new.mp3"])
     os.replace(mp3 + ".new.mp3", mp3)
-    delta = clip_len - cut
-    out = {k: list(v) for k, v in al.items() if k in ("characters", "character_start_times_seconds", "character_end_times_seconds")}
+    delta = clip_len + gap - cut                            # 본문이 뒤로 밀리는 시간
+    out = {k: list(al[k]) for k in ("characters", "character_start_times_seconds", "character_end_times_seconds")}
     S2, E2 = out["character_start_times_seconds"], out["character_end_times_seconds"]
     for k in range(len(S2)):
-        if k <= i1:
-            if k < i0:
-                S2[k] = E2[k] = 0.0                      # 오디오 태그 글자(소리 안 남)
-            else:
-                S2[k] = na["character_start_times_seconds"][j0 + k - i0] - t0
-                E2[k] = na["character_end_times_seconds"][j0 + k - i0] - t0
+        if k < i0:
+            S2[k] = E2[k] = 0.0                            # 오디오 태그 글자(소리 안 남)
+        elif k < j:
+            q = j0 + (k - i0)
+            q = min(q, last)
+            S2[k] = max(0.0, (na["character_start_times_seconds"][q] - t0) / speed)
+            E2[k] = max(S2[k], (na["character_end_times_seconds"][q] - t0) / speed)
         else:
             S2[k] += delta
             E2[k] += delta
     log[month]["credits"] += cost
     json.dump(log, open(log_path, "w"), ensure_ascii=False, indent=2)
     open(mk, "w").write(marker)
-    print(f"첫 \"잠깐!\" 다급하게 다시 생성: {cost} 크레딧, 길이 {delta:+.2f}초, 음량 {gain:+.1f}dB (이번 달 {log[month]['credits']}/{MONTHLY_BUDGET})")
+    print(f"첫 \"잠깐!\" 위급하게 생성: {cost} 크레딧, 앞부분 {clip_len:.2f}초, 음량 {gain:+.1f}dB (이번 달 {log[month]['credits']}/{MONTHLY_BUDGET})")
     return mp3, out
 
 
