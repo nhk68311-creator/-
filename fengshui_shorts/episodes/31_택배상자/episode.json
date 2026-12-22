@@ -1,0 +1,160 @@
+{
+  "hook_title": "쌓아둔 택배 상자\\N복 길 막힌대요",
+  "gap": 0.02,
+  "voice_speed": 1.24,
+  "output": "택배상자_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "경고형",
+  "checklist": [
+    "상자는 그날 내놓기",
+    "송장 스티커 떼기",
+    "문 앞에서 뜯기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "몇 번 지키세요?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "잠깐! 현관 택배 상자 틈에, 바퀴가 알을 붙여 놓는대요!",
+      "voice_text": "[urgent] 잠깐! 현관 택배 상자 틈에, 바퀴가 알을 붙여 놓는대요!",
+      "clip": [
+        "px82130@7.5",
+        "img/a1.mp4@0",
+        "img/a2.mp4@0"
+      ],
+      "clip_secs": [
+        0.7,
+        null,
+        null
+      ],
+      "hold_after": 0,
+      "highlight": [
+        "잠깐!",
+        "택배",
+        "알을"
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": true,
+      "shake": 0.5,
+      "shake_amp": 6
+    },
+    {
+      "text": "첫 번째! 뜯은 상자는 그날 현관 밖으로 빼세요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "그날",
+        "빼세요."
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "현관은 복이 들어오는 길목이라, 쌓이면 길이 막힌대요.",
+      "clip": "img/p1.mp4",
+      "highlight": [
+        "길목이라,",
+        "막힌대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[calls out] 여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "여러분,",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 송장 스티커는 떼고 버리세요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "송장",
+        "떼고"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "이름과 주소, 전화번호가 적혀 있대요.",
+      "clip": "img/p2.mp4",
+      "highlight": [
+        "이름과",
+        "주소,",
+        "전화번호가"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 상자는 문 앞에서 뜯으세요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "문",
+        "앞에서"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "골판지 틈 알주머니가, 상자째 들어올 수 있대요.",
+      "clip": "img/p3.mp4",
+      "highlight": [
+        "알주머니가,",
+        "상자째"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 밤, 송장부터 떼 보세요!",
+      "clip": "px7127",
+      "highlight": [
+        "오늘",
+        "송장부터"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px7127",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}
