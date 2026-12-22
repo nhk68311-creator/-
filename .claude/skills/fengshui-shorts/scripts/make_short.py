@@ -116,6 +116,18 @@ def pixabay_by_id(pid, cache):
     return fetch(_best(hits[0])["url"], path)
 
 
+REACT_POOL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "reaction_pool.json")
+
+
+def pick_reaction(ep_dir):
+    """"react:auto" → 놀란 인물 반응 컷 풀(assets/reaction_pool.json)에서 에피소드마다 하나를 무작위로(폴더 이름으로 고정된 난수라 다시 만들어도 같다)."""
+    import random
+    pool = json.load(open(REACT_POOL, encoding="utf-8"))["pool"]
+    e = random.Random(os.path.basename(ep_dir)).choice(pool)
+    print(f"반응 컷: {e['clip']} ({e['note']})")
+    return e["clip"]
+
+
 def source(clip, cache, ep_dir):
     """clip 형식
       12345        Mixkit 영상 ID
@@ -229,7 +241,7 @@ def spoken(line):
 
 
 SHOUT_WORD = "잠깐! "
-SHOUT_ASSET = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "shout", "shout1.mp3")
+SHOUT_ASSET = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "shout", "shout7.mp3")
 
 
 def shout_on(ep):
@@ -447,7 +459,12 @@ def shout_first(ep, out_dir, mp3, al, log_path):
     na = {"characters": list("잠깐!"), "character_start_times_seconds": [0.08, 0.2, 0.36],
           "character_end_times_seconds": [0.2, 0.36, min(na_total, 0.5)]}
     clip_len = duration(clip)
-    gain = 0.0
+    # 남과장 후보7 확정(2026-12-22): 본문 나레이션의 센 부분과 같은 크기 + 2dB 로 키워 효과음·배경음악에 묻히지 않게 한다
+    import numpy as _np
+    e_body, _h = _env(mp3)
+    e_clip, _h2 = _env(clip)
+    top_body = float(_np.percentile([v for v in e_body[:400] if v > 0], 90))
+    gain = max(-6.0, min(9.0, 20 * _np.log10(top_body / max(e_clip)) + 2.0))
     gap = ep.get("shout_gap", 0.07)
     tail = f"{out_dir}/voice_after_shout.wav"
     run(["ffmpeg", "-y", "-v", "error", "-ss", str(cut), "-i", mp3, "-ar", "44100", "-ac", "1", tail])
@@ -1052,6 +1069,8 @@ def render(ep, ep_dir, cache, fonts):
     inputs, filters = [], []
     t_acc = 0.0
     for i, (c, d, line, first) in enumerate(shots):
+        if c == "react:auto":
+            c = pick_reaction(ep_dir)
         cid, cstart = (c.split("@", 1) if isinstance(c, str) and "@" in c else (c, None))
         src = source(cid, cache, ep_dir)           # "px390367@0.3" 처럼 적으면 그 영상만 해당 초부터 쓴다
         inputs += ["-stream_loop", "-1", "-ss", str(float(cstart) if cstart is not None else line.get("start", 0.3)),
@@ -1085,6 +1104,8 @@ def render(ep, ep_dir, cache, fonts):
             inputs += ["-i", sfx(name, cache)]
             delay = max(0, int((starts[i] - (0.25 if name == "whoosh" else 0)) * 1000))
             vol = {"whoosh": 0.5, "pop": 0.7, "bell": 0.45, "coin": 0.6, "doong": 0.95, "dung": 0.85}.get(name, 1.0)
+            if i == 0 and name.startswith("file:") and shout_on(ep):
+                vol = 0.3                      # 첫 "잠깐!" 소리가 효과음에 묻히지 않게 효과음은 낮춘다(2026-12-22)
             filters.append(f"[{k}:a]volume={vol},adelay={delay}|{delay}[s{k}]")
             mix.append(f"[s{k}]"); k += 1
     filters.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[aout]")

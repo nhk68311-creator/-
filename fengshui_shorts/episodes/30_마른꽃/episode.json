@@ -21,11 +21,13 @@
       "clip": [
         "px82130@7.5",
         "img/a1.mp4@0",
-        "img/a2.mp4@0"
+        "img/a2.mp4@0",
+        "img/z2.mp4@0"
       ],
       "clip_secs": [
-        0.7,
-        null,
+        0.75,
+        1.7,
+        1.4,
         null
       ],
       "hold_after": 0,
@@ -39,7 +41,9 @@
       ],
       "zoomin": true,
       "shake": 0.5,
-      "shake_amp": 6
+      "shake_amp": 6,
+      "punch": false,
+      "cut_flash": false
     },
     {
       "text": "첫 번째! 현관·머리맡 마른 꽃은 빼세요.",
@@ -156,5 +160,5 @@
       ]
     }
   ],
-  "shout_file": "/home/user/-/fengshui_shorts/episodes/30_마른꽃/shout_옷장편.mp3"
+  "shout_file": "/home/user/-/.claude/skills/fengshui-shorts/assets/shout/shout7.mp3"
 }
