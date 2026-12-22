@@ -25,7 +25,7 @@
         "img/z2.mp4@0"
       ],
       "clip_secs": [
-        0.75,
+        1.1,
         1.7,
         1.4,
         null
@@ -41,9 +41,7 @@
       ],
       "zoomin": true,
       "shake": 0.5,
-      "shake_amp": 6,
-      "punch": false,
-      "cut_flash": false
+      "shake_amp": 6
     },
     {
       "text": "첫 번째! 현관·머리맡 마른 꽃은 빼세요.",

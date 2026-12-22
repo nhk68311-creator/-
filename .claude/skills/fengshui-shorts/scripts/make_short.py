@@ -465,7 +465,7 @@ def shout_first(ep, out_dir, mp3, al, log_path):
     e_clip, _h2 = _env(clip)
     top_body = float(_np.percentile([v for v in e_body[:400] if v > 0], 90))
     gain = max(-6.0, min(9.0, 20 * _np.log10(top_body / max(e_clip)) + 2.0))
-    gap = ep.get("shout_gap", 0.07)
+    gap = ep.get("shout_gap", 0.42)      # 톤이 달라 붙어 들리므로 본문과 0.42초 띄운다(2026-12-22 남과장)
     tail = f"{out_dir}/voice_after_shout.wav"
     run(["ffmpeg", "-y", "-v", "error", "-ss", str(cut), "-i", mp3, "-ar", "44100", "-ac", "1", tail])
     run(["ffmpeg", "-y", "-v", "error", "-i", clip, "-i", tail, "-filter_complex",
@@ -1096,7 +1096,7 @@ def render(ep, ep_dir, cache, fonts):
         if i and line is shots[i - 1][2]:
             inputs += ["-i", sfx("whoosh", cache)]
             dl = max(0, int((t - 0.2) * 1000))
-            filters.append(f"[{k}:a]volume=0.35,adelay={dl}|{dl}[s{k}]")
+            filters.append(f"[{k}:a]volume=0.5,adelay={dl}|{dl}[s{k}]")
             mix.append(f"[s{k}]"); k += 1
         t += d
     for i, line in enumerate(ep["lines"]):
