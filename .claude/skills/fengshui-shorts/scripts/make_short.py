@@ -229,6 +229,7 @@ def spoken(line):
 
 
 SHOUT_WORD = "잠깐! "
+SHOUT_ASSET = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "shout", "shout1.mp3")
 
 
 def shout_on(ep):
@@ -405,17 +406,16 @@ def _env(path, hop=0.02):
 
 
 def shout_first(ep, out_dir, mp3, al, log_path):
-    """첫 줄이 "잠깐!"으로 시작하면 그 한 마디를 [shouts] 로 따로 만들어(약 6 크레딧) 나레이션 맨 앞에 붙인다.
-    본문 TTS 에는 "잠깐!" 을 보내지 않으므로(tts_lines) 두 번 들리지 않는다. 2026-12-22 채널 주인 지시:
-    첫 "잠깐!" 은 다급·위급하게(더 크고 빠르고 숨 가쁘게), 모든 편 적용.
-    끄려면 "shout_first": false, 다른 소리는 "shout_text"."""
+    """첫 줄이 "잠깐!"으로 시작하면 확정 소리(assets/shout/shout1.mp3 = 남과장이 고른 후보1, 0.63초, 가공 없음)를
+    나레이션 맨 앞에 붙인다. 본문 TTS 에는 "잠깐!" 을 보내지 않으므로(tts_lines) 두 번 들리지 않는다.
+    끄려면 "shout_first": false, 다른 소리 파일은 "shout_file"."""
     if not shout_on(ep):
         return mp3, al
     voice_id, model = ep.get("voice_id", VOICE_ID), ep.get("voice_model", VOICE_MODEL)
     stext = ep.get("shout_text", "[shouts][urgent] 잠깐!!")
     sp = spoken_lines(ep)
     mk = f"{out_dir}/shout_done.txt"
-    marker = json.dumps([voice_id, model, stext, ep.get("voice_settings"), sp[:-1]], ensure_ascii=False)
+    marker = json.dumps([voice_id, model, "fixed1", ep.get("voice_settings"), sp[:-1]], ensure_ascii=False)
     if os.path.exists(mk) and open(mk).read() == marker:
         return mp3, al
     ch, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
@@ -424,31 +424,20 @@ def shout_first(ep, out_dir, mp3, al, log_path):
     j = i0 + 4                                             # 본문 첫 글자
     body_t = st[j]
     cut = max(0.0, body_t - 0.03)                          # 본문 첫 소리 직전부터 이어 붙인다
-    text = stext + " ..."
-    log, month = spend(len(text), log_path)
-    ep2 = dict(ep, voice_settings={"stability": 0.0})      # 가장 감정 크게(Creative)
-    cost, r = _tts_call(ep2, text, voice_id, model)
-    new = f"{out_dir}/voice_shout.mp3"
-    open(new, "wb").write(base64.b64decode(r["audio_base64"]))
-    na = r["alignment"]
-    j0 = na["characters"].index("잠")
-    last = max(k for k, c in enumerate(na["characters"]) if c in "잠깐!" and k >= j0)
-    env, hop = _env(new)                                   # 정렬 시간은 뒤쪽 여운까지 길게 잡히므로 실제 소리 구간은 에너지로 찾는다
-    pk = max(env)
-    on = [i for i, v in enumerate(env) if v > pk * 0.06]
-    t0 = max(0.0, on[0] * hop - 0.03)
-    nend = on[-1] * hop + hop + 0.04
-    # 본문 첫 소리도 같은 방식으로(본문 TTS 에는 "잠깐!" 이 없으므로 처음 나는 소리가 본문 첫 글자)
+    # 남과장 확정(2026-12-22): 후보1 소리를 그대로 쓴다(assets/shout/shout1.mp3, 속도·음량 증폭 없음). 매번 새로 만들지 않아 크레딧 0.
+    fixed = ep.get("shout_file", SHOUT_ASSET)
+    cost, month, log = 0, None, None
+    clip = f"{out_dir}/voice_shout_trim.wav"
     env2, hop2 = _env(mp3)
     k1 = next((i for i, v in enumerate(env2) if v > max(env2) * 0.06), 0)
     cut = max(0.0, k1 * hop2 - 0.04)
-    speed = ep.get("shout_speed", 1.18)                    # 숨 가쁘게 조금 빠르게
-    clip = f"{out_dir}/voice_shout_trim.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-ss", str(t0), "-i", new, "-t", str(nend - t0 + 0.08),
-         "-af", f"atempo={speed},afade=t=in:d=0.008,areverse,afade=t=in:d=0.04,areverse", "-ar", "44100", "-ac", "1", clip])
+    run(["ffmpeg", "-y", "-v", "error", "-i", fixed, "-ar", "44100", "-ac", "1", clip])
+    na_total = duration(clip)
+    j0, last, t0, speed = 0, 2, 0.0, 1.0
+    na = {"characters": list("잠깐!"), "character_start_times_seconds": [0.08, 0.2, 0.36],
+          "character_end_times_seconds": [0.2, 0.36, min(na_total, 0.5)]}
     clip_len = duration(clip)
-    a, b = _mean_db(mp3, cut, 6), _mean_db(clip)
-    gain = max(-6.0, min(8.0, a - b + 4.0)) if a is not None and b is not None else 0.0   # 외치는 느낌: 본문보다 4dB 크게
+    gain = 0.0
     gap = ep.get("shout_gap", 0.07)
     tail = f"{out_dir}/voice_after_shout.wav"
     run(["ffmpeg", "-y", "-v", "error", "-ss", str(cut), "-i", mp3, "-ar", "44100", "-ac", "1", tail])
@@ -470,10 +459,8 @@ def shout_first(ep, out_dir, mp3, al, log_path):
         else:
             S2[k] += delta
             E2[k] += delta
-    log[month]["credits"] += cost
-    json.dump(log, open(log_path, "w"), ensure_ascii=False, indent=2)
     open(mk, "w").write(marker)
-    print(f"첫 \"잠깐!\" 위급하게 생성: {cost} 크레딧, 앞부분 {clip_len:.2f}초, 음량 {gain:+.1f}dB (이번 달 {log[month]['credits']}/{MONTHLY_BUDGET})")
+    print(f"첫 \"잠깐!\" 고정 소리(후보1) 사용: {cost} 크레딧, 앞부분 {clip_len:.2f}초, 음량 {gain:+.1f}dB")
     return mp3, out
 
 
@@ -874,7 +861,7 @@ def make_ass(ep, timing, words, end, path):
             segs[-1].append(w)
         cs = [c for sg in segs for c in chunks(sg, ep.get("sub_max_chars", 7))]   # 7자: 오른쪽 좋아요·댓글 버튼에 덜 가리게
         if alert:
-            a0 = max(0.0, alert[1] - 0.05)
+            a0 = max(0.0, alert[1] - 0.08)
             a1 = max(a0 + 0.6, (cs[0][0][1] - 0.05) if cs else alert[2] + 0.5)
             if cs:
                 a1 = min(a1, cs[0][0][1] - 0.05)
