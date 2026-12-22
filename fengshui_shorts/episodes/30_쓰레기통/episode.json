@@ -1,0 +1,159 @@
+{
+  "hook_title": "쓰레기통 넘치면\\N돈 샙니다",
+  "gap": 0.03,
+  "voice_speed": 1.08,
+  "output": "쓰레기통_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "경고형",
+  "checklist": [
+    "뚜껑 꼭 닫기",
+    "가득 차기 전 비우기",
+    "식탁 옆에서 치우기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "우리 집은 몇 번?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "잠깐! 쓰레기통 넘치면, 이번 달 돈이 샙니다!",
+      "voice_text": "[shouts] 잠깐! [urgent] 쓰레기통 넘치면, 이번 달 돈이 샙니다!",
+      "clip": [
+        "px82130@7.5",
+        "img/a1.mp4@0",
+        "px135138@0"
+      ],
+      "clip_secs": [
+        1.0,
+        1.0,
+        null
+      ],
+      "hold_after": 0.1,
+      "highlight": [
+        "쓰레기통",
+        "돈",
+        "샙니다!"
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": true,
+      "shake": 0.5,
+      "shake_amp": 6
+    },
+    {
+      "text": "첫 번째! 뚜껑은 꼭 닫으세요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "뚜껑은",
+        "닫으세요."
+      ],
+      "start": 0,
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "열린 통은, 복을 쫓아낸대요.",
+      "clip": "img/r1.mp4",
+      "highlight": [
+        "열린",
+        "쫓아낸대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "잠깐! 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[shouts] 잠깐! [calls out] 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "잠깐!",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 가득 차기 전에 비우세요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "가득",
+        "비우세요."
+      ],
+      "start": 0,
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "넘치면, 돈이 새는 자리래요.",
+      "clip": "img/r2.mp4",
+      "highlight": [
+        "넘치면,",
+        "돈이"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 식탁 옆에서는 치우세요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "식탁",
+        "치우세요."
+      ],
+      "start": 0,
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ]
+    },
+    {
+      "text": "식탁 옆 쓰레기는, 재물운을 깎아요.",
+      "clip": "img/r3.mp4",
+      "highlight": [
+        "식탁",
+        "재물운을"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 밤, 쓰레기통부터 비우세요!",
+      "clip": "img/f1.mp4",
+      "highlight": [
+        "오늘",
+        "비우세요!"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px7127",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}
