@@ -755,6 +755,8 @@ def make_ass(ep, timing, words, end, path):
         alert = None
         if li == 0 and ep.get("alert_word", True) and len(ws) > 1 and ws[0][0].startswith("잠깐"):
             alert, ws = ws[0], ws[1:]          # "잠깐!"은 따로 크고 눈에 띄게(후킹)
+        elif li == 0 and ep.get("alert_text"):  # 나레이션에는 없고 화면에만 큰 글자("잠깐!")를 0.05~0.8초 띄운다(30편 마른꽃)
+            alert = (ep["alert_text"], 0.1, 0.8)
         # "sub_break_before": ["꺼내"] → 그 단어 앞에서 자막을 끊는다(한 덩어리로 읽히는 말을 붙여 두려고, 24편 마케터)
         brk, segs = set(line.get("sub_break_before", [])), [[]]
         for w in ws:
@@ -767,6 +769,8 @@ def make_ass(ep, timing, words, end, path):
             a1 = max(a0 + 0.6, (cs[0][0][1] - 0.05) if cs else alert[2] + 0.5)
             if cs:
                 a1 = min(a1, cs[0][0][1] - 0.05)
+            if ep.get("alert_text"):
+                a0, a1 = 0.05, 0.85
             hit = (r"{\an5\pos(540,860)\fscx300\fscy300\frz-8\alpha&HFF&"
                    r"\t(0,50,\alpha&H00&)\t(0,110,\fscx100\fscy100\frz5)"
                    r"\t(110,170,\fscx118\fscy118\frz-3)\t(170,260,\fscx100\fscy100\frz0)"
