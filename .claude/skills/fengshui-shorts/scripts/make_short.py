@@ -368,6 +368,65 @@ def tts(ep, out_dir, log_path):
     return mp3, al
 
 
+def shout_first(ep, out_dir, mp3, al, log_path):
+    """첫 줄이 "잠깐!"으로 시작하면 그 한 마디만 [shouts] 태그로 따로 만들어(약 6 크레딧) 다급하게 소리치듯 바꿔 끼운다.
+    (2026-12-22 채널 주인 지시: 첫 시작 "잠깐!" 나레이션은 다급하게, 모든 편 적용.) 나머지 나레이션·길이는 그대로 두고
+    정렬 시간만 바뀐 길이만큼 민다. 끄려면 "shout_first": false."""
+    if ep.get("shout_first", True) is False or not ep["lines"][0]["text"].startswith("잠깐!"):
+        return mp3, al
+    sp = spoken_lines(ep)
+    voice_id, model = ep.get("voice_id", VOICE_ID), ep.get("voice_model", VOICE_MODEL)
+    mk = f"{out_dir}/shout_done.txt"
+    marker = json.dumps([voice_id, model, ep.get("shout_text", "[shouts] 잠깐!"), sp[:-1]], ensure_ascii=False)
+    if os.path.exists(mk) and open(mk).read() == marker:
+        return mp3, al
+    ch, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+    i0 = ch.index("잠")
+    i1 = i0 + 2                                            # '!' 위치 (잠, 깐, !)
+    assert ch[i1] == "!", "첫 줄 정렬에서 '잠깐!'을 못 찾았습니다"
+    cut = round((en[i1] + st[i1 + 1]) / 2, 3)              # '!' 와 다음 글자 사이 가운데
+    text = ep.get("shout_text", "[shouts] 잠깐!") + " ..."
+    log, month = spend(len(text), log_path)
+    cost, r = _tts_call(ep, text, voice_id, model)
+    new = f"{out_dir}/voice_shout.mp3"
+    open(new, "wb").write(base64.b64decode(r["audio_base64"]))
+    na = r["alignment"]
+    j0 = na["characters"].index("잠")
+    nend = na["character_end_times_seconds"][j0 + 2]
+    lead_s = na["character_start_times_seconds"][j0]
+    # 소리치는 부분만(앞 무음 없이 0.05초 앞부터 '!' 끝 + 0.06초), 뒤에 원래 자리의 쉼을 이어 붙인다
+    t0 = max(0.0, lead_s - 0.05)
+    clip = f"{out_dir}/voice_shout_trim.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-ss", str(t0), "-i", new, "-t", str(nend - t0 + 0.06),
+         "-af", "afade=t=in:d=0.01,areverse,afade=t=in:d=0.03,areverse", "-ar", "44100", "-ac", "1", clip])
+    clip_len = nend - t0 + 0.06
+    a, b = _mean_db(mp3, cut, 6), _mean_db(clip)
+    gain = max(-6.0, min(6.0, a - b + 2.0)) if a is not None and b is not None else 0.0   # 외치는 느낌: 본문보다 2dB 크게
+    tail = f"{out_dir}/voice_after_shout.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-ss", str(cut), "-i", mp3, "-ar", "44100", "-ac", "1", tail])
+    run(["ffmpeg", "-y", "-v", "error", "-i", clip, "-i", tail, "-filter_complex",
+         f"[0:a]volume={gain:.2f}dB[a];[a][1:a]concat=n=2:v=0:a=1", "-c:a", "libmp3lame", "-b:a", "128k", mp3 + ".new.mp3"])
+    os.replace(mp3 + ".new.mp3", mp3)
+    delta = clip_len - cut
+    out = {k: list(v) for k, v in al.items() if k in ("characters", "character_start_times_seconds", "character_end_times_seconds")}
+    S2, E2 = out["character_start_times_seconds"], out["character_end_times_seconds"]
+    for k in range(len(S2)):
+        if k <= i1:
+            if k < i0:
+                S2[k] = E2[k] = 0.0                      # 오디오 태그 글자(소리 안 남)
+            else:
+                S2[k] = na["character_start_times_seconds"][j0 + k - i0] - t0
+                E2[k] = na["character_end_times_seconds"][j0 + k - i0] - t0
+        else:
+            S2[k] += delta
+            E2[k] += delta
+    log[month]["credits"] += cost
+    json.dump(log, open(log_path, "w"), ensure_ascii=False, indent=2)
+    open(mk, "w").write(marker)
+    print(f"첫 \"잠깐!\" 다급하게 다시 생성: {cost} 크레딧, 길이 {delta:+.2f}초, 음량 {gain:+.1f}dB (이번 달 {log[month]['credits']}/{MONTHLY_BUDGET})")
+    return mp3, out
+
+
 def words_with_times(ep, align):
     """문장별 [(어절, 시작, 끝)] 목록 (원본 음성 기준). 오디오 태그 글자는 건너뛴다."""
     st, en = align["character_start_times_seconds"], align["character_end_times_seconds"]
@@ -910,6 +969,8 @@ def render(ep, ep_dir, cache, fonts):
     out_dir = f"{ep_dir}/build"
     os.makedirs(out_dir, exist_ok=True)
     raw, align = tts(ep, out_dir, os.path.join(os.path.dirname(cache), "credits_log.json"))
+    raw, align = shout_first(ep, out_dir, raw, align, os.path.join(os.path.dirname(cache), "credits_log.json"))
+    json.dump(align, open(f"{out_dir}/align.json", "w"), ensure_ascii=False)
     stt_dir = out_dir
     if ep.get("raw_cut"):      # TTS 가 단어를 두 번 읽는 등 군더더기를 낸 구간을 원본에서 잘라 낸다(크레딧 0)
         raw, stt_dir = cut_raw(raw, ep["raw_cut"], out_dir)
