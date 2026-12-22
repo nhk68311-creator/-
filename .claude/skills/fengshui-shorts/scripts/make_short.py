@@ -1082,8 +1082,12 @@ def render(ep, ep_dir, cache, fonts):
     filters.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[cat]")
     # 하단 진행 바
     inputs += ["-f", "lavfi", "-i", f"color=c=0xFFE500:s={W}x14:r={FPS}:d={end:.3f}"]
-    filters.append(f"[cat][{n}:v]overlay=x='-w+w*t/{end:.3f}':y={H-14}:shortest=1,"
-                   f"subtitles={ass}:fontsdir={fonts}[vout]")
+    # 노란 진행 바는 2026-12-22 남과장 요청으로 기본 끔(켜려면 "progress_bar": true)
+    if ep.get("progress_bar", False):
+        filters.append(f"[cat][{n}:v]overlay=x='-w+w*t/{end:.3f}':y={H-14}:shortest=1,"
+                       f"subtitles={ass}:fontsdir={fonts}[vout]")
+    else:
+        filters.append(f"[cat]subtitles={ass}:fontsdir={fonts}[vout]")
     # 오디오 1단계: 나레이션 + 효과음 (배경음악은 마지막 단계에서 따로 붙인다)
     ai = n + 1
     inputs += ["-i", voice]
