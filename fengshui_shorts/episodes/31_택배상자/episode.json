@@ -16,23 +16,23 @@
   "outro_caption": "몇 번 지키세요?\\N댓글로 번호만\\N남겨 주세요!",
   "lines": [
     {
-      "text": "잠깐! 현관 택배 상자 틈에, 바퀴가 알을 붙여 놓는대요!",
-      "voice_text": "[urgent] 잠깐! 현관 택배 상자 틈에, 바퀴가 알을 붙여 놓는대요!",
+      "text": "잠깐! 뜯은 택배 상자, 현관에 그냥 두셨죠?",
+      "voice_text": "[urgent] 잠깐! 뜯은 택배 상자, 현관에 그냥 두셨죠?",
       "clip": [
-        "px82130@7.5",
-        "img/a1.mp4@0",
-        "img/a2.mp4@0"
+        "react:auto",
+        "img/z3.mp4@0",
+        "img/a1.mp4@0"
       ],
       "clip_secs": [
-        0.7,
-        null,
+        1.05,
+        1.3,
         null
       ],
       "hold_after": 0,
       "highlight": [
         "잠깐!",
         "택배",
-        "알을"
+        "두셨죠?"
       ],
       "sfx": [
         "file:느낌표.mp3"
