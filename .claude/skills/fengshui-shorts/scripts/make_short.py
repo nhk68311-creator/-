@@ -12,7 +12,7 @@ episode.json 하나로 다음을 자동 처리한다.
   작업폴더(episodes 의 상위 폴더)에 .cache/ 와 credits_log.json 이 생긴다.
   다른 위치를 쓰려면 환경변수 SHORTS_WORK 로 지정.
 """
-import base64, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import shutil, base64, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 
 W, H, FPS = 1080, 1920, 30
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -415,9 +415,20 @@ def shout_first(ep, out_dir, mp3, al, log_path):
     stext = ep.get("shout_text", "[shouts][urgent] 잠깐!!")
     sp = spoken_lines(ep)
     mk = f"{out_dir}/shout_done.txt"
-    marker = json.dumps([voice_id, model, "fixed1", ep.get("voice_settings"), sp[:-1]], ensure_ascii=False)
+    fixed = ep.get("shout_file", SHOUT_ASSET)
+    marker = json.dumps([voice_id, model, os.path.basename(fixed), ep.get("voice_settings"), sp[:-1]], ensure_ascii=False)
     if os.path.exists(mk) and open(mk).read() == marker:
         return mp3, al
+    # 붙이기 전 본문(잠깐 없는 나레이션)을 보관해 두면 다른 "잠깐" 소리로 바꿀 때 나레이션을 다시 만들지 않아도 된다(크레딧 0)
+    bk, bm, ba = f"{out_dir}/body_key.txt", f"{out_dir}/voice_body.mp3", f"{out_dir}/align_body.json"
+    vk = open(f"{out_dir}/voice_key.txt").read() if os.path.exists(f"{out_dir}/voice_key.txt") else ""
+    if os.path.exists(bk) and open(bk).read() == vk and os.path.exists(bm) and os.path.exists(ba):
+        shutil.copy(bm, mp3)
+        al = json.load(open(ba))
+    else:
+        shutil.copy(mp3, bm)
+        json.dump(al, open(ba, "w"), ensure_ascii=False)
+        open(bk, "w").write(vk)
     ch, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
     i0 = ch.index("잠")
     assert "".join(ch[i0:i0 + 4]) == SHOUT_WORD, "정렬에 '잠깐! ' 자리가 없습니다"
@@ -425,7 +436,6 @@ def shout_first(ep, out_dir, mp3, al, log_path):
     body_t = st[j]
     cut = max(0.0, body_t - 0.03)                          # 본문 첫 소리 직전부터 이어 붙인다
     # 남과장 확정(2026-12-22): 후보1 소리를 그대로 쓴다(assets/shout/shout1.mp3, 속도·음량 증폭 없음). 매번 새로 만들지 않아 크레딧 0.
-    fixed = ep.get("shout_file", SHOUT_ASSET)
     cost, month, log = 0, None, None
     clip = f"{out_dir}/voice_shout_trim.wav"
     env2, hop2 = _env(mp3)
