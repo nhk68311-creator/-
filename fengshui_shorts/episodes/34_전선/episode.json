@@ -1,0 +1,156 @@
+{
+  "hook_title": "러그 밑 전선 있으면\\N돈이 샌대요",
+  "voice_speed": 1.0,
+  "output": "전선_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "경고형",
+  "checklist": [
+    "러그 밑 전선 빼기",
+    "안 쓰는 충전기 뽑기",
+    "멀티탭 먼지 닦기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "몇 번 지키세요?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "러그 밑에 전선 숨겨 두면, 돈이 샌대요.",
+      "clip": [
+        "img/z1.mp4@0",
+        "img/a1.mp4@0"
+      ],
+      "clip_secs": [
+        1.6,
+        null
+      ],
+      "highlight": [
+        "러그",
+        "전선",
+        "샌대요."
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": true,
+      "shake": 0.5,
+      "shake_amp": 6
+    },
+    {
+      "text": "첫 번째! 러그나 카펫 밑 전선부터 꺼내세요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "러그나",
+        "전선부터"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "눌린 선은 열이 갈 데가 없어 위험하고, 기운도 갇힌대요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "위험하고,",
+        "갇힌대요."
+      ],
+      "start": 4,
+      "cut_flash": false
+    },
+    {
+      "text": "여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[calls out] 여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "여러분,",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 안 쓰는 충전기는 콘센트에서 뽑으세요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "충전기는",
+        "뽑으세요."
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "꽂혀만 있어도 열이 나서, 기운도 새 나간대요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "열이",
+        "새"
+      ],
+      "start": 4,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 멀티탭에 쌓인 먼지를 닦아 주세요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "멀티탭에",
+        "먼지를"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "먼지가 불씨가 되기도 해서, 복까지 태운대요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "불씨가",
+        "태운대요."
+      ],
+      "start": 4,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 집에 가시면, 러그 밑부터 꼭 확인해 보세요!",
+      "clip": 5009,
+      "highlight": [
+        "오늘",
+        "러그",
+        "꼭"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": 5009,
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ],
+  "title_instant": true
+}
