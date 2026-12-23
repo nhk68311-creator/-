@@ -789,7 +789,7 @@ def checklist_preview_events(labels, starts, last, end, Y0, DY, FS, x, coin=()):
     return ev
 
 
-def title_events(hook, end):
+def title_events(hook, end, instant=False):
     """상단 제목: 1줄째 흰색이 위에서 미끄러져 내려오고, 2줄째 노란 큰 글씨가
     튕기듯 등장한 뒤 2초마다 살짝 두근거린다."""
     parts = hook.replace("\n", r"\N").split(r"\N")
@@ -797,15 +797,18 @@ def title_events(hook, end):
     if len(parts) > 1:
         top, main = parts[0], " ".join(parts[1:])
         ev.append(f"Dialogue: 1,{ass_time(0)},{T},TitleTop,,0,0,0,,"
-                  r"{\an8\move(540,120,540,190,0,260)\fad(200,0)}" + top)
+                  + (r"{\an8\pos(540,190)}" if instant else r"{\an8\move(540,120,540,190,0,260)\fad(200,0)}") + top)
     else:
         main = parts[0]
     pulse = "".join(rf"\t({t},{t+150},\fscx109\fscy109)\t({t+150},{t+320},\fscx100\fscy100)"
                     for t in range(2000, int(end * 1000) - 400, 2000))
-    ev.append(f"Dialogue: 1,{ass_time(0.12)},{T},TitleMain,,0,0,0,,"
-              r"{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&"
-              r"\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)"
-              r"\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)"
+    intro = (r"{\an8\pos(540,300)\fscx100\fscy100"
+             if instant else
+             r"{\an8\pos(540,300)\fscx30\fscy30\frz-8\alpha&HFF&"
+             r"\t(0,60,\alpha&H00&)\t(0,220,\fscx118\fscy118\frz3)"
+             r"\t(220,360,\fscx96\fscy96\frz0)\t(360,460,\fscx100\fscy100)")
+    ev.append(f"Dialogue: 1,{ass_time(0 if instant else 0.12)},{T},TitleMain,,0,0,0,,"
+              + intro
               + (rf"\fs{int(124 * 7.5 / len(main))}" if len(main) > 8 else "")
               + pulse + "}" + main)
     return ev
@@ -938,7 +941,7 @@ def make_ass(ep, timing, words, end, path):
                   r"\t(0,180,\fscx110\fscy110)\t(180,300,\fscx100\fscy100)}" + cap)
     hook = ep.get("hook_title")
     if hook:
-        ev += title_events(hook, end)
+        ev += title_events(hook, end, ep.get("title_instant", False))
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
