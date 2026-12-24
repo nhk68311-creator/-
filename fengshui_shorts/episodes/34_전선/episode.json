@@ -18,7 +18,7 @@
     {
       "text": "잠깐! 러그 밑에 전선, 숨겨 두셨죠?",
       "clip": [
-        "px129427@1.0",
+        "px135138@0",
         "img/z1.mp4@0",
         "img/a1.mp4@0"
       ],
@@ -35,7 +35,7 @@
       "sfx": [
         "file:느낌표.mp3"
       ],
-      "zoomin": true,
+      "zoomin": false,
       "shake": 0.5,
       "shake_amp": 6,
       "voice_text": "[urgent] 잠깐! 러그 밑에 전선, 숨겨 두셨죠?",
