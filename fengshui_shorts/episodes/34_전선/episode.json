@@ -57,12 +57,12 @@
     },
     {
       "text": "눌린 선은 열이 갈 데가 없어 위험하고, 기운도 갇힌대요.",
-      "clip": "img/z1.mp4",
+      "clip": "px4975",
       "highlight": [
         "위험하고,",
         "갇힌대요."
       ],
-      "start": 4,
+      "start": 0.5,
       "cut_flash": false
     },
     {
@@ -95,12 +95,12 @@
     },
     {
       "text": "꽂혀만 있어도 열이 나서, 기운도 새 나간대요.",
-      "clip": "img/z2.mp4",
+      "clip": "px8501",
       "highlight": [
         "열이",
         "새"
       ],
-      "start": 4,
+      "start": 3,
       "cut_flash": false
     },
     {
@@ -119,12 +119,12 @@
     },
     {
       "text": "먼지가 불씨가 되기도 해서, 복까지 태운대요.",
-      "clip": "img/z3.mp4",
+      "clip": "px9376",
       "highlight": [
         "불씨가",
         "태운대요."
       ],
-      "start": 4,
+      "start": 1,
       "cut_flash": false
     },
     {
