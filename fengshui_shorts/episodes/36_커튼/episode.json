@@ -1,0 +1,162 @@
+{
+  "hook_title": "낮에도 커튼 꽁꽁?\\N기운이 갇힌대요",
+  "voice_speed": 1.0,
+  "output": "커튼_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "경고형",
+  "checklist": [
+    "낮에 커튼 활짝",
+    "커튼 끝 바닥에서 띄우기",
+    "커튼 뒤 짐 치우기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "몇 번 지키세요?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "잠깐! 사생활 지킨다고, 낮에도 커튼 닫아 두셨죠?",
+      "clip": [
+        "img/p1.mp4@0",
+        "img/a1.mp4@0",
+        "img/z1.mp4@0"
+      ],
+      "clip_secs": [
+        1.05,
+        1.3,
+        null
+      ],
+      "highlight": [
+        "잠깐!",
+        "낮에도",
+        "두셨죠?"
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": false,
+      "shake": 0.5,
+      "shake_amp": 6,
+      "voice_text": "[urgent] 잠깐! 사생활 지킨다고, 낮에도 커튼 닫아 두셨죠?",
+      "hold_after": 0
+    },
+    {
+      "text": "첫 번째! 낮에 한 번은, 커튼을 활짝 걷으세요.",
+      "clip": "img/z1.mp4",
+      "highlight": [
+        "낮에",
+        "활짝"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "해가 안 드는 방은, 기운이 가라앉는대요.",
+      "clip": "px122355",
+      "highlight": [
+        "해가",
+        "가라앉는대요."
+      ],
+      "start": 0.5,
+      "cut_flash": false
+    },
+    {
+      "text": "여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[calls out] 여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "여러분,",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 커튼 끝이 바닥에 끌리지 않게 하세요.",
+      "clip": "img/z2.mp4",
+      "highlight": [
+        "커튼",
+        "끌리지"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "끌리는 커튼은 먼지와 습기를 머금어서, 기운이 눅눅해진대요.",
+      "clip": "px128321",
+      "highlight": [
+        "먼지와",
+        "눅눅해진대요."
+      ],
+      "start": 1,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 커튼 뒤에, 안 보인다고 짐을 숨기지 마세요.",
+      "clip": "img/z3.mp4",
+      "highlight": [
+        "커튼",
+        "숨기지"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "안 보인다고 둔 짐이, 가장 오래 묵은 기운을 만든대요.",
+      "clip": "px169000",
+      "highlight": [
+        "짐이,",
+        "묵은"
+      ],
+      "start": 1,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 밤, 커튼 뒤부터 한번 들춰 보세요!",
+      "clip": "px269567",
+      "highlight": [
+        "오늘",
+        "밤,",
+        "커튼",
+        "뒤부터"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px269567",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ],
+      "start": 3
+    }
+  ],
+  "title_instant": true
+}
