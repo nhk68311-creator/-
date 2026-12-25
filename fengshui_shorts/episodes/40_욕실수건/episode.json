@@ -1,0 +1,165 @@
+{
+  "hook_title": "욕실에 젖은 수건?\\N눅눅해진대요",
+  "voice_speed": 1.0,
+  "output": "욕실수건_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "경고형",
+  "checklist": [
+    "젖은 수건 밖에서",
+    "발매트 세워 두기",
+    "샴푸 통 걸어 두기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "몇 번 지키세요?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "잠깐! 젖은 수건, 욕실에 걸어 두면 오히려 안 마른다는 거, 아셨나요?",
+      "clip": [
+        "px82130@7.5",
+        "35928",
+        "px34327"
+      ],
+      "clip_secs": [
+        1.05,
+        1.3,
+        null
+      ],
+      "highlight": [
+        "잠깐!",
+        "오히려",
+        "아셨나요?"
+      ],
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": false,
+      "shake": 0.5,
+      "shake_amp": 6,
+      "voice_text": "[urgent] 잠깐! 젖은 수건, 욕실에 걸어 두면 오히려 안 마른다는 거, 아셨나요?",
+      "hold_after": 0
+    },
+    {
+      "text": "첫 번째! 젖은 수건은, 욕실 밖에서 말리세요.",
+      "clip": "px125961",
+      "highlight": [
+        "젖은",
+        "밖에서"
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "좁고 습한 욕실에선 수건이 잘 안 마르는데, 물기가 머무는 곳엔 기운도 탁해진대요.",
+      "clip": "px34327",
+      "highlight": [
+        "잘",
+        "안",
+        "탁해진대요."
+      ],
+      "start": 0.5,
+      "cut_flash": false
+    },
+    {
+      "text": "여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "voice_text": "[calls out] 여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": 13925,
+      "highlight": [
+        "여러분,",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ]
+    },
+    {
+      "text": "두 번째! 욕실 발매트는, 쓰고 나면 세워 두세요.",
+      "clip": "4197",
+      "highlight": [
+        "발매트",
+        "세워"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "눌린 매트 아래에 물이 고이면, 그 자리가 눅눅해져서 기운이 정체된대요.",
+      "clip": "px3967",
+      "highlight": [
+        "물이",
+        "고이면,",
+        "정체된대요."
+      ],
+      "start": 1,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 샴푸 통은, 바닥에 두지 말고 걸어서 보관하세요.",
+      "clip": "px34051",
+      "highlight": [
+        "샴푸",
+        "걸어서"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "바닥에 닿은 통 밑에 물이 고여서, 습한 기운이 맴돈대요.",
+      "clip": "px34051",
+      "highlight": [
+        "통",
+        "밑에",
+        "맴돈대요."
+      ],
+      "start": 0.3,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 밤, 욕실 수건부터 밖으로 꺼내 보세요!",
+      "clip": "px271161",
+      "highlight": [
+        "오늘",
+        "밤,",
+        "수건부터",
+        "밖으로"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px271161",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ],
+      "start": 3
+    }
+  ],
+  "title_instant": true
+}
