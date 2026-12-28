@@ -1,0 +1,168 @@
+{
+  "hook_title": "멈춘 시계 추억이라 걸어 두면\\N집 시간도 멈춘대요",
+  "voice_speed": 1.1,
+  "output": "벽시계_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "경고형",
+  "title_instant": true,
+  "progress_bar": false,
+  "checklist": [
+    "고치지 말고 내리기",
+    "추억 시계는 상자에",
+    "빈 자리엔 움직이는 시계"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "몇 번 지키세요?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "추억이라 걸어 둔 멈춘 벽시계, 집의 시간도 같이 멈추게 한대요.",
+      "clip": [
+        "img/a1.mp4",
+        "img/a2.mp4",
+        "img/a3.mp4"
+      ],
+      "highlight": [
+        "멈춘",
+        "멈추게"
+      ],
+      "start": 0,
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": false,
+      "shake": 0.5,
+      "shake_amp": 6,
+      "voice_text": "[urgent] 추억이라 걸어 둔 멈춘 벽시계, 집의 시간도 같이 멈추게 한대요.",
+      "clip_secs": [
+        1.4,
+        0.95,
+        null
+      ]
+    },
+    {
+      "text": "벽시계는, 집 안 기운이 흐르는 박자래요.",
+      "clip": "img/a1.mp4",
+      "highlight": [
+        "박자래요."
+      ],
+      "start": 0
+    },
+    {
+      "text": "첫 번째! 굳이 고치려 하지 마세요. 추억이면 벽에서만 내리세요.",
+      "clip": "img/a3.mp4",
+      "highlight": [
+        "고치려",
+        "내리세요."
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "늘 같은 시각을 가리키면, 눈에 들어올 때마다 기운도 그 자리에 머문대요.",
+      "clip": "img/a2.mp4",
+      "highlight": [
+        "같은",
+        "머문대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": "13925",
+      "highlight": [
+        "여러분,",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ],
+      "voice_text": "[calls out] 여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!"
+    },
+    {
+      "text": "두 번째! 상자에 담아, 서랍에 두세요.",
+      "clip": "img/a4.mp4",
+      "highlight": [
+        "상자에",
+        "서랍에"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "간직하되, 눈에 안 띄는 곳이 좋대요.",
+      "clip": "img/a1.mp4",
+      "highlight": [
+        "간직하되,",
+        "안",
+        "띄는"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 비운 자리엔, 움직이는 시계를 거세요.",
+      "clip": "img/p1.mp4",
+      "highlight": [
+        "비운",
+        "움직이는"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "초침이 도는 시계가, 집 안 공기를 가볍게 해 준대요.",
+      "clip": "img/p2.mp4",
+      "highlight": [
+        "초침이",
+        "가볍게"
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 집에 가시면, 멈춘 시계부터 내려서 상자에 담아 보세요!",
+      "clip": "img/a1.mp4",
+      "highlight": [
+        "오늘",
+        "내려서"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px233867",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}
