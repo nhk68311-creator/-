@@ -17,8 +17,15 @@ FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 
 
 def get(url, timeout=60):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return r.read()
+    import time
+    for i in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == 5:
+                raise
+            time.sleep(40 * (i + 1))
 
 
 def pixabay(q):

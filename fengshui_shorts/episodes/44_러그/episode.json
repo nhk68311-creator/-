@@ -1,0 +1,159 @@
+{
+  "hook_title": "러그 모서리 말려 있으면\\N복이 걸려 넘어진대요",
+  "voice_speed": 1.2,
+  "output": "러그_shorts.mp4",
+  "intro_pad": 0.1,
+  "hook_type": "경고형",
+  "title_instant": true,
+  "progress_bar": false,
+  "checklist": [
+    "말린 모서리 펴기",
+    "가구 다리 반만 걸치지 않기",
+    "러그 밑 먼지 쓸어 넣지 않기"
+  ],
+  "checklist_num": "1.",
+  "checklist_y0": 1375,
+  "checklist_dy": 110,
+  "checklist_coin_neutral": false,
+  "outro_caption": "몇 번 지키세요?\\N댓글로 번호만\\N남겨 주세요!",
+  "lines": [
+    {
+      "text": "러그 모서리 하나가, 들어오던 복을 넘어뜨린대요.",
+      "clip": "img/a1.mp4",
+      "highlight": [
+        "모서리",
+        "넘어뜨린대요."
+      ],
+      "start": 0,
+      "sfx": [
+        "file:느낌표.mp3"
+      ],
+      "zoomin": false,
+      "shake": 0.5,
+      "shake_amp": 6,
+      "voice_text": "[urgent] 러그 모서리 하나가, 들어오던 복을 넘어뜨린대요."
+    },
+    {
+      "text": "러그는, 거실에서 기운이 지나가는 길목이래요.",
+      "clip": "img/a4.mp4",
+      "highlight": [
+        "길목이래요."
+      ],
+      "start": 0
+    },
+    {
+      "text": "첫 번째! 모서리가 말린 러그는, 펴세요.",
+      "clip": "img/a1.mp4",
+      "highlight": [
+        "말린",
+        "펴세요."
+      ],
+      "badge": "01",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "말린 모서리에 발이 걸리듯, 들어오던 복도 걸려 넘어진대요.",
+      "clip": "img/p1.mp4",
+      "highlight": [
+        "복도",
+        "넘어진대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!",
+      "clip": "13925",
+      "highlight": [
+        "여러분,",
+        "황금",
+        "동전",
+        "도움이"
+      ],
+      "sfx": [
+        "coin"
+      ],
+      "voice_text": "[calls out] 여러분, 황금 동전 두 번 터치하면, 저에게 많은 도움이 됩니다!"
+    },
+    {
+      "text": "두 번째! 소파나 의자 다리를, 러그에 반만 걸치지 마세요.",
+      "clip": "img/a2.mp4",
+      "highlight": [
+        "반만",
+        "걸치지"
+      ],
+      "badge": "02",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "한쪽만 눌려 기울면, 집안 기운도 한쪽으로 쏠린대요.",
+      "clip": "img/p2.mp4",
+      "highlight": [
+        "기울면,",
+        "쏠린대요."
+      ],
+      "start": 0,
+      "cut_flash": false
+    },
+    {
+      "text": "세 번째! 러그 밑으로, 먼지를 쓸어 넣지 마세요.",
+      "clip": "img/a3.mp4",
+      "highlight": [
+        "러그",
+        "먼지를"
+      ],
+      "badge": "03",
+      "sfx": [
+        "whoosh",
+        "bell"
+      ],
+      "start": 0
+    },
+    {
+      "text": "눌려 숨은 먼지는, 집 기운을 탁하게 한대요.",
+      "clip": "px34821",
+      "highlight": [
+        "숨은",
+        "탁하게"
+      ],
+      "start": 1,
+      "cut_flash": false
+    },
+    {
+      "text": "오늘 집에 가시면, 러그 모서리부터 꼭 펴 보세요! 발끝으로 눌러 평평한지 확인하세요.",
+      "clip": "img/a4.mp4",
+      "highlight": [
+        "오늘",
+        "모서리부터",
+        "꼭"
+      ],
+      "start": 0,
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    },
+    {
+      "text": "우리 집에 복 막는 자리! 아직 더 있습니다! 구독하시고, 다음 풍수 꿀팁도 놓치지 마세요!",
+      "clip": "px233867",
+      "highlight": [
+        "복",
+        "아직",
+        "구독하시고,",
+        "꿀팁도"
+      ],
+      "sfx": [
+        "whoosh",
+        "pop"
+      ]
+    }
+  ]
+}
