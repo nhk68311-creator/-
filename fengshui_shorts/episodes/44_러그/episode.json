@@ -21,9 +21,7 @@
       "text": "러그 모서리 하나가, 들어오던 복을 넘어뜨린대요.",
       "clip": [
         "img/a1.mp4",
-        "img/p1.mp4",
         "img/a4.mp4",
-        "img/a1.mp4",
         "img/p1.mp4"
       ],
       "highlight": [
@@ -39,10 +37,8 @@
       "shake_amp": 6,
       "voice_text": "[urgent] 러그 모서리 하나가, 들어오던 복을 넘어뜨린대요.",
       "clip_secs": [
-        0.7,
-        0.7,
-        0.7,
-        0.7,
+        1.4,
+        0.95,
         null
       ]
     },
