@@ -1,6 +1,6 @@
 {
   "hook_title": "러그 모서리 말려 있으면\\N복이 걸려 넘어진대요",
-  "voice_speed": 1.2,
+  "voice_speed": 1.1,
   "output": "러그_shorts.mp4",
   "intro_pad": 0.1,
   "hook_type": "경고형",
@@ -19,7 +19,11 @@
   "lines": [
     {
       "text": "러그 모서리 하나가, 들어오던 복을 넘어뜨린대요.",
-      "clip": "img/a1.mp4",
+      "clip": [
+        "img/a1.mp4",
+        "img/a4.mp4",
+        "img/p1.mp4"
+      ],
       "highlight": [
         "모서리",
         "넘어뜨린대요."
@@ -31,15 +35,27 @@
       "zoomin": false,
       "shake": 0.5,
       "shake_amp": 6,
-      "voice_text": "[urgent] 러그 모서리 하나가, 들어오던 복을 넘어뜨린대요."
+      "voice_text": "[urgent] 러그 모서리 하나가, 들어오던 복을 넘어뜨린대요.",
+      "clip_secs": [
+        1.4,
+        0.95,
+        null
+      ]
     },
     {
       "text": "러그는, 거실에서 기운이 지나가는 길목이래요.",
-      "clip": "img/a4.mp4",
+      "clip": [
+        "img/p2.mp4",
+        "img/a2.mp4"
+      ],
       "highlight": [
         "길목이래요."
       ],
-      "start": 0
+      "start": 0,
+      "clip_secs": [
+        0.62,
+        null
+      ]
     },
     {
       "text": "첫 번째! 모서리가 말린 러그는, 펴세요.",
